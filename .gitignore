@@ -31,11 +31,11 @@ lastupdate.tmp
 commentsRouter*.go
 
 # ignore build result
-casdoor
+kasdoor
 /server
 
 # include helm-chart, but not its packaged output
-!manifests/casdoor
+!manifests/kasdoor
 *.tgz
 
 # the console has its own .gitignore for these; web-old does not
