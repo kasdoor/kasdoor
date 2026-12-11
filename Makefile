@@ -5,9 +5,6 @@
 REGISTRY ?= ghcr.io/kmdoor
 IMG ?= kmdoor
 IMG_TAG ?= $(shell git --no-pager log -1 --format="%ad" --date=format:"%Y%m%d")-$(shell git describe --tags --always --dirty --abbrev=6)
-NAMESPACE ?= kmdoor
-APP ?= kmdoor
-HOST ?= test.com
 
 # Go installation path
 ifeq (,$(shell go env GOBIN))
@@ -59,25 +56,3 @@ docker-build: ## Build Docker image.
 docker-push: ## Push Docker image.
 	docker push ${REGISTRY}/${IMG}:${IMG_TAG}
 
-##@ Deployment
-
-.PHONY: deploy
-deploy: ## Deploy Kasdoor to Kubernetes.
-	helm upgrade --install ${APP} manifests/casdoor --create-namespace --set ingress.enabled=true \
-	--set "ingress.hosts[0].host=${HOST},ingress.hosts[0].paths[0].path=/,ingress.hosts[0].paths[0].pathType=ImplementationSpecific" \
-	--set image.tag=${IMG_TAG} --set image.repository=${REGISTRY} --set image.name=${IMG} --version ${IMG_TAG} -n ${NAMESPACE}
-
-.PHONY: dry-run
-dry-run: ## Dry run for Helm install.
-	helm upgrade --install ${APP} manifests/casdoor --set ingress.enabled=true \
-	--set "ingress.hosts[0].host=${HOST},ingress.hosts[0].paths[0].path=/,ingress.hosts[0].paths[0].pathType=ImplementationSpecific" \
-	--set "ingress.hosts[0].paths[0].pathType=ImplementationSpecific" \
-	--set image.tag=${IMG_TAG} --set image.repository=${REGISTRY} --set image.name=${IMG} --version ${IMG_TAG} -n ${NAMESPACE} --dry-run
-
-.PHONY: undeploy
-undeploy: ## Undeploy Kasdoor from Kubernetes.
-	helm delete ${APP} -n ${NAMESPACE}
-
-.PHONY: clean
-clean: ## Remove local build artifacts.
-	rm -rf bin
