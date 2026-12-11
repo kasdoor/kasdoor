@@ -19,7 +19,7 @@ yarn start          # http://localhost:7001, proxies /api to http://localhost:80
 Point the dev proxy at a different backend with `CASDOOR_BACKEND`:
 
 ```bash
-CASDOOR_BACKEND=https://door.casdoor.com yarn start
+CASDOOR_BACKEND=https://door.kasdoor.com yarn start
 ```
 
 Build:
@@ -147,8 +147,8 @@ the pending sign-in.
 `/callback?state=...` with a small page that posts the provider's code itself,
 so a returning visitor does not wait for the bundle. When it meets something it
 cannot finish it stores what it already got under
-`casdoor_callback_react_fallback` and comes here with
-`__casdoor_callback_react=1`; `AuthCallback` continues from that stored response
+`kasdoor_callback_react_fallback` and comes here with
+`__kasdoor_callback_react=1`; `AuthCallback` continues from that stored response
 rather than spending the single-use code again, and ignores a payload whose
 `search` does not match this callback. `?provider_hint=<name>` likewise jumps
 straight to that provider, which is what happens when the static redirect page
