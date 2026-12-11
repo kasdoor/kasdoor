@@ -1,41 +1,28 @@
 
-# Image URL to use all building/pushing image targets
-REGISTRY ?= casbin
-IMG ?= casdoor
-IMG_TAG ?=$(shell git --no-pager log -1 --format="%ad" --date=format:"%Y%m%d")-$(shell git describe --tags --always --dirty --abbrev=6)
-NAMESPACE ?= casdoor
-APP ?= casdoor
+.DEFAULT_GOAL := all
+
+# Image configuration
+REGISTRY ?= ghcr.io/kmdoor
+IMG ?= kmdoor
+IMG_TAG ?= $(shell git --no-pager log -1 --format="%ad" --date=format:"%Y%m%d")-$(shell git describe --tags --always --dirty --abbrev=6)
+NAMESPACE ?= kmdoor
+APP ?= kmdoor
 HOST ?= test.com
 
-
-# Get the currently used golang install path (in GOPATH/bin, unless GOBIN is set)
+# Go installation path
 ifeq (,$(shell go env GOBIN))
-GOBIN=$(shell go env GOPATH)/bin
+GOBIN = $(shell go env GOPATH)/bin
 else
-GOBIN=$(shell go env GOBIN)
+GOBIN = $(shell go env GOBIN)
 endif
 
-# Setting SHELL to bash allows bash commands to be executed by recipes.
-# This is a requirement for 'setup-envtest.sh' in the test target.
-# Options are set to exit when a recipe line exits non-zero or a piped command fails.
 SHELL = /usr/bin/env bash -o pipefail
 .SHELLFLAGS = -ec
 
 .PHONY: all
-all: docker-build docker-push deploy
+all: backend
 
 ##@ General
-
-# The help target prints out all targets with their descriptions organized
-# beneath their categories. The categories are represented by '##@' and the
-# target descriptions by '##'. The awk commands is responsible for reading the
-# entire set of makefiles included in this invocation, looking for lines of the
-# file as xyz: ## something, and then pretty-format the target and help. Then,
-# if there's a line with ##@ something, that gets pretty-printed as a category.
-# More info on the usage of ANSI control characters for terminal formatting:
-# https://en.wikipedia.org/wiki/ANSI_escape_code#SGR_parameters
-# More info on the awk command:
-# http://linuxcommand.org/lc3_adv_awk.php
 
 .PHONY: help
 help: ## Display this help.
@@ -43,74 +30,54 @@ help: ## Display this help.
 
 ##@ Development
 
-.PHONY: fmt
-fmt: ## Run go fmt against code.
-	go fmt ./...
-
-.PHONY: vet
-vet: ## Run go vet against code.
-	go vet ./...
-
 .PHONY: ut
-ut: ## UT test
+ut: ## Run unit tests.
 	go test -v -cover -coverprofile=coverage.out ./...
 	go tool cover -func=coverage.out
 
 ##@ Build
 
 .PHONY: backend
-backend: fmt vet ## Build backend binary.
-	go build -o bin/manager main.go
+backend: ## Build Kasdoor backend binary.
+	mkdir -p bin
+	go build -o bin/kasdoor .
 
 .PHONY: backend-vendor
-backend-vendor: vendor fmt vet ## Build backend binary with vendor.
-	go build -mod=vendor -o bin/manager main.go
-
-.PHONY: frontend
-frontend: ## Build backend binary.
-	cd web/ && yarn && yarn run build && cd -
-
-.PHONY: vendor
-vendor: ## Update vendor.
-	go mod vendor
+backend-vendor: ## Build Kasdoor backend binary using vendor.
+	mkdir -p bin
+	go build -mod=vendor -o bin/kasdoor .
 
 .PHONY: run
-run: fmt vet ## Run backend in local 
+run: ## Run Kasdoor locally.
 	go run ./main.go
 
 .PHONY: docker-build
-docker-build: ## Build docker image with the manager.
+docker-build: ## Build Docker image.
 	docker build -t ${REGISTRY}/${IMG}:${IMG_TAG} .
 
 .PHONY: docker-push
-docker-push: ## Push docker image with the manager.
+docker-push: ## Push Docker image.
 	docker push ${REGISTRY}/${IMG}:${IMG_TAG}
-
-deps: ## Run dependencies for local development
-	docker compose up -d db
-
-lint-install: ## Install golangci-lint
-	@# Keep the local golangci-lint version aligned with CI. Both local and CI lint run the gofumpt-only ruleset from .golangci.yml.
-	GOTOOLCHAIN=go1.26.10 go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.11.4
-
-lint: vendor ## Run golangci-lint
-	@echo "---lint---"
-	golangci-lint run ./...
 
 ##@ Deployment
 
 .PHONY: deploy
-deploy:  ## Deploy controller to the K8s cluster specified in ~/.kube/config.
+deploy: ## Deploy Kasdoor to Kubernetes.
 	helm upgrade --install ${APP} manifests/casdoor --create-namespace --set ingress.enabled=true \
 	--set "ingress.hosts[0].host=${HOST},ingress.hosts[0].paths[0].path=/,ingress.hosts[0].paths[0].pathType=ImplementationSpecific" \
 	--set image.tag=${IMG_TAG} --set image.repository=${REGISTRY} --set image.name=${IMG} --version ${IMG_TAG} -n ${NAMESPACE}
 
 .PHONY: dry-run
-dry-run: ## Dry run for helm install
+dry-run: ## Dry run for Helm install.
 	helm upgrade --install ${APP} manifests/casdoor --set ingress.enabled=true \
 	--set "ingress.hosts[0].host=${HOST},ingress.hosts[0].paths[0].path=/,ingress.hosts[0].paths[0].pathType=ImplementationSpecific" \
+	--set "ingress.hosts[0].paths[0].pathType=ImplementationSpecific" \
 	--set image.tag=${IMG_TAG} --set image.repository=${REGISTRY} --set image.name=${IMG} --version ${IMG_TAG} -n ${NAMESPACE} --dry-run
 
 .PHONY: undeploy
-undeploy: ## Undeploy controller from the K8s cluster specified in ~/.kube/config. Call with ignore-not-found=true to ignore resource not found errors during deletion.
+undeploy: ## Undeploy Kasdoor from Kubernetes.
 	helm delete ${APP} -n ${NAMESPACE}
+
+.PHONY: clean
+clean: ## Remove local build artifacts.
+	rm -rf bin
