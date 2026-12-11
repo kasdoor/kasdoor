@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -56,7 +56,7 @@ func (c *ApiController) assessSigninRisk(user *object.User) (*ee.SigninAssessmen
 		User:            user,
 		Application:     applicationName,
 		Ip:              clientIp,
-		DeviceId:        c.Ctx.Request.Header.Get("X-Casdoor-Device"),
+		DeviceId:        c.Ctx.Request.Header.Get("X-Kasdoor-Device"),
 		UserAgent:       c.Ctx.Request.UserAgent(),
 		Header:          c.Ctx.Request.Header,
 		TrustedDevice:   device.Trusted,

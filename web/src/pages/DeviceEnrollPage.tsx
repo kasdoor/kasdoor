@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -101,7 +101,7 @@ export default function DeviceEnrollPage() {
               </div>
             </div>
           ) : null}
-          <p className="text-sm text-muted-foreground">{i18next.t("device:Type the code that the Casdoor device agent shows on your computer")}</p>
+          <p className="text-sm text-muted-foreground">{i18next.t("device:Type the code that the Kasdoor device agent shows on your computer")}</p>
           <div className="flex gap-2">
             <Input
               className="font-mono uppercase tracking-widest"

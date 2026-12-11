@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -111,7 +111,7 @@ export default function InitAdminPage() {
         }}
       >
         <div className="space-y-1">
-          <h1 className="text-xl font-semibold tracking-tight">{i18next.t("login:Welcome to Casdoor")}</h1>
+          <h1 className="text-xl font-semibold tracking-tight">{i18next.t("login:Welcome to Kasdoor")}</h1>
           <p className="text-sm text-muted-foreground">
             {i18next.t("login:Set the password of the administrator admin to finish the setup")}
           </p>

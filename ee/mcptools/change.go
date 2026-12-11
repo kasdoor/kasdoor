@@ -1,6 +1,6 @@
-// Copyright 2026 Casdoor Inc. All Rights Reserved.
+// Copyright 2026 Kasdoor Inc. All Rights Reserved.
 //
-// This file is part of the commercial and enterprise editions of Casdoor and is licensed under the Casdoor Enterprise
+// This file is part of the commercial and enterprise editions of Kasdoor and is licensed under the Kasdoor Enterprise
 // License, not the Apache License 2.0. You may not use this file except in compliance with that license, see
 // ee/LICENSE.
 
@@ -28,7 +28,7 @@ const (
 	ChangeRolledBack = "Rolled back"
 )
 
-// McpChange is a change that an agent made through the tools of Casdoor's MCP server: who, which tool, the object
+// McpChange is a change that an agent made through the tools of Kasdoor's MCP server: who, which tool, the object
 // and its state before and after, so that an admin sees what the agent did and can roll it back
 type McpChange struct {
 	Owner       string `xorm:"varchar(100) notnull pk" json:"owner"`

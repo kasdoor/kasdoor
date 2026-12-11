@@ -1,6 +1,6 @@
-// Copyright 2026 Casdoor Inc. All Rights Reserved.
+// Copyright 2026 Kasdoor Inc. All Rights Reserved.
 //
-// This file is part of the commercial and enterprise editions of Casdoor and is licensed under the Casdoor Enterprise
+// This file is part of the commercial and enterprise editions of Kasdoor and is licensed under the Kasdoor Enterprise
 // License, not the Apache License 2.0. You may not use this file except in compliance with that license, see
 // ee/LICENSE.
 
@@ -171,7 +171,7 @@ func rotatePrivilegedAccount(account *PrivilegedAccount) error {
 		return err
 	}
 	if !account.canRotate() {
-		return fmt.Errorf("passwords of the type: %s cannot be rotated by Casdoor", account.Type)
+		return fmt.Errorf("passwords of the type: %s cannot be rotated by Kasdoor", account.Type)
 	}
 	if account.Host == "" {
 		return errors.New("the host is empty")
@@ -263,7 +263,7 @@ func runPamConnector(account *PrivilegedAccount, credentials *pamCredentials) er
 	case PamTypeLdap, PamTypeAd:
 		return rotateLdapPassword(account, credentials)
 	}
-	return fmt.Errorf("passwords of the type: %s cannot be rotated by Casdoor", account.Type)
+	return fmt.Errorf("passwords of the type: %s cannot be rotated by Kasdoor", account.Type)
 }
 
 func dialPamSsh(account *PrivilegedAccount, username string, password string) (*ssh.Client, error) {

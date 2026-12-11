@@ -1,4 +1,4 @@
-// Copyright 2021 The Casdoor Authors. All Rights Reserved.
+// Copyright 2021 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -31,7 +31,7 @@ import (
 )
 
 // IsValidSamlRedirectURL checks that the redirect URL in the SAML RelayState
-// points to the same origin as this Casdoor instance, preventing open redirect attacks.
+// points to the same origin as this Kasdoor instance, preventing open redirect attacks.
 func IsValidSamlRedirectURL(redirectURL, host string) bool {
 	if redirectURL == "" {
 		return false
@@ -230,7 +230,7 @@ func buildSpKeyStore() (dsig.X509KeyStore, error) {
 		return nil, err
 	}
 	if cert != nil && cert.IsHsmKey() {
-		return nil, fmt.Errorf("the private key of the cert: admin/cert-built-in is in the HSM, Casdoor can't sign SAML requests to identity providers with it")
+		return nil, fmt.Errorf("the private key of the cert: admin/cert-built-in is in the HSM, Kasdoor can't sign SAML requests to identity providers with it")
 	}
 	if cert == nil || cert.Certificate == "" || cert.PrivateKey == "" {
 		return nil, fmt.Errorf("the cert: admin/cert-built-in is not found")

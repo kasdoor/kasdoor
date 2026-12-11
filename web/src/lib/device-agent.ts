@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
 
 import * as Setting from "@/lib/setting";
 
-/** The Casdoor device agent listens on the loopback interface of the computer, only for the sites it enrolled with. */
+/** The Kasdoor device agent listens on the loopback interface of the computer, only for the sites it enrolled with. */
 export const DeviceAgentUrl = "http://127.0.0.1:47630";
 
 export interface DeviceAgentAccount {
@@ -64,7 +64,7 @@ function sameOrigin(a: string, b: string) {
   }
 }
 
-/** Asks the agent to sign a fresh challenge of the server, for the header X-Casdoor-Device-Assertion. */
+/** Asks the agent to sign a fresh challenge of the server, for the header X-Kasdoor-Device-Assertion. */
 export async function getDeviceAssertion(organization?: string): Promise<string> {
   const accounts = await probeDeviceAgent();
   const account = accounts.find((item) => !organization || item.organization === organization) ?? accounts[0];

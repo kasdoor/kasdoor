@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -15,7 +15,7 @@
 (function() {
   "use strict";
 
-  // the path Casdoor is served under, like "/casdoor", which the server writes into the page (routers/base_path.go)
+  // the path Kasdoor is served under, like "/casdoor", which the server writes into the page (routers/base_path.go)
   var basePath = (function() {
     var meta = document.querySelector("meta[name=\"casdoor-base-path\"]");
     var value = meta ? (meta.getAttribute("content") || "").replace(/^\/+|\/+$/g, "") : "";
@@ -432,7 +432,7 @@
       }
 
       if (casService === "") {
-        setStatus("Logged in successfully. Now you can visit apps protected by Casdoor.", false);
+        setStatus("Logged in successfully. Now you can visit apps protected by Kasdoor.", false);
         return;
       }
 
@@ -525,7 +525,7 @@
     goToReactFallback();
   }
 
-  window.CasdoorAuthCallback = {
+  window.KasdoorAuthCallback = {
     run: function() {
       return run().catch(function(error) {
         setStatus(error && error.message ? error.message : "Failed to complete callback.", true);

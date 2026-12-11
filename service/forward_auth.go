@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -70,20 +70,20 @@ func HandleForwardAuth(w http.ResponseWriter, r *http.Request) {
 	scheme, host, uri := getForwardedRequest(r)
 	if host == "" {
 		w.WriteHeader(http.StatusBadRequest)
-		responseErrorWithoutCode(w, "Casdoor forward auth error: the X-Forwarded-Host or X-Original-URL header is missing")
+		responseErrorWithoutCode(w, "Kasdoor forward auth error: the X-Forwarded-Host or X-Original-URL header is missing")
 		return
 	}
 
 	site := getSiteByDomainWithWww(host)
-	if site == nil || site.CasdoorApplication == "" {
-		responseForbidden(w, "Casdoor forward auth error: no site with a Casdoor application is found for host: %s", host)
+	if site == nil || site.KasdoorApplication == "" {
+		responseForbidden(w, "Kasdoor forward auth error: no site with a Kasdoor application is found for host: %s", host)
 		return
 	}
 
 	forwardedUrl, err := url.Parse(uri)
 	if err != nil {
 		w.WriteHeader(http.StatusBadRequest)
-		responseErrorWithoutCode(w, "Casdoor forward auth error: invalid URI: %s", uri)
+		responseErrorWithoutCode(w, "Kasdoor forward auth error: invalid URI: %s", uri)
 		return
 	}
 	isAuthRequest := r.Header.Get("X-Original-URL") != ""
@@ -115,9 +115,9 @@ func HandleForwardAuth(w http.ResponseWriter, r *http.Request) {
 	identity, result, msg := authenticateSiteRequest(site, r)
 	switch result {
 	case siteAuthNeedLogin:
-		casdoorClient, err := getCasdoorClientFromSite(site)
+		casdoorClient, err := getKasdoorClientFromSite(site)
 		if err != nil {
-			responseError(w, "Casdoor forward auth error: getCasdoorClientFromSite() error: %s", err.Error())
+			responseError(w, "Kasdoor forward auth error: getKasdoorClientFromSite() error: %s", err.Error())
 			return
 		}
 		if _, err = r.Cookie("casdoor_access_token"); err == nil {
@@ -136,7 +136,7 @@ func HandleForwardAuth(w http.ResponseWriter, r *http.Request) {
 		responseForbidden(w, "Forbidden: %s", msg)
 		return
 	case siteAuthError:
-		responseError(w, "Casdoor forward auth error: %s", msg)
+		responseError(w, "Kasdoor forward auth error: %s", msg)
 		return
 	}
 

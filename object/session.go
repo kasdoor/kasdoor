@@ -1,4 +1,4 @@
-// Copyright 2022 The Casdoor Authors. All Rights Reserved.
+// Copyright 2022 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -29,8 +29,8 @@ import (
 )
 
 var (
-	CasdoorApplication  = "app-built-in"
-	CasdoorOrganization = "built-in"
+	KasdoorApplication  = "app-built-in"
+	KasdoorOrganization = "built-in"
 )
 
 type SessionInfo struct {
@@ -409,7 +409,7 @@ func DeleteUserSessionId(owner string, name string, beegoSessionId string) error
 	return nil
 }
 
-// LogoutSession ends one Casdoor session of the user together with its tokens, and tells the OIDC
+// LogoutSession ends one Kasdoor session of the user together with its tokens, and tells the OIDC
 // and SAML applications signed in with it and the notification providers, while the user's other
 // sessions are left alone
 func LogoutSession(owner string, name string, sessionId string, host string) error {

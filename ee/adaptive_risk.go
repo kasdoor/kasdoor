@@ -1,6 +1,6 @@
-// Copyright 2026 Casdoor Inc. All Rights Reserved.
+// Copyright 2026 Kasdoor Inc. All Rights Reserved.
 //
-// This file is part of the commercial and enterprise editions of Casdoor and is licensed under the Casdoor Enterprise
+// This file is part of the commercial and enterprise editions of Kasdoor and is licensed under the Kasdoor Enterprise
 // License, not the Apache License 2.0. You may not use this file except in compliance with that license, see
 // ee/LICENSE.
 
@@ -142,7 +142,7 @@ func getRiskThresholds(policy *object.SecurityPolicy) (int, int) {
 }
 
 // getIpCountry names the country of an IP from the configured IP database, or from the header a CDN in front of
-// Casdoor adds (such as CF-IPCountry) when the policy names one
+// Kasdoor adds (such as CF-IPCountry) when the policy names one
 func getIpCountry(clientIp string, header http.Header, policy *object.SecurityPolicy) string {
 	if country := object.GetIpDbCountry(clientIp); country != "" {
 		return country

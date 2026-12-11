@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -19,7 +19,7 @@ import {Button} from "@/components/ui/button";
 import {probeDeviceAgent, type DeviceAgentAccount} from "@/lib/device-agent";
 
 /**
- * Offers to sign in without a password as the user that this computer is enrolled to, when the Casdoor device agent
+ * Offers to sign in without a password as the user that this computer is enrolled to, when the Kasdoor device agent
  * runs here and the organization lets a trusted device sign in.
  */
 export function TrustedDeviceSignin({application, onSignin}: {application: any; onSignin: (account: DeviceAgentAccount) => void}) {

@@ -111,7 +111,7 @@ func getX509CertByDomain(domain string) (*tls.Certificate, error) {
 	return &tlsCert, certErr
 }
 
-func getCasdoorClientFromSite(site *object.Site) (*casdoorsdk.Client, error) {
+func getKasdoorClientFromSite(site *object.Site) (*casdoorsdk.Client, error) {
 	if site.ApplicationObj == nil {
 		return nil, fmt.Errorf("site.ApplicationObj is empty")
 	}
@@ -129,7 +129,7 @@ func getCasdoorClientFromSite(site *object.Site) (*casdoorsdk.Client, error) {
 		certificate = site.ApplicationObj.CertObj.Certificate
 	}
 
-	res := casdoorsdk.NewClient(casdoorEndpoint, clientId, clientSecret, certificate, site.ApplicationObj.Organization, site.CasdoorApplication)
+	res := casdoorsdk.NewClient(casdoorEndpoint, clientId, clientSecret, certificate, site.ApplicationObj.Organization, site.KasdoorApplication)
 	return res, nil
 }
 

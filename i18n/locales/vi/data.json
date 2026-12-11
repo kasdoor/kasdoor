@@ -61,7 +61,7 @@
     "The subscription: %s does not exist": "Đăng ký: %s không tồn tại",
     "The user: %s doesn't exist. If your account belongs to another organization, sign in on the page /login/<organization> or enter <organization>/<username> as the username": "Người dùng: %s không tồn tại. Nếu tài khoản của bạn thuộc tổ chức khác, hãy đăng nhập tại trang /login/<tổ chức> hoặc nhập <tổ chức>/<tên người dùng> làm tên người dùng",
     "The user: %s is not allowed to sign in to the application: %s by the permissions of the organization: %s": "Người dùng: %s không được phép đăng nhập vào ứng dụng: %s theo quyền của tổ chức: %s",
-    "This application can only be signed in to from a trusted device, install the Casdoor device agent and enroll this device": "Chỉ có thể đăng nhập ứng dụng này từ thiết bị tin cậy, hãy cài đặt Casdoor device agent và đăng ký thiết bị này",
+    "This application can only be signed in to from a trusted device, install the Kasdoor device agent and enroll this device": "Chỉ có thể đăng nhập ứng dụng này từ thiết bị tin cậy, hãy cài đặt Kasdoor device agent và đăng ký thiết bị này",
     "This sign-in looks risky and has been blocked, please contact your administrator": "Lần đăng nhập này có rủi ro và đã bị chặn, vui lòng liên hệ quản trị viên",
     "This sign-in looks risky and needs multi-factor authentication, but your account has no email, phone or authenticator to verify, please contact your administrator": "Lần đăng nhập này có rủi ro và cần xác thực đa yếu tố, nhưng tài khoản của bạn không có email, điện thoại hay ứng dụng xác thực để xác minh, vui lòng liên hệ quản trị viên",
     "Timeout for inactivity of %d minutes": "Đã hết phiên sau %d phút không hoạt động, vui lòng đăng nhập lại",
@@ -329,7 +329,7 @@
     "The %s password obfuscator key should be %d hexadecimal characters": "Khóa của bộ làm rối mật khẩu %s phải gồm %d ký tự thập lục phân",
     "Unknown modify rule %s.": "Quy tắc thay đổi không xác định %s.",
     "Unsupported password obfuscator: %s": "Bộ làm rối mật khẩu không được hỗ trợ: %s",
-    "adding a new user to the 'built-in' organization is currently disabled. Please note: all users in the 'built-in' organization are global administrators in Casdoor. Refer to the docs: https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself. If you still wish to create a user for the 'built-in' organization, go to the organization's settings page and enable the 'Has privilege consent' option.": "Thêm người dùng mới vào tổ chức 'built-in' (tích hợp sẵn) hiện đang bị vô hiệu hóa. Lưu ý: Tất cả người dùng trong tổ chức 'built-in' đều là quản trị viên toàn cầu trong Casdoor. Xem tài liệu: https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself. Nếu bạn vẫn muốn tạo người dùng cho tổ chức 'built-in', hãy truy cập trang cài đặt của tổ chức và bật tùy chọn 'Có đồng ý quyền đặc biệt'."
+    "adding a new user to the 'built-in' organization is currently disabled. Please note: all users in the 'built-in' organization are global administrators in Kasdoor. Refer to the docs: https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself. If you still wish to create a user for the 'built-in' organization, go to the organization's settings page and enable the 'Has privilege consent' option.": "Thêm người dùng mới vào tổ chức 'built-in' (tích hợp sẵn) hiện đang bị vô hiệu hóa. Lưu ý: Tất cả người dùng trong tổ chức 'built-in' đều là quản trị viên toàn cầu trong Kasdoor. Xem tài liệu: https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself. Nếu bạn vẫn muốn tạo người dùng cho tổ chức 'built-in', hãy truy cập trang cài đặt của tổ chức và bật tùy chọn 'Có đồng ý quyền đặc biệt'."
   },
   "pam": {
     "%s requests access to %s": "%s yêu cầu truy cập %s",
@@ -337,7 +337,7 @@
     "Duration in minutes": "Thời lượng (phút)",
     "Open the privileged access page": "Mở trang truy cập đặc quyền",
     "Open the privileged access page to approve or reject it": "Mở trang truy cập đặc quyền để phê duyệt hoặc từ chối",
-    "Passwords of the type: %s cannot be rotated by Casdoor": "Casdoor không thể xoay vòng mật khẩu loại: %s",
+    "Passwords of the type: %s cannot be rotated by Kasdoor": "Kasdoor không thể xoay vòng mật khẩu loại: %s",
     "Please give a reason for the request": "Vui lòng nhập lý do yêu cầu",
     "Reason": "Lý do",
     "Set the configuration fieldEncryptionKey before saving privileged account passwords": "Hãy đặt cấu hình fieldEncryptionKey trước khi lưu mật khẩu tài khoản đặc quyền",

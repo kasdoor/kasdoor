@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -355,7 +355,7 @@ func (run *migrationRun) recordFailed(kind string, kindReport *MigrationKindRepo
 	run.addIssue(kind, name, reason)
 }
 
-// hasField tells whether the action set a field, so that a missing bool keeps Casdoor's default rather than false
+// hasField tells whether the action set a field, so that a missing bool keeps Kasdoor's default rather than false
 func hasField(raw json.RawMessage, field string) bool {
 	fields := map[string]json.RawMessage{}
 	err := json.Unmarshal(raw, &fields)
@@ -560,7 +560,7 @@ func (run *migrationRun) importUsers(kindReport *MigrationKindReport, items []js
 
 		passwordType := user.PasswordType
 		if reason == "" && passwordType != "" && passwordType != "plugin" && cred.GetCredManager(passwordType) == nil {
-			reason = fmt.Sprintf("Casdoor doesn't know the password type: %s, the action should return it as \"plugin\"", passwordType)
+			reason = fmt.Sprintf("Kasdoor doesn't know the password type: %s, the action should return it as \"plugin\"", passwordType)
 		}
 
 		existing, err := getUser(owner, user.Name)
@@ -808,7 +808,7 @@ func isPluginPasswordType(passwordType string) bool {
 }
 
 // isImportedPasswordCorrect asks the import action that brought the user in to check a password hash in a format
-// Casdoor doesn't know, such as one of Keycloak's
+// Kasdoor doesn't know, such as one of Keycloak's
 func isImportedPasswordCorrect(user *User, passwordType string, password string) bool {
 	name := strings.TrimPrefix(passwordType, pluginPasswordTypePrefix)
 	m, _, err := GetInstalledAction(user.Owner, name, "import")

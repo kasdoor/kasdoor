@@ -1,4 +1,4 @@
-// Copyright 2021 The Casdoor Authors. All Rights Reserved.
+// Copyright 2021 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -160,7 +160,7 @@ func (p *Permission) setEnforcerAdapter(enforcer *casbin.Enforcer) error {
 
 		if adapterObj != nil && adapterObj.Table != "" {
 			if !adapterObj.UseSameDb && adapterObj.Owner != "built-in" {
-				return fmt.Errorf("the adapter: %s of permission: %s must use the same DB as Casdoor", adapterObj.GetId(), p.GetId())
+				return fmt.Errorf("the adapter: %s of permission: %s must use the same DB as Kasdoor", adapterObj.GetId(), p.GetId())
 			}
 			tableName = adapterObj.Table
 		}

@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -36,7 +36,7 @@ var (
 )
 
 // addBrandingToHtml puts the application's name, description, icon and manifest into index.html, so link previews
-// and the home-screen / PWA surface, which read the raw HTML without running the app, show them instead of Casdoor's
+// and the home-screen / PWA surface, which read the raw HTML without running the app, show them instead of Kasdoor's
 func addBrandingToHtml(content string, organizationThemeCookie *OrganizationThemeCookie) string {
 	title := html.EscapeString(organizationThemeCookie.DisplayName)
 	description := html.EscapeString(organizationThemeCookie.Description)
@@ -46,7 +46,7 @@ func addBrandingToHtml(content string, organizationThemeCookie *OrganizationThem
 		content = strings.ReplaceAll(content, "https://cdn.casbin.org/img/favicon.png", favicon)
 	}
 	if title != "" {
-		content = strings.ReplaceAll(content, "<title>Casdoor</title>", fmt.Sprintf("<title>%s</title>", title))
+		content = strings.ReplaceAll(content, "<title>Kasdoor</title>", fmt.Sprintf("<title>%s</title>", title))
 	}
 	if description != "" {
 		content = reDescriptionMeta.ReplaceAllLiteralString(content, fmt.Sprintf(`<meta name="description" content="%s" />`, description))

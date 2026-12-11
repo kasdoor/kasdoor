@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -44,7 +44,7 @@ const (
 
 type MarketplaceVersion struct {
 	Version        string `json:"version"`
-	CasdoorVersion string `json:"casdoorVersion"`
+	KasdoorVersion string `json:"casdoorVersion"`
 	Url            string `json:"url"`
 	Sha256         string `json:"sha256"`
 	PublishedAt    string `json:"publishedAt"`
@@ -68,7 +68,7 @@ type MarketplaceIntegration struct {
 	Edition             string            `json:"edition"`
 	// where the files of a paid integration are, the Marketplace server rather than the CDN
 	BaseUrl string `json:"baseUrl,omitempty"`
-	// the paid integration can be downloaded with this Casdoor's license
+	// the paid integration can be downloaded with this Kasdoor's license
 	Licensed bool                  `json:"licensed,omitempty"`
 	Latest   string                `json:"latest"`
 	Versions []*MarketplaceVersion `json:"versions"`
@@ -156,7 +156,7 @@ type actionFile struct {
 	ScriptSha256 string `json:"scriptSha256"`
 }
 
-// the kinds of actions this Casdoor runs, and the provider category each one creates on install ("" for none)
+// the kinds of actions this Kasdoor runs, and the provider category each one creates on install ("" for none)
 var actionKindCategories = map[string]string{
 	"payment":            "Payment",
 	"sms":                "SMS",
@@ -282,7 +282,7 @@ func GetMarketplaceIndex(refresh bool) (*MarketplaceIndex, error) {
 }
 
 // GetMarketplaceIndexForLanguage leaves out the integrations of the Chinese Marketplace, such as sign-in with
-// platforms only used in China, unless the admin uses Casdoor in Chinese.
+// platforms only used in China, unless the admin uses Kasdoor in Chinese.
 // It is what the Marketplace page shows, so it also reads the versions withdrawn right now from the Marketplace server.
 func GetMarketplaceIndexForLanguage(refresh bool, lang string) (*MarketplaceIndex, error) {
 	index, err := GetMarketplaceIndex(refresh)
@@ -483,12 +483,12 @@ func parseLocalBundle(text string) (*IntegrationBundle, error) {
 		return nil, fmt.Errorf("the file is not the bundle.json of an integration")
 	}
 	if bundle.License != nil {
-		return nil, fmt.Errorf("the integration: %s was downloaded with the license of a Casdoor, install it from the Marketplace", manifest.Id)
+		return nil, fmt.Errorf("the integration: %s was downloaded with the license of a Kasdoor, install it from the Marketplace", manifest.Id)
 	}
 	return bundle, nil
 }
 
-// getLocalIntegration reads an integration that isn't in the Marketplace, such as one written for this Casdoor
+// getLocalIntegration reads an integration that isn't in the Marketplace, such as one written for this Kasdoor
 // alone, from the bundle.json its build wrote and, for an action, the module next to it
 func getLocalIntegration(req *IntegrationInstallRequest) (*MarketplaceIntegration, *IntegrationBundle, error) {
 	bundle, err := parseLocalBundle(req.Bundle)
@@ -803,10 +803,10 @@ func getActionFile(bundle *IntegrationBundle) (*actionFile, error) {
 		return nil, err
 	}
 	if file.Abi != action.Abi {
-		return nil, fmt.Errorf("the action is built for abi %d, this Casdoor runs abi %d", file.Abi, action.Abi)
+		return nil, fmt.Errorf("the action is built for abi %d, this Kasdoor runs abi %d", file.Abi, action.Abi)
 	}
 	if _, ok := actionKindCategories[file.Kind]; !ok {
-		return nil, fmt.Errorf("this Casdoor cannot run actions of kind: %s", file.Kind)
+		return nil, fmt.Errorf("this Kasdoor cannot run actions of kind: %s", file.Kind)
 	}
 	if file.Module == "" || strings.ContainsAny(file.Module, "/\\") || file.Sha256 == "" {
 		return nil, fmt.Errorf("the action.json of the action has no valid module")
@@ -986,7 +986,7 @@ func installThemeIntegration(integration *Integration, item *MarketplaceIntegrat
 		isSafe := isCssSafeFor(theme.FormCss, prefixes) && isCssSafeFor(theme.FormCssMobile, prefixes) &&
 			isHtmlSafeFor(theme.FormSideHtml, prefixes) && isHtmlSafeFor(theme.FooterHtml, prefixes)
 		if !isSafe {
-			return nil, fmt.Errorf("the theme: %s uses HTML or loads files that this Casdoor only lets a global admin set", item.Id)
+			return nil, fmt.Errorf("the theme: %s uses HTML or loads files that this Kasdoor only lets a global admin set", item.Id)
 		}
 	}
 
@@ -1077,7 +1077,7 @@ func InstallIntegration(req *IntegrationInstallRequest, isGlobalAdmin bool, host
 		return nil, err
 	}
 	if req.Bundle != "" {
-		// it runs on this Casdoor without the review of the Marketplace, so only who runs Casdoor decides
+		// it runs on this Kasdoor without the review of the Marketplace, so only who runs Kasdoor decides
 		if !isGlobalAdmin {
 			return nil, fmt.Errorf("only a global admin can install an integration from a file")
 		}
@@ -1162,7 +1162,7 @@ func InstallIntegration(req *IntegrationInstallRequest, isGlobalAdmin bool, host
 		if undoErr != nil {
 			logs.Warn("failed to undo the integration %s that could not be saved: %v", integration.GetId(), undoErr)
 		}
-		return fail(installStageSave, fmt.Errorf("the integration was downloaded but could not be saved to the database of this Casdoor, try again later or ask its administrator: %w", err))
+		return fail(installStageSave, fmt.Errorf("the integration was downloaded but could not be saved to the database of this Kasdoor, try again later or ask its administrator: %w", err))
 	}
 	if checkedVersion != "" {
 		ReadMarketplaceVersionMetaStep(item.Id, checkedVersion, item.Edition != "", MarketplaceStepInstalled, "")

@@ -1,4 +1,4 @@
-// Copyright 2021 The Casdoor Authors. All Rights Reserved.
+// Copyright 2021 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -126,7 +126,7 @@ const authInfo = {
     scope: "basic",
     endpoint: "https://openauth.alipay.com/oauth2/publicAppAuthorize.htm",
   },
-  Casdoor: {
+  Kasdoor: {
     scope: "openid%20profile%20email",
     endpoint: "http://example.com",
   },
@@ -434,13 +434,13 @@ const LOGIN_HINT_PARAMS: Record<string, string> = {
   "Okta": "login_hint",
   "Auth0": "login_hint",
   "ADFS": "login_hint",
-  "Casdoor": "login_hint",
+  "Kasdoor": "login_hint",
   "Custom": "login_hint",
   "GitHub": "login",
 };
 
 /**
- * The login_hint that the application sent to Casdoor's own authorize page, so that the upstream
+ * The login_hint that the application sent to Kasdoor's own authorize page, so that the upstream
  * identity provider can pick or prefill the same account
  */
 export function getLoginHint(): string {
@@ -455,13 +455,13 @@ const PROMPT_VALUES: Record<string, string[]> = {
   "Okta": ["login", "consent"],
   "Auth0": ["login", "consent"],
   "ADFS": ["login"],
-  "Casdoor": ["login"],
+  "Kasdoor": ["login"],
   "Custom": ["login", "consent", "select_account"],
   "GitHub": ["select_account"],
 };
 
 /**
- * The prompt that the application sent to Casdoor's own authorize page, limited to the values the
+ * The prompt that the application sent to Kasdoor's own authorize page, limited to the values the
  * upstream identity provider supports, so that the user can e.g. pick another Google account
  */
 export function getUpstreamPrompt(providerType: string): string {
@@ -613,7 +613,7 @@ function buildAuthUrl(application: any, provider: any, method: string, code?: st
     return `${endpoint}?client_id=${provider.clientId}&redirect_uri=${redirectUri}&state=${state}&response_type=code&scope=${scope}&display=popup`;
   } else if (provider.type === "Alipay") {
     return `${endpoint}?app_id=${provider.clientId}&scope=auth_user&redirect_uri=${redirectUri}&state=${state}&response_type=code&scope=${scope}&display=popup`;
-  } else if (provider.type === "Casdoor") {
+  } else if (provider.type === "Kasdoor") {
     return `${provider.domain}/login/oauth/authorize?client_id=${provider.clientId}&redirect_uri=${redirectUri}&state=${state}&response_type=code&scope=${scope}${pkceQuery}`;
   } else if (provider.type === "Infoflow") {
     return `${endpoint}?appid=${provider.clientId}&redirect_uri=${redirectUri}?state=${state}`;

@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -124,7 +124,7 @@ export function MyVaultCredentials() {
                     variant="outline"
                     size="sm"
                     title={i18next.t("agent:Disconnect the account") + "?"}
-                    description={i18next.t("agent:Casdoor forgets its tokens, and no agent can use it any more")}
+                    description={i18next.t("agent:Kasdoor forgets its tokens, and no agent can use it any more")}
                     onConfirm={() => forget(credential)}
                   >
                     {i18next.t("agent:Disconnect")}

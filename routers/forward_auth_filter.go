@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -20,7 +20,7 @@ import (
 )
 
 // ForwardAuthFilter runs before the other filters: the request is the auth subrequest of a reverse proxy,
-// it carries the cookies and Origin of the protected app, not of Casdoor itself.
+// it carries the cookies and Origin of the protected app, not of Kasdoor itself.
 func ForwardAuthFilter(ctx *context.Context) {
 	service.HandleForwardAuth(ctx.ResponseWriter, ctx.Request)
 }

@@ -1,4 +1,4 @@
-// Copyright 2022 The Casdoor Authors. All Rights Reserved.
+// Copyright 2022 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -214,7 +214,7 @@ func getNameAndOrgFromDN(DN string) (string, string, error) {
 		if kv := strings.SplitN(field, "=", 2); len(kv) == 2 {
 			// Attribute names are case-insensitive in LDAP; normalize the key
 			// so cn=/CN=/Cn= all match. Values stay as-is (org names are
-			// case-sensitive in Casdoor).
+			// case-sensitive in Kasdoor).
 			key := strings.ToLower(strings.TrimSpace(kv[0]))
 			params[key] = strings.TrimSpace(kv[1])
 		}
@@ -224,7 +224,7 @@ func getNameAndOrgFromDN(DN string) (string, string, error) {
 		return "", "", fmt.Errorf("please use Admin Name format like cn=xxx,ou=xxx,dc=example,dc=com")
 	}
 	if params["ou"] == "" {
-		return params["cn"], object.CasdoorOrganization, nil
+		return params["cn"], object.KasdoorOrganization, nil
 	}
 	return params["cn"], params["ou"], nil
 }
@@ -395,7 +395,7 @@ func (q *userSearchFilter) buildCondition(filter interface{}, conjunctive bool) 
 			var names []string
 			groupId := string(f.AssertionValue())
 			// Accept the DN form (cn=name,ou=owner,...) emitted by memberOf and
-			// map it back to the Casdoor group id "owner/name" for the lookup.
+			// map it back to the Kasdoor group id "owner/name" for the lookup.
 			if strings.Contains(strings.ToLower(groupId), "cn=") {
 				if name, org, err := getNameAndOrgFromDN(groupId); err == nil {
 					groupId = util.GetId(org, name)
@@ -596,7 +596,7 @@ func isPosixGroupFilter(filter interface{}) bool {
 }
 
 // getGroupAttributes returns the attributes of the posixGroup entry published
-// for a Casdoor group, keyed by lowercased attribute name.
+// for a Kasdoor group, keyed by lowercased attribute name.
 func getGroupAttributes(group *object.Group, memberUids []string) map[string][]string {
 	return map[string][]string{
 		"cn":          {group.Name},

@@ -1,4 +1,4 @@
-// Copyright 2025 The Casdoor Authors. All Rights Reserved.
+// Copyright 2025 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -351,7 +351,7 @@ func (p *LarkSyncerProvider) getLarkUsers() ([]*OriginalUser, error) {
 		}
 	}
 
-	// Convert Lark users to Casdoor OriginalUser
+	// Convert Lark users to Kasdoor OriginalUser
 	originalUsers := []*OriginalUser{}
 	for _, larkUser := range userMap {
 		originalUser := p.larkUserToOriginalUser(larkUser)
@@ -389,7 +389,7 @@ func (p *LarkSyncerProvider) getLarkUserFieldValue(larkUser *LarkUser, field str
 	}
 }
 
-// larkUserToOriginalUser converts Lark user to Casdoor OriginalUser
+// larkUserToOriginalUser converts Lark user to Kasdoor OriginalUser
 func (p *LarkSyncerProvider) larkUserToOriginalUser(larkUser *LarkUser) *OriginalUser {
 	// Use user_id as name, fallback to union_id or open_id
 	userName := larkUser.UserId
@@ -417,7 +417,7 @@ func (p *LarkSyncerProvider) larkUserToOriginalUser(larkUser *LarkUser) *Origina
 	// enterprise_email -> Email on tenants that only have an enterprise mailbox.
 	for _, tableColumn := range p.Syncer.TableColumns {
 		if value, ok := p.getLarkUserFieldValue(larkUser, tableColumn.Name); ok {
-			p.Syncer.setUserByKeyValue(user, tableColumn.CasdoorName, value)
+			p.Syncer.setUserByKeyValue(user, tableColumn.KasdoorName, value)
 		}
 	}
 

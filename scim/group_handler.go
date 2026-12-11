@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -400,7 +400,7 @@ func getGroupMember(groupId string, userId string) (*object.User, error) {
 	return user, nil
 }
 
-// addGroupMembers adds users (identified by SCIM/Casdoor user ID) to the group.
+// addGroupMembers adds users (identified by SCIM/Kasdoor user ID) to the group.
 func addGroupMembers(groupId string, userIds []string) error {
 	for _, userId := range userIds {
 		user, err := getGroupMember(groupId, userId)

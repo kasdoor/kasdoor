@@ -1,4 +1,4 @@
-// Copyright 2022 The Casdoor Authors. All Rights Reserved.
+// Copyright 2022 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -349,7 +349,7 @@ func CheckSameDbAdapterTable(adapter *Adapter) error {
 		}
 	}
 
-	return fmt.Errorf("the table: %s is already used by Casdoor or another organization", table)
+	return fmt.Errorf("the table: %s is already used by Kasdoor or another organization", table)
 }
 
 func CheckAdapterHost(adapter *Adapter) error {

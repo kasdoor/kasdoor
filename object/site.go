@@ -62,7 +62,7 @@ type Site struct {
 	Nodes          []*NodeItem `xorm:"mediumtext" json:"nodes"`
 	PublicPaths    []string    `xorm:"mediumtext" json:"publicPaths"`
 
-	CasdoorApplication string       `xorm:"varchar(100)" json:"casdoorApplication"`
+	KasdoorApplication string       `xorm:"varchar(100)" json:"casdoorApplication"`
 	ApplicationObj     *Application `xorm:"-" json:"applicationObj"`
 }
 

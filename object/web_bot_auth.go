@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -28,7 +28,7 @@ import (
 
 // Web Bot Auth: an agent signs its HTTP requests with HTTP Message Signatures (RFC 9421), and names in the
 // Signature-Agent header where the key is published. A website, or the WAF in front of it, then tells a real agent
-// from a crawler that only claims to be one. Casdoor keeps the Ed25519 key of each agent, publishes the public keys at
+// from a crawler that only claims to be one. Kasdoor keeps the Ed25519 key of each agent, publishes the public keys at
 // /.well-known/http-message-signatures-directory, and signs requests for agents that don't hold the key themselves.
 
 const (
@@ -125,7 +125,7 @@ func (agent *Agent) GetWebBotAuthJwk(withPrivate bool) (map[string]interface{}, 
 	return jwk, nil
 }
 
-// GetWebBotAuthAgents returns the active agents whose keys Casdoor publishes
+// GetWebBotAuthAgents returns the active agents whose keys Kasdoor publishes
 func GetWebBotAuthAgents() ([]*Agent, error) {
 	agents := []*Agent{}
 	err := ormer.Engine.Where("enable_web_bot_auth = ? and web_bot_auth_key <> ?", true, "").Asc("created_time").Find(&agents)
@@ -141,7 +141,7 @@ func GetWebBotAuthAgents() ([]*Agent, error) {
 	return res, nil
 }
 
-// GetWebBotAuthSignatureAgent is the Signature-Agent of the agents of this Casdoor: its origin, where verifiers find
+// GetWebBotAuthSignatureAgent is the Signature-Agent of the agents of this Kasdoor: its origin, where verifiers find
 // the directory at the well-known path
 func GetWebBotAuthSignatureAgent(host string) string {
 	_, originBackend := GetOriginFromHost(host)

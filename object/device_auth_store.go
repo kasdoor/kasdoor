@@ -1,4 +1,4 @@
-// Copyright 2025 The Casdoor Authors. All Rights Reserved.
+// Copyright 2025 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -29,7 +29,7 @@ import (
 
 // deviceAuthStore mirrors the sync.Map methods used by the device authorization flow.
 // The default implementation is in-memory; when Redis is configured, a Redis-backed
-// implementation is used so the flow works correctly across multiple Casdoor replicas.
+// implementation is used so the flow works correctly across multiple Kasdoor replicas.
 type deviceAuthStore interface {
 	Load(key any) (any, bool)
 	Store(key, value any)

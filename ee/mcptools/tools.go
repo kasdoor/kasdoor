@@ -1,6 +1,6 @@
-// Copyright 2026 Casdoor Inc. All Rights Reserved.
+// Copyright 2026 Kasdoor Inc. All Rights Reserved.
 //
-// This file is part of the commercial and enterprise editions of Casdoor and is licensed under the Casdoor Enterprise
+// This file is part of the commercial and enterprise editions of Kasdoor and is licensed under the Kasdoor Enterprise
 // License, not the Apache License 2.0. You may not use this file except in compliance with that license, see
 // ee/LICENSE.
 
@@ -21,10 +21,10 @@ import (
 	"github.com/kasdoor/kasdoor/util"
 )
 
-// BuiltinServer is the server name that the records and approvals of Casdoor's own MCP server are kept under
+// BuiltinServer is the server name that the records and approvals of Kasdoor's own MCP server are kept under
 const BuiltinServer = "casdoor"
 
-const traceIdHeader = "X-Casdoor-Trace-Id"
+const traceIdHeader = "X-Kasdoor-Trace-Id"
 
 // toolDef is a tool of the commercial edition
 type toolDef struct {
@@ -143,7 +143,7 @@ func (def *toolDef) toMcpTool() mcpself.McpTool {
 	return mcpself.McpTool{Name: def.Name, Description: def.Description, InputSchema: schema}
 }
 
-// toolCall is a call of a tool of Casdoor's MCP server
+// toolCall is a call of a tool of Kasdoor's MCP server
 type toolCall struct {
 	c         *mcpself.McpController
 	id        interface{}
@@ -669,7 +669,7 @@ func nonEmptyJson(text string) []byte {
 // token or key of an OAuth client, the client and the agent it is
 func getCaller(c *mcpself.McpController, userId string) (*ee.McpCaller, error) {
 	accessToken := c.GetTokenFromRequest()
-	accessKey := c.Ctx.Request.Header.Get("X-Casdoor-Access-Key")
+	accessKey := c.Ctx.Request.Header.Get("X-Kasdoor-Access-Key")
 	if key, _, ok := strings.Cut(accessToken, ":"); ok {
 		accessKey, accessToken = key, ""
 	}

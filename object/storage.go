@@ -1,4 +1,4 @@
-// Copyright 2021 The Casdoor Authors. All Rights Reserved.
+// Copyright 2021 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -134,7 +134,7 @@ func getStorageProvider(provider *Provider, lang string) (oss.StorageInterface, 
 	}
 
 	certificate := ""
-	if provider.Category == "Storage" && provider.Type == "Casdoor" {
+	if provider.Category == "Storage" && provider.Type == "Kasdoor" {
 		cert, err := GetCertEx(util.GetId(provider.Owner, provider.Cert))
 		if err != nil {
 			return nil, err
@@ -171,8 +171,8 @@ func uploadFile(provider *Provider, fullFilePath string, fileBuffer *bytes.Buffe
 
 	fileUrl, objectKey := GetUploadFileUrl(provider, fullFilePath, true)
 	objectKeyRefined := refineObjectKey(provider, objectKey)
-	if provider.Type == "Casdoor" {
-		// the Casdoor SDK puts the path into the query string as it is
+	if provider.Type == "Kasdoor" {
+		// the Kasdoor SDK puts the path into the query string as it is
 		objectKeyRefined = url.QueryEscape(objectKeyRefined)
 	}
 
@@ -182,7 +182,7 @@ func uploadFile(provider *Provider, fullFilePath string, fileBuffer *bytes.Buffe
 		return "", "", err
 	}
 
-	if provider.Type == "Casdoor" {
+	if provider.Type == "Kasdoor" {
 		fileUrl = object.Path
 	}
 

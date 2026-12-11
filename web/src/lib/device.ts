@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -42,7 +42,7 @@ function getCanvasSignature(): string {
     ctx.fillStyle = "#f60";
     ctx.fillRect(100, 1, 60, 20);
     ctx.fillStyle = "#069";
-    ctx.fillText("Casdoor, 登录 \u{1F512}", 2, 15);
+    ctx.fillText("Kasdoor, 登录 \u{1F512}", 2, 15);
     return canvas.toDataURL();
   } catch {
     return "";

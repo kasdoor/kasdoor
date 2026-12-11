@@ -1,4 +1,4 @@
-// Copyright 2021 The Casdoor Authors. All Rights Reserved.
+// Copyright 2021 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -28,7 +28,7 @@ import (
 type TableColumn struct {
 	Name        string   `json:"name"`
 	Type        string   `json:"type"`
-	CasdoorName string   `json:"casdoorName"`
+	KasdoorName string   `json:"casdoorName"`
 	IsKey       bool     `json:"isKey"`
 	IsHashed    bool     `json:"isHashed"`
 	Values      []string `json:"values"`
@@ -338,7 +338,7 @@ func (syncer *Syncer) GetKeyColumn() *TableColumn {
 
 func (syncer *Syncer) getLocalPrimaryKey() string {
 	column := syncer.GetKeyColumn()
-	return util.CamelToSnakeCase(column.CasdoorName)
+	return util.CamelToSnakeCase(column.KasdoorName)
 }
 
 func (syncer *Syncer) GetTargetTablePrimaryKey() string {

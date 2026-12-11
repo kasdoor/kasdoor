@@ -34,7 +34,7 @@ import {MapTable} from "@/components/crud/MapTable";
 import {formGridClass} from "@/components/crud/FormRow";
 import {AffiliationAddressSelect, AffiliationField, useAffiliation} from "@/components/user/AffiliationSelect";
 import {CartTable} from "@/components/user/CartTable";
-import {CasdoorAppQrCode, CasdoorAppUrl, CasdoorAuthenticatorLink} from "@/components/user/CasdoorAppConnector";
+import {KasdoorAppQrCode, KasdoorAppUrl, KasdoorAuthenticatorLink} from "@/components/user/KasdoorAppConnector";
 import {ConsentTable} from "@/components/user/ConsentTable";
 import {MySessionTable} from "@/components/user/MySessionTable";
 import {MyAgentConnections, MyCibaRequests, MyVaultCredentials} from "@/components/agent/MyAgentAccess";
@@ -273,7 +273,7 @@ export default function UserEditPage({self}: {self?: boolean} = {}) {
           reloadAccount();
         }
         if (exitAfterSave) {
-          // Casdoor can send a user here to complete their profile and hand them
+          // Kasdoor can send a user here to complete their profile and hand them
           // back afterwards; without that the user list is admin-only, so a plain
           // user goes home instead.
           if (returnUrl) {
@@ -722,7 +722,7 @@ export default function UserEditPage({self}: {self?: boolean} = {}) {
                 <AlertDialogTitle>{i18next.t("user:Set up ID verification")}</AlertDialogTitle>
                 <AlertDialogDescription>
                   {idvSetup?.installed
-                    ? i18next.t("user:Casdoor installed the plugin %s from the Marketplace for ID verification, fill in its keys and users can verify").replace("%s", idvSetup.integrationId)
+                    ? i18next.t("user:Kasdoor installed the plugin %s from the Marketplace for ID verification, fill in its keys and users can verify").replace("%s", idvSetup.integrationId)
                     : i18next.t("user:The ID verification provider %s does not work").replace("%s", idvSetup?.provider ?? "")}
                 </AlertDialogDescription>
                 {!idvSetup?.installed && idvSetup?.cause ? (
@@ -984,18 +984,18 @@ export default function UserEditPage({self}: {self?: boolean} = {}) {
     "MFA accounts": (
       <AccountItemRow name="MFA accounts" labelKey="user:MFA accounts" block>
         <div className="space-y-2">
-          {/* the Casdoor Authenticator app takes these over by scanning the QR / opening the link */}
+          {/* the Kasdoor Authenticator app takes these over by scanning the QR / opening the link */}
           <p className="text-sm text-muted-foreground">
-            {i18next.t("user:Scan the QR code with Casdoor Authenticator to sync these MFA accounts to your phone")}
+            {i18next.t("user:Scan the QR code with Kasdoor Authenticator to sync these MFA accounts to your phone")}
           </p>
-          <CasdoorAuthenticatorLink />
+          <KasdoorAuthenticatorLink />
           <div className="flex flex-wrap gap-2">
             <Popover>
               <PopoverTrigger asChild>
                 <Button variant="outline" size="sm">{i18next.t("general:QR Code")}</Button>
               </PopoverTrigger>
               <PopoverContent className="w-auto">
-                <CasdoorAppQrCode accessToken={accessToken ?? undefined} icon={user.avatar} />
+                <KasdoorAppQrCode accessToken={accessToken ?? undefined} icon={user.avatar} />
               </PopoverContent>
             </Popover>
             <Popover>
@@ -1003,7 +1003,7 @@ export default function UserEditPage({self}: {self?: boolean} = {}) {
                 <Button variant="outline" size="sm">{i18next.t("general:URL")}</Button>
               </PopoverTrigger>
               <PopoverContent className="w-96">
-                <CasdoorAppUrl accessToken={accessToken ?? undefined} />
+                <KasdoorAppUrl accessToken={accessToken ?? undefined} />
               </PopoverContent>
             </Popover>
           </div>
@@ -1331,7 +1331,7 @@ export default function UserEditPage({self}: {self?: boolean} = {}) {
           <AlertDescription>
             <p>
               {i18next.t(
-                "user:A user in the built-in organization can manage every organization, application and user of this Casdoor, so adding users to built-in is turned off. To let a colleague manage your own users and applications, create an organization and add them to it as an admin (turn on \"Is admin\").",
+                "user:A user in the built-in organization can manage every organization, application and user of this Kasdoor, so adding users to built-in is turned off. To let a colleague manage your own users and applications, create an organization and add them to it as an admin (turn on \"Is admin\").",
               )}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -1344,7 +1344,7 @@ export default function UserEditPage({self}: {self?: boolean} = {}) {
                 destructive={false}
                 title={i18next.t("user:Allow adding global administrators?")}
                 description={i18next.t(
-                  "user:This turns on \"Has privilege consent\" for the built-in organization. Every user you add to built-in will be able to manage this whole Casdoor.",
+                  "user:This turns on \"Has privilege consent\" for the built-in organization. Every user you add to built-in will be able to manage this whole Kasdoor.",
                 )}
                 onConfirm={allowBuiltInUsers}
               >

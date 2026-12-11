@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -30,7 +30,7 @@ import (
 	"github.com/shirou/gopsutil/v4/mem"
 )
 
-// Environment is the machine and the setup a licensed Casdoor runs on, reported with the license so that the vendor
+// Environment is the machine and the setup a licensed Kasdoor runs on, reported with the license so that the vendor
 // knows what it supports
 type Environment struct {
 	Os             string   `json:"os"`

@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -95,7 +95,7 @@ export function AgentSkillTable({skills, onChange}: {skills: any[] | null; onCha
   );
 }
 
-/** the Web Bot Auth key of the agent: its key ID, the Signature-Agent that names Casdoor, and the private JWK for an agent that signs itself */
+/** the Web Bot Auth key of the agent: its key ID, the Signature-Agent that names Kasdoor, and the private JWK for an agent that signs itself */
 export function WebBotAuthKeyPanel({agent, update}: {agent: any; update: (field: string, value: any) => void}) {
   const keyId = agent.webBotAuthKeyId ?? "";
   const [signatureAgent, setSignatureAgent] = React.useState("");
@@ -122,7 +122,7 @@ export function WebBotAuthKeyPanel({agent, update}: {agent: any; update: (field:
   };
 
   if (!keyId) {
-    return <p className="text-xs text-muted-foreground">{i18next.t("agent:Casdoor creates the key when you save")}</p>;
+    return <p className="text-xs text-muted-foreground">{i18next.t("agent:Kasdoor creates the key when you save")}</p>;
   }
   const rows: Array<[string, string]> = [
     [i18next.t("provider:Key ID"), keyId],

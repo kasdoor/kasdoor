@@ -96,7 +96,7 @@ export const EditionFeatures: EditionFeature[] = [
     stop: {object: "server", label: "server:Tool permissions"}},
   {id: "mcp-identity", edition: "Commercial", category: "edition:AI agents", name: "edition:Identity and trace for MCP servers", description: "edition:Identity and trace for MCP servers - Description",
     stop: {object: "server", label: "server:Identity header"}},
-  {id: "mcp-management", edition: "Commercial", category: "edition:AI agents", name: "edition:Let agents manage Casdoor", description: "edition:Let agents manage Casdoor - Description",
+  {id: "mcp-management", edition: "Commercial", category: "edition:AI agents", name: "edition:Let agents manage Kasdoor", description: "edition:Let agents manage Kasdoor - Description",
     stop: {path: "/agent-changes"}},
   {id: "mcp-changes", edition: "Commercial", category: "edition:AI agents", name: "edition:What agents changed", description: "edition:What agents changed - Description",
     stop: {path: "/agent-changes"}},

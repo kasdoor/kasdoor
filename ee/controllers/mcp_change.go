@@ -1,6 +1,6 @@
-// Copyright 2026 Casdoor Inc. All Rights Reserved.
+// Copyright 2026 Kasdoor Inc. All Rights Reserved.
 //
-// This file is part of the commercial and enterprise editions of Casdoor and is licensed under the Casdoor Enterprise
+// This file is part of the commercial and enterprise editions of Kasdoor and is licensed under the Kasdoor Enterprise
 // License, not the Apache License 2.0. You may not use this file except in compliance with that license, see
 // ee/LICENSE.
 
@@ -17,7 +17,7 @@ import (
 // GetMcpChanges
 // @Title GetMcpChanges
 // @Tag MCP API
-// @Description get the changes that agents made through Casdoor's own MCP server in an organization
+// @Description get the changes that agents made through Kasdoor's own MCP server in an organization
 // @Param   owner    query string true  "The organization"
 // @Param   agent    query string false "The agent ID"
 // @Param   user     query string false "The user ID"
@@ -66,7 +66,7 @@ func (c *ApiController) GetMcpChanges() {
 // RollbackMcpChange
 // @Title RollbackMcpChange
 // @Tag MCP API
-// @Description roll back a change that an agent made through Casdoor's own MCP server, or with wholeCall all the
+// @Description roll back a change that an agent made through Kasdoor's own MCP server, or with wholeCall all the
 // changes of its tool call
 // @Param   id        query string true  "The ID of the change"
 // @Param   wholeCall query string false "true to roll back all the changes of the change's tool call"

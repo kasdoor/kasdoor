@@ -1,4 +1,4 @@
-// Copyright 2021 The Casdoor Authors. All Rights Reserved.
+// Copyright 2021 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -214,7 +214,7 @@ func initBuiltInUser() {
 	}
 
 	if user.Password == "" {
-		fmt.Println("The password of built-in/admin is not set, open Casdoor in the browser to set it, or set initAdminPassword before the first start")
+		fmt.Println("The password of built-in/admin is not set, open Kasdoor in the browser to set it, or set initAdminPassword before the first start")
 	}
 }
 
@@ -322,7 +322,7 @@ func initBuiltInApplication() {
 		Owner:          "admin",
 		Name:           "app-built-in",
 		CreatedTime:    util.GetCurrentTime(),
-		DisplayName:    "Casdoor",
+		DisplayName:    "Kasdoor",
 		Category:       "Default",
 		Type:           "All",
 		Scopes:         []*ScopeItem{},
@@ -409,7 +409,7 @@ func warnPublicBuiltInCert() {
 	privateKey := strings.TrimSpace(strings.ReplaceAll(cert.PrivateKey, "\r", ""))
 	hash := sha256.Sum256([]byte(privateKey))
 	if hex.EncodeToString(hash[:]) == publicBuiltInPrivateKeySha256 {
-		fmt.Printf("WARNING: the cert: %s signs tokens with the private key published in the Casdoor repository, anyone can forge its tokens, please generate a new key pair for it\n", cert.GetId())
+		fmt.Printf("WARNING: the cert: %s signs tokens with the private key published in the Kasdoor repository, anyone can forge its tokens, please generate a new key pair for it\n", cert.GetId())
 	}
 }
 

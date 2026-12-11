@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -83,13 +83,13 @@ func ParseUpgradeOrder(text string) (*UpgradeOrder, error) {
 	license := current
 	stateMu.RUnlock()
 	if license == nil || license.Id != order.License {
-		return nil, fmt.Errorf("the upgrade order is for the license %s, not the license of this Casdoor", order.License)
+		return nil, fmt.Errorf("the upgrade order is for the license %s, not the license of this Kasdoor", order.License)
 	}
 	if license.isExpired() {
 		return nil, fmt.Errorf("the license expired at %s, it gets no more upgrades", license.ExpireTime)
 	}
 	if order.InstanceId != "" && order.InstanceId != getInstanceId() {
-		return nil, fmt.Errorf("the upgrade order is for another Casdoor instance")
+		return nil, fmt.Errorf("the upgrade order is for another Kasdoor instance")
 	}
 	return order, nil
 }

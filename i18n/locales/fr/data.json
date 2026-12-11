@@ -61,7 +61,7 @@
     "The subscription: %s does not exist": "L'abonnement : %s n'existe pas",
     "The user: %s doesn't exist. If your account belongs to another organization, sign in on the page /login/<organization> or enter <organization>/<username> as the username": "L'utilisateur : %s n'existe pas. Si votre compte appartient à une autre organisation, connectez-vous sur la page /login/<organisation> ou saisissez <organisation>/<nom d'utilisateur> comme nom d'utilisateur",
     "The user: %s is not allowed to sign in to the application: %s by the permissions of the organization: %s": "L'utilisateur: %s n'est pas autorisé à se connecter à l'application: %s par les autorisations de l'organisation: %s",
-    "This application can only be signed in to from a trusted device, install the Casdoor device agent and enroll this device": "On ne peut se connecter à cette application que depuis un appareil de confiance, installez l'agent d'appareil Casdoor et inscrivez cet appareil",
+    "This application can only be signed in to from a trusted device, install the Kasdoor device agent and enroll this device": "On ne peut se connecter à cette application que depuis un appareil de confiance, installez l'agent d'appareil Kasdoor et inscrivez cet appareil",
     "This sign-in looks risky and has been blocked, please contact your administrator": "Cette connexion semble risquée et a été bloquée, veuillez contacter votre administrateur",
     "This sign-in looks risky and needs multi-factor authentication, but your account has no email, phone or authenticator to verify, please contact your administrator": "Cette connexion semble risquée et nécessite une authentification multifacteur, mais votre compte n'a ni e-mail, ni téléphone, ni authentificateur pour vérifier, veuillez contacter votre administrateur",
     "Timeout for inactivity of %d minutes": "Déconnecté après %d minutes d'inactivité, veuillez vous reconnecter",
@@ -329,7 +329,7 @@
     "The %s password obfuscator key should be %d hexadecimal characters": "La clé de l'obfuscateur de mot de passe %s doit comporter %d caractères hexadécimaux",
     "Unknown modify rule %s.": "Règle de modification inconnue %s.",
     "Unsupported password obfuscator: %s": "Obfuscateur de mot de passe non pris en charge : %s",
-    "adding a new user to the 'built-in' organization is currently disabled. Please note: all users in the 'built-in' organization are global administrators in Casdoor. Refer to the docs: https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself. If you still wish to create a user for the 'built-in' organization, go to the organization's settings page and enable the 'Has privilege consent' option.": "L'ajout d'un nouvel utilisateur à l'organisation « built-in » (intégrée) est actuellement désactivé. Veuillez noter : Tous les utilisateurs de l'organisation « built-in » sont des administrateurs globaux dans Casdoor. Consulter la documentation : https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself. Si vous souhaitez encore créer un utilisateur pour l'organisation « built-in », accédez à la page des paramètres de l'organisation et activez l'option « A le consentement aux privilèges »."
+    "adding a new user to the 'built-in' organization is currently disabled. Please note: all users in the 'built-in' organization are global administrators in Kasdoor. Refer to the docs: https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself. If you still wish to create a user for the 'built-in' organization, go to the organization's settings page and enable the 'Has privilege consent' option.": "L'ajout d'un nouvel utilisateur à l'organisation « built-in » (intégrée) est actuellement désactivé. Veuillez noter : Tous les utilisateurs de l'organisation « built-in » sont des administrateurs globaux dans Kasdoor. Consulter la documentation : https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself. Si vous souhaitez encore créer un utilisateur pour l'organisation « built-in », accédez à la page des paramètres de l'organisation et activez l'option « A le consentement aux privilèges »."
   },
   "pam": {
     "%s requests access to %s": "%s demande l'accès à %s",
@@ -337,7 +337,7 @@
     "Duration in minutes": "Durée en minutes",
     "Open the privileged access page": "Ouvrir la page d'accès à privilèges",
     "Open the privileged access page to approve or reject it": "Ouvrez la page d'accès à privilèges pour l'approuver ou la refuser",
-    "Passwords of the type: %s cannot be rotated by Casdoor": "Casdoor ne peut pas renouveler les mots de passe du type : %s",
+    "Passwords of the type: %s cannot be rotated by Kasdoor": "Kasdoor ne peut pas renouveler les mots de passe du type : %s",
     "Please give a reason for the request": "Veuillez indiquer le motif de la demande",
     "Reason": "Motif",
     "Set the configuration fieldEncryptionKey before saving privileged account passwords": "Définissez la configuration fieldEncryptionKey avant d'enregistrer des mots de passe de comptes à privilèges",

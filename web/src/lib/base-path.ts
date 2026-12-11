@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// the path Casdoor is served under, like "/casdoor", or "" at the root; the server writes it into index.html
+// the path Kasdoor is served under, like "/casdoor", or "" at the root; the server writes it into index.html
 // (basePath in app.conf, see routers/base_path.go)
 function readBasePath(): string {
   if (typeof document === "undefined") {
@@ -42,7 +42,7 @@ export function getRoutePath(pathname: string = window.location.pathname): strin
   return pathname;
 }
 
-// the URL of Casdoor's frontend in this browser, like "https://example.com/casdoor"
+// the URL of Kasdoor's frontend in this browser, like "https://example.com/casdoor"
 export function getOriginUrl(): string {
   return `${window.location.origin}${BasePath}`;
 }

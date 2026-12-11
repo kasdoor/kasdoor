@@ -1,6 +1,6 @@
-// Copyright 2026 Casdoor Inc. All Rights Reserved.
+// Copyright 2026 Kasdoor Inc. All Rights Reserved.
 //
-// This file is part of the commercial and enterprise editions of Casdoor and is licensed under the Casdoor Enterprise
+// This file is part of the commercial and enterprise editions of Kasdoor and is licensed under the Kasdoor Enterprise
 // License, not the Apache License 2.0. You may not use this file except in compliance with that license, see
 // ee/LICENSE.
 
@@ -17,8 +17,8 @@ import (
 
 // The records of an organization with tamper-proof records form a hash chain: each record keeps the SM3 hash of the
 // one before it and its own hash over its content and that previous hash. Changing a record breaks its own hash,
-// deleting or inserting one breaks the link of the next. The chain is kept per Casdoor process: records written by
-// several Casdoor nodes at once into one database interleave into separate chains, which the check reports as breaks.
+// deleting or inserting one breaks the link of the next. The chain is kept per Kasdoor process: records written by
+// several Kasdoor nodes at once into one database interleave into separate chains, which the check reports as breaks.
 
 var (
 	recordChainMutex sync.Mutex

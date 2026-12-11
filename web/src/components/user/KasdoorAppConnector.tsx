@@ -5,23 +5,23 @@ import {Alert, AlertDescription} from "@/components/ui/alert";
 import {Button} from "@/components/ui/button";
 import * as Setting from "@/lib/setting";
 
-export const CasdoorAuthenticatorUrl = "https://app.casdoor.ai";
+export const KasdoorAuthenticatorUrl = "https://app.casdoor.ai";
 
-export function CasdoorAuthenticatorLink({className}: {className?: string}) {
+export function KasdoorAuthenticatorLink({className}: {className?: string}) {
   return (
     <p className={className ?? "text-sm"}>
-      <a href={CasdoorAuthenticatorUrl} target="_blank" rel="noreferrer" className="font-medium text-primary underline underline-offset-4">
-        {i18next.t("mfa:Get the free Casdoor Authenticator app")}
+      <a href={KasdoorAuthenticatorUrl} target="_blank" rel="noreferrer" className="font-medium text-primary underline underline-offset-4">
+        {i18next.t("mfa:Get the free Kasdoor Authenticator app")}
       </a>
     </p>
   );
 }
 
 /**
- * The deep link the Casdoor Authenticator app scans to take over the account's
- * MFA entries. Port of web/src/common/CasdoorAppConnector.js.
+ * The deep link the Kasdoor Authenticator app scans to take over the account's
+ * MFA entries. Port of web/src/common/KasdoorAppConnector.js.
  */
-export function generateCasdoorAppUrl(accessToken: string | undefined, forQrCode = true) {
+export function generateKasdoorAppUrl(accessToken: string | undefined, forQrCode = true) {
   if (!accessToken) {
     return {qrUrl: "", error: i18next.t("general:Access token is empty")};
   }
@@ -35,8 +35,8 @@ export function generateCasdoorAppUrl(accessToken: string | undefined, forQrCode
   return {qrUrl, error: null as string | null};
 }
 
-export function CasdoorAppQrCode({accessToken, icon}: {accessToken?: string; icon?: string}) {
-  const {qrUrl, error} = generateCasdoorAppUrl(accessToken, true);
+export function KasdoorAppQrCode({accessToken, icon}: {accessToken?: string; icon?: string}) {
+  const {qrUrl, error} = generateKasdoorAppUrl(accessToken, true);
 
   if (error) {
     return (
@@ -58,8 +58,8 @@ export function CasdoorAppQrCode({accessToken, icon}: {accessToken?: string; ico
   );
 }
 
-export function CasdoorAppUrl({accessToken}: {accessToken?: string}) {
-  const {qrUrl, error} = generateCasdoorAppUrl(accessToken, false);
+export function KasdoorAppUrl({accessToken}: {accessToken?: string}) {
+  const {qrUrl, error} = generateKasdoorAppUrl(accessToken, false);
 
   if (error) {
     return (

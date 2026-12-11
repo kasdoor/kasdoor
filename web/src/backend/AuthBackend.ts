@@ -1,4 +1,4 @@
-// Copyright 2021 The Casdoor Authors. All Rights Reserved.
+// Copyright 2021 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -207,11 +207,11 @@ async function getLoginHeaders(values): Promise<Record<string, string>> {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
     "Accept-Language": Setting.getAcceptLanguage(),
-    "X-Casdoor-Device": getDeviceId(),
+    "X-Kasdoor-Device": getDeviceId(),
   };
   const assertion = await getDeviceAssertion(values?.organization);
   if (assertion) {
-    headers["X-Casdoor-Device-Assertion"] = assertion;
+    headers["X-Kasdoor-Device-Assertion"] = assertion;
   }
   return headers;
 }

@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -142,7 +142,7 @@ func sendProviderWebhook(webhook *Webhook, record *Record, user *User) (int, str
 	case "Email":
 		title := renderWebhookTemplate(webhook.Title, record, user, false)
 		content := renderWebhookTemplate(webhook.Content, record, user, true)
-		err = SendEmail(provider, title, content, receivers, "Casdoor")
+		err = SendEmail(provider, title, content, receivers, "Kasdoor")
 	case "SMS":
 		err = SendSms(provider, renderWebhookTemplate(webhook.Content, record, user, false), receivers...)
 	case "Notification":

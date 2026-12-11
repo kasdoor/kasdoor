@@ -1,6 +1,6 @@
-// Copyright 2026 Casdoor Inc. All Rights Reserved.
+// Copyright 2026 Kasdoor Inc. All Rights Reserved.
 //
-// This file is part of the commercial and enterprise editions of Casdoor and is licensed under the Casdoor Enterprise
+// This file is part of the commercial and enterprise editions of Kasdoor and is licensed under the Kasdoor Enterprise
 // License, not the Apache License 2.0. You may not use this file except in compliance with that license, see
 // ee/LICENSE.
 
@@ -27,7 +27,7 @@ func getHostname(host string) string {
 	return strings.ToLower(strings.Trim(host, "[]"))
 }
 
-// getCertLoginReturnUrl checks the page that the certificate sign-in goes back to: a sign-in page of this Casdoor,
+// getCertLoginReturnUrl checks the page that the certificate sign-in goes back to: a sign-in page of this Kasdoor,
 // on the host of the request or of the configured origin, as the URL gets the one-time ticket
 func (c *ApiController) getCertLoginReturnUrl(value string) (*url.URL, bool) {
 	if value == "" {

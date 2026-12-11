@@ -1,6 +1,6 @@
-// Copyright 2026 Casdoor Inc. All Rights Reserved.
+// Copyright 2026 Kasdoor Inc. All Rights Reserved.
 //
-// This file is part of the commercial and enterprise editions of Casdoor and is licensed under the Casdoor Enterprise
+// This file is part of the commercial and enterprise editions of Kasdoor and is licensed under the Kasdoor Enterprise
 // License, not the Apache License 2.0. You may not use this file except in compliance with that license, see
 // ee/LICENSE.
 
@@ -21,7 +21,7 @@ import (
 // CloudSignin
 // @Title CloudSignin
 // @Tag Login API
-// @Description signs the owner of a Casdoor Cloud hosted instance in from the Casdoor Cloud console, with a one-time ticket the console signed, posted as the form field "ticket"
+// @Description signs the owner of a Kasdoor Cloud hosted instance in from the Kasdoor Cloud console, with a one-time ticket the console signed, posted as the form field "ticket"
 // @Param   ticket     formData    string  true        "The sign-in ticket"
 // @Success 200 goes on to the console
 // @router /cloud-signin [post]
@@ -54,7 +54,7 @@ func (c *ApiController) CloudSignin() {
 		return
 	}
 
-	detail := "Casdoor Cloud console: " + ticket.Operator
+	detail := "Kasdoor Cloud console: " + ticket.Operator
 	if len(detail) > 100 {
 		detail = detail[:100]
 	}
@@ -72,7 +72,7 @@ func (c *ApiController) writeCloudSigninPage(status int, msg string) {
 		logo = organization.Logo
 		logoDark = organization.LogoDark
 	}
-	logoHtml := fmt.Sprintf(`<img class="logo" src="%s" alt="Casdoor">`, html.EscapeString(logo))
+	logoHtml := fmt.Sprintf(`<img class="logo" src="%s" alt="Kasdoor">`, html.EscapeString(logo))
 	if logoDark != "" {
 		logoHtml = fmt.Sprintf(`<picture><source srcset="%s" media="(prefers-color-scheme: dark)">%s</picture>`, html.EscapeString(logoDark), logoHtml)
 	}
@@ -81,7 +81,7 @@ func (c *ApiController) writeCloudSigninPage(status int, msg string) {
 	if msg == "" {
 		c.Data["json"] = &controllers.Response{Status: "ok"}
 		title = "Signing in"
-		content = `<div class="spinner"></div><h1>Signing you in</h1><p>Taking you to the Casdoor console&hellip;</p>` +
+		content = `<div class="spinner"></div><h1>Signing you in</h1><p>Taking you to the Kasdoor console&hellip;</p>` +
 			`<p class="later">Not redirected? <a href="/">Open the console</a></p>` +
 			`<script>location.replace("/")</script>`
 	} else {

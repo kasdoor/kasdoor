@@ -1,4 +1,4 @@
-// Copyright 2021 The Casdoor Authors. All Rights Reserved.
+// Copyright 2021 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -398,7 +398,7 @@ func (c *ApiController) HandleLoggedIn(application *object.Application, user *ob
 			c.ResponseError(err.Error(), nil)
 			return
 		}
-		ee.CheckSigninRisk(user, clientIp, c.Ctx.Request.Header.Get("X-Casdoor-Device"), c.Ctx.Request.UserAgent(), c.Ctx.Request.Header)
+		ee.CheckSigninRisk(user, clientIp, c.Ctx.Request.Header.Get("X-Kasdoor-Device"), c.Ctx.Request.UserAgent(), c.Ctx.Request.Header)
 		if c.Ctx.Input.Param("sessionSignin") != "true" {
 			object.RunSigninFlows(user, application.Name, clientIp, c.Ctx.Request, object.FlowTriggerPostSignin, nil)
 		}
@@ -748,7 +748,7 @@ func getExistUserByBindingRule(providerItem *object.ProviderItem, provider *obje
 		// Try to find existing user by username (case-insensitive)
 		// This allows OAuth providers (e.g., Wecom) to automatically associate with
 		// existing users when usernames match, particularly useful for enterprise
-		// scenarios where signup is disabled and users already exist in Casdoor
+		// scenarios where signup is disabled and users already exist in Kasdoor
 		if rule == "Name" && (provider.Type != "DingTalk" || (userInfo.UnionId != "" && userInfo.Username == userInfo.UnionId)) {
 			user, err = object.GetUserByName(application.Organization, userInfo.Username)
 			if err != nil {
@@ -843,20 +843,20 @@ func getSigninApplicationByClientId(clientId string, organization string) (*obje
 // signinToUserOrganization lets "organization/username" on the sign-in page of the built-in organization sign in a user
 // of another organization through that organization's default application, as /login/<organization> does
 func signinToUserOrganization(authForm *form.AuthForm) error {
-	if authForm.Type != ResponseTypeLogin || authForm.Organization != object.CasdoorOrganization || !strings.Contains(authForm.Username, "/") {
+	if authForm.Type != ResponseTypeLogin || authForm.Organization != object.KasdoorOrganization || !strings.Contains(authForm.Username, "/") {
 		return nil
 	}
 	organization, username := util.GetOwnerAndNameFromIdNoCheck(authForm.Username)
 	if organization == "" || username == "" {
 		return nil
 	}
-	if organization == object.CasdoorOrganization {
+	if organization == object.KasdoorOrganization {
 		authForm.Username = username
 		return nil
 	}
 
 	application, err := object.GetApplication(util.GetId("admin", authForm.Application))
-	if err != nil || application == nil || application.Organization != object.CasdoorOrganization || application.IsShared || len(application.ExternalUsers) > 0 || len(application.ExternalGroups) > 0 {
+	if err != nil || application == nil || application.Organization != object.KasdoorOrganization || application.IsShared || len(application.ExternalUsers) > 0 || len(application.ExternalGroups) > 0 {
 		return err
 	}
 	// an unknown organization signs in as usual and gets the error of an unknown user
@@ -876,7 +876,7 @@ func signinToUserOrganization(authForm *form.AuthForm) error {
 // and not when unknown users are masked as wrong passwords
 func (c *ApiController) withOtherOrganizationHint(err error, authForm *form.AuthForm) error {
 	var signinErr *object.SigninError
-	if authForm.Type != ResponseTypeLogin || authForm.Organization != object.CasdoorOrganization || conf.GetConfigBool("enableErrorMask") || !errors.As(err, &signinErr) || signinErr.Reason != object.SigninReasonUserNotFound {
+	if authForm.Type != ResponseTypeLogin || authForm.Organization != object.KasdoorOrganization || conf.GetConfigBool("enableErrorMask") || !errors.As(err, &signinErr) || signinErr.Reason != object.SigninReasonUserNotFound {
 		return err
 	}
 	return object.NewSigninError(signinErr.Reason, fmt.Sprintf(c.T("auth:The user: %s doesn't exist. If your account belongs to another organization, sign in on the page /login/<organization> or enter <organization>/<username> as the username"), util.GetId(authForm.Organization, authForm.Username)))
@@ -1796,7 +1796,7 @@ func (c *ApiController) Login() {
 		c.Ctx.Input.SetParam("recordUserId", user.GetId())
 	} else {
 		if c.GetSessionUsername() != "" {
-			// user already signed in to Casdoor, so let the user click the avatar button to do the quick sign-in
+			// user already signed in to Kasdoor, so let the user click the avatar button to do the quick sign-in
 			var application *object.Application
 			application, err = getSigninApplication(fmt.Sprintf("admin/%s", authForm.Application), authForm.Organization)
 			if err != nil {
@@ -1809,7 +1809,7 @@ func (c *ApiController) Login() {
 				return
 			}
 
-			// the application's own idle timeout: an idle Casdoor session can't sign in to it without the password again
+			// the application's own idle timeout: an idle Kasdoor session can't sign in to it without the password again
 			if application.InactiveTimeoutMinutes > 0 && edition.Has(edition.Commercial) {
 				if previousTime, ok := c.Ctx.Input.GetData("previousRequestTime").(time.Time); ok && time.Since(previousTime) > time.Duration(application.InactiveTimeoutMinutes)*time.Minute {
 					c.ClearUserSession()
@@ -1934,7 +1934,7 @@ func (c *ApiController) GetSamlLogin() {
 		return
 	}
 
-	// the redirect binding carries the login_hint the application gave Casdoor on to the IdP, which
+	// the redirect binding carries the login_hint the application gave Kasdoor on to the IdP, which
 	// Microsoft Entra ID and others use to pick or prefill the account
 	if loginHint := c.Ctx.Input.Query("loginHint"); loginHint != "" && method == "GET" {
 		if parsed, err := url.Parse(authURL); err == nil {
@@ -1963,7 +1963,7 @@ func (c *ApiController) HandleSamlLogin() {
 	}
 	redirectTarget := slice[4]
 	if !object.IsValidSamlRedirectURL(redirectTarget, c.Ctx.Request.Host) {
-		c.ResponseError("invalid redirect URL in RelayState: must point to this Casdoor instance")
+		c.ResponseError("invalid redirect URL in RelayState: must point to this Kasdoor instance")
 		return
 	}
 	relayState = url.QueryEscape(relayState)

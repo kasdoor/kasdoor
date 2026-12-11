@@ -1,4 +1,4 @@
-// Copyright 2025 The Casdoor Authors. All Rights Reserved.
+// Copyright 2025 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -92,12 +92,12 @@ func CheckSyncerDatabaseTarget(syncer *Syncer) error {
 		return nil
 	}
 	if strings.EqualFold(syncer.Database, conf.GetConfigString("dbName")) {
-		return fmt.Errorf("the database: %s of the syncer is Casdoor's own database, which cannot be synced", syncer.Database)
+		return fmt.Errorf("the database: %s of the syncer is Kasdoor's own database, which cannot be synced", syncer.Database)
 	}
 	if isTrustedDbHost(syncer.Organization, syncer.Host, syncer.Port) {
 		return nil
 	}
-	return fmt.Errorf("the host: %s:%d of the syncer is Casdoor's own database server, which cannot be synced", syncer.Host, syncer.Port)
+	return fmt.Errorf("the host: %s:%d of the syncer is Kasdoor's own database server, which cannot be synced", syncer.Host, syncer.Port)
 }
 
 func isValidSyncerTable(table string) bool {
@@ -159,7 +159,7 @@ func (p *DatabaseSyncerProvider) InitAdapter() error {
 			if err != nil {
 				return err
 			}
-			// keep the certificate files of the Casdoor process out of the syncer's connection
+			// keep the certificate files of the Kasdoor process out of the syncer's connection
 			sslCerts = " sslrootcert='' sslcert='' sslkey=''"
 		}
 		dataSourceName = fmt.Sprintf("user=%s password=%s host=%s port=%d sslmode=%s dbname=%s%s", p.Syncer.User, quotePostgresDataSourceValue(p.Syncer.Password), p.Syncer.Host, p.Syncer.Port, sslMode, p.Syncer.Database, sslCerts)

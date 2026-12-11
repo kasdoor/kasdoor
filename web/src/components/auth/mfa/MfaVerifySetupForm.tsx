@@ -8,7 +8,7 @@ import {Label} from "@/components/ui/label";
 import {CountryCodeSelect} from "@/components/common/CountryCodeSelect";
 import {SendCodeInput} from "@/components/auth/SendCodeInput";
 import {CodeInput} from "@/components/auth/CodeInput";
-import {CasdoorAuthenticatorLink} from "@/components/user/CasdoorAppConnector";
+import {KasdoorAuthenticatorLink} from "@/components/user/KasdoorAppConnector";
 import {
   EmailMfaType,
   PushMfaType,
@@ -187,7 +187,7 @@ export function MfaVerifySetupForm({mfaProps, application, user, onSuccess, onFa
               <p className="text-center text-sm text-muted-foreground">
                 {i18next.t("mfa:Scan the QR code with your Authenticator App")}
               </p>
-              <CasdoorAuthenticatorLink className="text-center text-sm" />
+              <KasdoorAuthenticatorLink className="text-center text-sm" />
               <p className="text-center text-sm text-muted-foreground">
                 {i18next.t("mfa:Or copy the secret to your Authenticator App")}
               </p>

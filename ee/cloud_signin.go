@@ -1,6 +1,6 @@
-// Copyright 2026 Casdoor Inc. All Rights Reserved.
+// Copyright 2026 Kasdoor Inc. All Rights Reserved.
 //
-// This file is part of the commercial and enterprise editions of Casdoor and is licensed under the Casdoor Enterprise
+// This file is part of the commercial and enterprise editions of Kasdoor and is licensed under the Kasdoor Enterprise
 // License, not the Apache License 2.0. You may not use this file except in compliance with that license, see
 // ee/LICENSE.
 
@@ -20,7 +20,7 @@ const cloudSigninTicketType = "signin"
 // a ticket is good for a minute, longer ones are refused whatever they say
 const maxCloudSigninTicketLifetime = 2 * time.Minute
 
-// CloudSigninTicket is the console of Casdoor Cloud signing the owner of a hosted instance in to it, signed by the
+// CloudSigninTicket is the console of Kasdoor Cloud signing the owner of a hosted instance in to it, signed by the
 // license key. Only a hosted instance (a SaaS license) takes one, and only one made for its license.
 type CloudSigninTicket struct {
 	Type       string `json:"type"`
@@ -65,10 +65,10 @@ func ParseCloudSigninTicket(text string) (*CloudSigninTicket, error) {
 
 	licenseId, kind := edition.GetLicenseIdentity()
 	if kind != edition.KindSaaS {
-		return nil, fmt.Errorf("this Casdoor is not hosted by Casdoor Cloud, it takes no sign-in ticket")
+		return nil, fmt.Errorf("this Kasdoor is not hosted by Kasdoor Cloud, it takes no sign-in ticket")
 	}
 	if licenseId != ticket.License {
-		return nil, fmt.Errorf("the sign-in ticket is for another Casdoor instance")
+		return nil, fmt.Errorf("the sign-in ticket is for another Kasdoor instance")
 	}
 
 	usedCloudTicketMu.Lock()

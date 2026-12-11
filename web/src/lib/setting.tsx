@@ -1,4 +1,4 @@
-// Copyright 2021 The Casdoor Authors. All Rights Reserved.
+// Copyright 2021 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
 
 // Framework-agnostic helpers shared by the whole app. This is the shadcn port of
 // the legacy web/src/Setting.js: the pure logic is kept identical so that the new
-// UI talks to the Casdoor backend exactly like the antd frontend did, while every
+// UI talks to the Kasdoor backend exactly like the antd frontend did, while every
 // antd-specific renderer has been replaced by a shadcn/Tailwind equivalent.
 
 import React from "react";
@@ -120,7 +120,7 @@ export function getFullServerUrl() {
   return `${fullServerUrl}${BasePath}`;
 }
 
-// An OAuth redirect URI on Casdoor's own origin (under its base path) belongs to Casdoor
+// An OAuth redirect URI on Kasdoor's own origin (under its base path) belongs to Kasdoor
 // itself: that whole path serves the frontend, so no client application can live there.
 // Such a request is signed in directly instead of being answered with a code nobody can collect.
 export function isSelfRedirectUri(redirectUri) {
@@ -248,7 +248,7 @@ export function getClickable(text, label: React.ReactNode = text) {
   );
 }
 
-// Sort order coming from the data table, translated to what the Casdoor API expects.
+// Sort order coming from the data table, translated to what the Kasdoor API expects.
 export function toApiSortOrder(order?: "asc" | "desc" | null) {
   if (order === "asc") {
     return "ascend";
@@ -288,17 +288,17 @@ export function getLogo(themes) {
 }
 
 /**
- * Casdoor's own wordmark, which `object/init.go` stores as the built-in
+ * Kasdoor's own wordmark, which `object/init.go` stores as the built-in
  * organization's and application's logo. It is nearly black, so it disappears on
  * a dark sidebar — but it has a `_dark` twin, which `getLogo` returns.
  */
-function isDefaultCasdoorLogo(logo: string | undefined | null) {
+function isDefaultKasdoorLogo(logo: string | undefined | null) {
   return typeof logo === "string" && logo.endsWith("/img/casdoor-logo_1185x256.png");
 }
 
 /**
  * The logo to paint for the current theme: an explicit `logoDark` wins in dark
- * mode, an organization that never replaced Casdoor's default gets the dark
+ * mode, an organization that never replaced Kasdoor's default gets the dark
  * twin of it, and a real custom logo is left alone — the deployment chose it.
  */
 export function getThemedLogo(
@@ -310,7 +310,7 @@ export function getThemedLogo(
     if (logoDark) {
       return logoDark;
     }
-    if (!logo || isDefaultCasdoorLogo(logo)) {
+    if (!logo || isDefaultKasdoorLogo(logo)) {
       return getLogo(themes);
     }
   }
@@ -486,7 +486,7 @@ export const OtherProviderInfo = {
       logo: `${StaticBaseUrl}/img/social_synology.png`,
       url: "https://www.synology.com/en-global/dsm/feature/file_sharing",
     },
-    "Casdoor": {
+    "Kasdoor": {
       logo: `${StaticBaseUrl}/img/casdoor.png`,
       url: "https://casdoor.ai/docs/provider/storage/overview",
     },
@@ -738,7 +738,7 @@ export const OtherProviderInfo = {
     },
   },
   Log: {
-    "Casdoor Permission Log": {
+    "Kasdoor Permission Log": {
       logo: `${StaticBaseUrl}/img/social_default.png`,
       url: "https://casdoor.org",
     },
@@ -1596,7 +1596,7 @@ export function getProviderTypeOptions(category) {
         {id: "ADFS", name: "ADFS"},
         {id: "Baidu", name: "Baidu"},
         {id: "Alipay", name: "Alipay"},
-        {id: "Casdoor", name: "Casdoor"},
+        {id: "Kasdoor", name: "Kasdoor"},
         {id: "Infoflow", name: "Infoflow"},
         {id: "Apple", name: "Apple"},
         {id: "AzureAD", name: "Azure AD"},
@@ -1723,7 +1723,7 @@ export function getProviderTypeOptions(category) {
         {id: "Qiniu Cloud Kodo", name: "Qiniu Cloud Kodo"},
         {id: "Google Cloud Storage", name: "Google Cloud Storage"},
         {id: "Synology", name: "Synology"},
-        {id: "Casdoor", name: "Casdoor"},
+        {id: "Kasdoor", name: "Kasdoor"},
         {id: "CUCloud OSS", name: "CUCloud OSS"},
       ]
     );
@@ -1807,7 +1807,7 @@ export function getProviderTypeOptions(category) {
     ]);
   } else if (category === "Log") {
     return ([
-      {id: "Casdoor Permission Log", name: "Casdoor Permission Log"},
+      {id: "Kasdoor Permission Log", name: "Kasdoor Permission Log"},
       {id: "System Log", name: "System Log"},
       {id: "Agent", name: "Agent"},
       {id: "SELinux Log", name: "SELinux Log"},
@@ -2276,7 +2276,7 @@ export function getUserCommonFields() {
 export function getDefaultFooterContent() {
   // the height is inline rather than an attribute: this HTML is injected into the
   // page, where Tailwind's preflight would otherwise reset it to `height: auto`
-  return `Powered by <a target="_blank" href="https://casdoor.org" rel="noreferrer"><img style="display: inline-block; height: 20px; width: auto; padding-bottom: 3px" alt="Casdoor" src="${StaticBaseUrl}/img/casdoor-logo_1185x256.png"/></a>`;
+  return `Powered by <a target="_blank" href="https://casdoor.org" rel="noreferrer"><img style="display: inline-block; height: 20px; width: auto; padding-bottom: 3px" alt="Kasdoor" src="${StaticBaseUrl}/img/casdoor-logo_1185x256.png"/></a>`;
 }
 
 export function getEmptyFooterContent() {
@@ -2308,7 +2308,7 @@ export function getDefaultHtmlEmailContent() {
 <div class="email-container">
   <div class="header">
         <h3>Casbin Organization</h3>
-        <img src="${StaticBaseUrl}/img/casdoor-logo_1185x256.png" alt="Casdoor Logo" width="300">
+        <img src="${StaticBaseUrl}/img/casdoor-logo_1185x256.png" alt="Kasdoor Logo" width="300">
     </div>
     <p><strong>%{user.friendlyName}</strong>, here is your verification code</p>
     <p>Use this code for your transaction. It's valid for 10 minutes</p>
@@ -2324,7 +2324,7 @@ export function getDefaultHtmlEmailContent() {
     <p>Casbin Team</p>
     <hr>
     <div class="footer">
-        <p>Casdoor is a brand operated by Casbin organization. For more info please refer to <a href="https://casdoor.org">https://casdoor.org</a></p>
+        <p>Kasdoor is a brand operated by Casbin organization. For more info please refer to <a href="https://casdoor.org">https://casdoor.org</a></p>
     </div>
 </div>
 </body>
@@ -2351,9 +2351,9 @@ export function getDefaultInvitationHtmlEmailContent() {
 <div class="email-container">
   <div class="header">
         <h3>Casbin Organization</h3>
-        <img src="${StaticBaseUrl}/img/casdoor-logo_1185x256.png" alt="Casdoor Logo" width="300">
+        <img src="${StaticBaseUrl}/img/casdoor-logo_1185x256.png" alt="Kasdoor Logo" width="300">
     </div>
-    <p>You have been invited into Casdoor</p>
+    <p>You have been invited into Kasdoor</p>
     <div class="code">
         %code
     </div>
@@ -2366,7 +2366,7 @@ export function getDefaultInvitationHtmlEmailContent() {
     <p>Casbin Team</p>
     <hr>
     <div class="footer">
-        <p>Casdoor is a brand operated by Casbin organization. For more info please refer to <a href="https://casdoor.org">https://casdoor.org</a></p>
+        <p>Kasdoor is a brand operated by Casbin organization. For more info please refer to <a href="https://casdoor.org">https://casdoor.org</a></p>
     </div>
 </div>
 </body>

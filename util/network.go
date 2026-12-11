@@ -1,4 +1,4 @@
-// Copyright 2025 The Casdoor Authors. All Rights Reserved.
+// Copyright 2025 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -72,7 +72,7 @@ func parseAddr(address string) (netip.Addr, bool) {
 	return addr, true
 }
 
-// IsCredentialedOrigin reports whether the browser origin may act with the Casdoor session cookie,
+// IsCredentialedOrigin reports whether the browser origin may act with the Kasdoor session cookie,
 // the same origins CorsFilter answers with "Access-Control-Allow-Credentials"
 func IsCredentialedOrigin(origin string, originConf string, host string) bool {
 	if origin == originConf {

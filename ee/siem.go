@@ -1,6 +1,6 @@
-// Copyright 2026 Casdoor Inc. All Rights Reserved.
+// Copyright 2026 Kasdoor Inc. All Rights Reserved.
 //
-// This file is part of the commercial and enterprise editions of Casdoor and is licensed under the Casdoor Enterprise
+// This file is part of the commercial and enterprise editions of Kasdoor and is licensed under the Kasdoor Enterprise
 // License, not the Apache License 2.0. You may not use this file except in compliance with that license, see
 // ee/LICENSE.
 
@@ -65,7 +65,7 @@ func formatCef(event *audit.Event, eventTime time.Time) string {
 			extension = append(extension, pair[0]+"="+cefValueEscaper.Replace(pair[1]))
 		}
 	}
-	return fmt.Sprintf("CEF:0|Casdoor|Casdoor|%s|%s|%s|%d|%s", siemProductVersion, action, action, severity, strings.Join(extension, " "))
+	return fmt.Sprintf("CEF:0|Kasdoor|Kasdoor|%s|%s|%s|%d|%s", siemProductVersion, action, action, severity, strings.Join(extension, " "))
 }
 
 // formatLeef writes the event in IBM Log Event Extended Format 1.0, attributes separated by tabs
@@ -89,5 +89,5 @@ func formatLeef(event *audit.Event, eventTime time.Time) string {
 			attributes = append(attributes, pair[0]+"="+leefValueEscaper.Replace(pair[1]))
 		}
 	}
-	return fmt.Sprintf("LEEF:1.0|Casdoor|Casdoor|%s|%s|%s", siemProductVersion, cefHeaderEscaper.Replace(event.Action), strings.Join(attributes, "\t"))
+	return fmt.Sprintf("LEEF:1.0|Kasdoor|Kasdoor|%s|%s|%s", siemProductVersion, cefHeaderEscaper.Replace(event.Action), strings.Join(attributes, "\t"))
 }

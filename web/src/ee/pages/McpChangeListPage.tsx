@@ -1,6 +1,6 @@
-// Copyright 2026 Casdoor Inc. All Rights Reserved.
+// Copyright 2026 Kasdoor Inc. All Rights Reserved.
 //
-// This file is part of the commercial and enterprise editions of Casdoor and is licensed under the Casdoor Enterprise
+// This file is part of the commercial and enterprise editions of Kasdoor and is licensed under the Kasdoor Enterprise
 // License, not the Apache License 2.0. You may not use this file except in compliance with that license, see
 // ee/LICENSE.
 
@@ -22,7 +22,7 @@ import {useOrganizationOptions} from "@/hooks/use-options";
 import * as McpChangeBackend from "@/ee/backend/McpChangeBackend";
 import * as Setting from "@/lib/setting";
 
-// the records and approvals of Casdoor's own MCP server are kept under this server name
+// the records and approvals of Kasdoor's own MCP server are kept under this server name
 const BuiltinServer = "casdoor";
 
 const actionText = (action: string) => {
@@ -40,7 +40,7 @@ const actionText = (action: string) => {
 
 const actionVariant = (action: string) => (action === "Delete" ? "destructive" : action === "Add" ? "success" : "secondary");
 
-/** What agents changed through Casdoor's own MCP server: who, with which tool, the fields before and after, and rolling a change back. */
+/** What agents changed through Kasdoor's own MCP server: who, with which tool, the fields before and after, and rolling a change back. */
 function ChangeTable({owner}: {owner: string}) {
   const edition = useEdition();
   const canRollback = edition === "Enterprise";
@@ -189,7 +189,7 @@ function ChangeTable({owner}: {owner: string}) {
   );
 }
 
-/** The changes and tool calls that AI agents made through Casdoor's own MCP server. */
+/** The changes and tool calls that AI agents made through Kasdoor's own MCP server. */
 export default function McpChangeListPage() {
   const {account} = useAccount();
   const organizations = useOrganizationOptions();

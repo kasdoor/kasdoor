@@ -38,7 +38,7 @@ func getSiteSigninUrl(casdoorClient *casdoorsdk.Client, scheme string, host stri
 	return getSigninUrl(casdoorClient, callbackUrl, originalPath)
 }
 
-func redirectToCasdoor(casdoorClient *casdoorsdk.Client, w http.ResponseWriter, r *http.Request) {
+func redirectToKasdoor(casdoorClient *casdoorsdk.Client, w http.ResponseWriter, r *http.Request) {
 	signinUrl := getSiteSigninUrl(casdoorClient, getScheme(r), r.Host, r.RequestURI)
 	http.Redirect(w, r, signinUrl, http.StatusFound)
 }
@@ -68,7 +68,7 @@ func getSafeRedirectPath(state string) string {
 func handleAuthCallback(w http.ResponseWriter, r *http.Request) {
 	site := getSiteByDomainWithWww(r.Host)
 	if site == nil {
-		responseError(w, "Casdoor site error: site not found for host: %s", r.Host)
+		responseError(w, "Kasdoor site error: site not found for host: %s", r.Host)
 		return
 	}
 
@@ -79,38 +79,38 @@ func handleSiteCallback(w http.ResponseWriter, r *http.Request, site *object.Sit
 	code := query.Get("code")
 	state := query.Get("state")
 	if code == "" {
-		responseError(w, "Casdoor site error: the code should not be empty")
+		responseError(w, "Kasdoor site error: the code should not be empty")
 		return
 	} else if state == "" {
-		responseError(w, "Casdoor site error: the state should not be empty")
+		responseError(w, "Kasdoor site error: the state should not be empty")
 		return
 	}
 
 	// a site's owner is the organization that owns it, while applications are stored under the "admin" owner
-	application, err := object.GetApplicationByOrganizationAndName(site.Owner, site.CasdoorApplication)
+	application, err := object.GetApplicationByOrganizationAndName(site.Owner, site.KasdoorApplication)
 	if err != nil {
-		responseError(w, "Casdoor site error: casdoorClient.GetOAuthToken() error: %s", err.Error())
+		responseError(w, "Kasdoor site error: casdoorClient.GetOAuthToken() error: %s", err.Error())
 		return
 	}
 	if application == nil {
-		application, err = object.GetApplication(util.GetId("admin", site.CasdoorApplication))
+		application, err = object.GetApplication(util.GetId("admin", site.KasdoorApplication))
 		if err != nil {
-			responseError(w, "Casdoor site error: casdoorClient.GetOAuthToken() error: %s", err.Error())
+			responseError(w, "Kasdoor site error: casdoorClient.GetOAuthToken() error: %s", err.Error())
 			return
 		}
 	}
 	if application == nil {
-		responseError(w, "Casdoor site error: the application: %s does not exist", site.CasdoorApplication)
+		responseError(w, "Kasdoor site error: the application: %s does not exist", site.KasdoorApplication)
 		return
 	}
 
 	token, tokenError, err := object.GetAuthorizationCodeToken(application, application.ClientSecret, code, "", "", conf.GetAcceptLanguage(r.Header.Get("Accept-Language")))
 	if tokenError != nil {
-		responseError(w, "Casdoor site error: casdoorClient.GetOAuthToken() error: %s", tokenError.Error)
+		responseError(w, "Kasdoor site error: casdoorClient.GetOAuthToken() error: %s", tokenError.Error)
 		return
 	}
 	if err != nil {
-		responseError(w, "Casdoor site error: casdoorClient.GetOAuthToken() error: %s", err.Error())
+		responseError(w, "Kasdoor site error: casdoorClient.GetOAuthToken() error: %s", err.Error())
 		return
 	}
 
@@ -124,6 +124,6 @@ func handleSiteCallback(w http.ResponseWriter, r *http.Request, site *object.Sit
 		SameSite: http.SameSiteLaxMode,
 	})
 
-	// absolute, since Traefik resolves a relative Location of forward auth against the Casdoor address
+	// absolute, since Traefik resolves a relative Location of forward auth against the Kasdoor address
 	http.Redirect(w, r, fmt.Sprintf("%s://%s%s", scheme, host, getSafeRedirectPath(state)), http.StatusFound)
 }

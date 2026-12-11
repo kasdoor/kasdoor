@@ -61,7 +61,7 @@
     "The subscription: %s does not exist": "La suscripción: %s no existe",
     "The user: %s doesn't exist. If your account belongs to another organization, sign in on the page /login/<organization> or enter <organization>/<username> as the username": "El usuario: %s no existe. Si su cuenta pertenece a otra organización, inicie sesión en la página /login/<organización> o introduzca <organización>/<usuario> como nombre de usuario",
     "The user: %s is not allowed to sign in to the application: %s by the permissions of the organization: %s": "El usuario: %s no puede iniciar sesión en la aplicación: %s según los permisos de la organización: %s",
-    "This application can only be signed in to from a trusted device, install the Casdoor device agent and enroll this device": "Solo se puede iniciar sesión en esta aplicación desde un dispositivo de confianza, instale el agente de dispositivo de Casdoor e inscriba este dispositivo",
+    "This application can only be signed in to from a trusted device, install the Kasdoor device agent and enroll this device": "Solo se puede iniciar sesión en esta aplicación desde un dispositivo de confianza, instale el agente de dispositivo de Kasdoor e inscriba este dispositivo",
     "This sign-in looks risky and has been blocked, please contact your administrator": "Este inicio de sesión parece arriesgado y se ha bloqueado, póngase en contacto con su administrador",
     "This sign-in looks risky and needs multi-factor authentication, but your account has no email, phone or authenticator to verify, please contact your administrator": "Este inicio de sesión parece arriesgado y requiere autenticación multifactor, pero su cuenta no tiene correo, teléfono ni autenticador para verificar, póngase en contacto con su administrador",
     "Timeout for inactivity of %d minutes": "Sesión cerrada tras %d minutos de inactividad, inicie sesión de nuevo",
@@ -329,7 +329,7 @@
     "The %s password obfuscator key should be %d hexadecimal characters": "La clave del ofuscador de contraseñas %s debe tener %d caracteres hexadecimales",
     "Unknown modify rule %s.": "Regla de modificación desconocida %s.",
     "Unsupported password obfuscator: %s": "Ofuscador de contraseñas no compatible: %s",
-    "adding a new user to the 'built-in' organization is currently disabled. Please note: all users in the 'built-in' organization are global administrators in Casdoor. Refer to the docs: https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself. If you still wish to create a user for the 'built-in' organization, go to the organization's settings page and enable the 'Has privilege consent' option.": "La adición de un nuevo usuario a la organización 'integrada' está actualmente deshabilitada. Tenga en cuenta: todos los usuarios de la organización 'integrada' son administradores globales en Casdoor. Consulte los docs: https://casdoor.org/docs/basic/core-concepts#how  -does-casdoor-manage-itself. Si todavía desea crear un usuario para la organización 'integrada', vaya a la página de configuración de la organización y habilite la opción 'Tiene consentimiento de privilegios'."
+    "adding a new user to the 'built-in' organization is currently disabled. Please note: all users in the 'built-in' organization are global administrators in Kasdoor. Refer to the docs: https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself. If you still wish to create a user for the 'built-in' organization, go to the organization's settings page and enable the 'Has privilege consent' option.": "La adición de un nuevo usuario a la organización 'integrada' está actualmente deshabilitada. Tenga en cuenta: todos los usuarios de la organización 'integrada' son administradores globales en Kasdoor. Consulte los docs: https://casdoor.org/docs/basic/core-concepts#how  -does-casdoor-manage-itself. Si todavía desea crear un usuario para la organización 'integrada', vaya a la página de configuración de la organización y habilite la opción 'Tiene consentimiento de privilegios'."
   },
   "pam": {
     "%s requests access to %s": "%s solicita acceso a %s",
@@ -337,7 +337,7 @@
     "Duration in minutes": "Duración en minutos",
     "Open the privileged access page": "Abrir la página de acceso privilegiado",
     "Open the privileged access page to approve or reject it": "Abra la página de acceso privilegiado para aprobarla o rechazarla",
-    "Passwords of the type: %s cannot be rotated by Casdoor": "Casdoor no puede rotar contraseñas del tipo: %s",
+    "Passwords of the type: %s cannot be rotated by Kasdoor": "Kasdoor no puede rotar contraseñas del tipo: %s",
     "Please give a reason for the request": "Indique un motivo para la solicitud",
     "Reason": "Motivo",
     "Set the configuration fieldEncryptionKey before saving privileged account passwords": "Configure fieldEncryptionKey antes de guardar contraseñas de cuentas privilegiadas",

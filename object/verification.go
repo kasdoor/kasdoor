@@ -1,4 +1,4 @@
-// Copyright 2021 The Casdoor Authors. All Rights Reserved.
+// Copyright 2021 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -120,7 +120,7 @@ func SendVerificationCodeToEmail(organization *Organization, user *User, provide
 	//	code = organization.MasterVerificationCode
 	// }
 
-	// "You have requested a verification code at Casdoor. Here is your code: %s, please enter in 10 minutes."
+	// "You have requested a verification code at Kasdoor. Here is your code: %s, please enter in 10 minutes."
 	content := strings.Replace(provider.Content, "%s", code, 1)
 
 	originFrontend, isOriginTrusted := getTrustedOriginFrontend(host)

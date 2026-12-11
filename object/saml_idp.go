@@ -1,4 +1,4 @@
-// Copyright 2022 The Casdoor Authors. All Rights Reserved.
+// Copyright 2022 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -410,7 +410,7 @@ func (application *Application) isSamlAcsUrlValid(acsUrl string) bool {
 	return false
 }
 
-// getIdpInitiatedAuthnRequest builds the AuthnRequest for IdP-initiated SSO, where the SP doesn't send any AuthnRequest to Casdoor,
+// getIdpInitiatedAuthnRequest builds the AuthnRequest for IdP-initiated SSO, where the SP doesn't send any AuthnRequest to Kasdoor,
 // so the ACS URL and the SP's entity ID are taken from the application's SAML config instead
 func getIdpInitiatedAuthnRequest(application *Application) (saml.AuthNRequest, error) {
 	var authnRequest saml.AuthNRequest
@@ -439,7 +439,7 @@ func getIdpInitiatedAuthnRequest(application *Application) (saml.AuthNRequest, e
 
 // GetSamlResponse generates a SAML2.0 response
 // parameter samlRequest is saml request in base64 format, it is empty for IdP-initiated SSO
-// parameter sessionId is the Casdoor session the SP signs in with, SAML Single Logout ends it again
+// parameter sessionId is the Kasdoor session the SP signs in with, SAML Single Logout ends it again
 func GetSamlResponse(application *Application, user *User, samlRequest string, host string, sessionId string) (string, string, string, error) {
 	// request type
 	method := "GET"

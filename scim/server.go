@@ -1,4 +1,4 @@
-// Copyright 2023 The Casdoor Authors. All Rights Reserved.
+// Copyright 2023 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -174,7 +174,7 @@ func GetScimServer() scim.Server {
 			ID:          optional.NewString("User"),
 			Name:        "User",
 			Endpoint:    "/Users",
-			Description: optional.NewString("User Account in Casdoor"),
+			Description: optional.NewString("User Account in Kasdoor"),
 			Schema:      userSchema,
 			SchemaExtensions: []scim.SchemaExtension{
 				{Schema: userExtension},
@@ -185,7 +185,7 @@ func GetScimServer() scim.Server {
 			ID:          optional.NewString("Group"),
 			Name:        "Group",
 			Endpoint:    "/Groups",
-			Description: optional.NewString("Group in Casdoor"),
+			Description: optional.NewString("Group in Kasdoor"),
 			Schema:      groupSchema,
 			SchemaExtensions: []scim.SchemaExtension{
 				{Schema: groupExtension},

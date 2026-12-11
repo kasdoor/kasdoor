@@ -1,6 +1,6 @@
-// Copyright 2026 Casdoor Inc. All Rights Reserved.
+// Copyright 2026 Kasdoor Inc. All Rights Reserved.
 //
-// This file is part of the commercial and enterprise editions of Casdoor and is licensed under the Casdoor Enterprise
+// This file is part of the commercial and enterprise editions of Kasdoor and is licensed under the Kasdoor Enterprise
 // License, not the Apache License 2.0. You may not use this file except in compliance with that license, see
 // ee/LICENSE.
 
@@ -116,7 +116,7 @@ func getRandomHex(n int) string {
 }
 
 // GetMcpTraceContext returns the trace ID of a tool call and the W3C traceparent for the upstream MCP server: the trace
-// of the caller's traceparent when it has one, then the caller's own X-Casdoor-Trace-Id, otherwise a new trace
+// of the caller's traceparent when it has one, then the caller's own X-Kasdoor-Trace-Id, otherwise a new trace
 func GetMcpTraceContext(traceparent string, customTraceId string) (string, string) {
 	spanId := getRandomHex(8)
 	match := traceparentRegex.FindStringSubmatch(strings.ToLower(strings.TrimSpace(traceparent)))
@@ -134,7 +134,7 @@ func GetMcpTraceContext(traceparent string, customTraceId string) (string, strin
 
 // GetMcpIdentityToken signs a short-lived JWT for the upstream MCP server with the certificate of the server's
 // application: who the user is, their groups and roles, the agent acting for them and the trace of the call. The MCP
-// server verifies it with the JWKS of Casdoor and can pass it on to the business systems behind it.
+// server verifies it with the JWKS of Kasdoor and can pass it on to the business systems behind it.
 func GetMcpIdentityToken(server *object.Server, caller *McpCaller, traceId string, tool string, host string) (string, string, error) {
 	application, err := object.LookupApplication("admin", server.Application)
 	if err != nil {

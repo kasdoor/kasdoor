@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -175,7 +175,7 @@ func (c *ApiController) VerifySsfStream() {
 	c.ResponseOk()
 }
 
-// setSsfStreamIssuer keeps the issuer that the receivers know Casdoor by, as the events are sent in the background
+// setSsfStreamIssuer keeps the issuer that the receivers know Kasdoor by, as the events are sent in the background
 func (c *ApiController) setSsfStreamIssuer(stream *object.SsfStream) {
 	if stream.Issuer != "" || stream.Application == "" {
 		return
@@ -457,7 +457,7 @@ func (c *ApiController) SsfStreamStatus() {
 // SsfStreamVerification
 // @Title SsfStreamVerification
 // @Tag SSF API
-// @Description the SSF verification endpoint: asks Casdoor to send a verification event that echoes the state
+// @Description the SSF verification endpoint: asks Kasdoor to send a verification event that echoes the state
 // @Success 204 {object} controllers.Response The Response object
 // @router /ssf/verify [post]
 func (c *ApiController) SsfStreamVerification() {

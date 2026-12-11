@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -69,7 +69,7 @@ export function DevicePostureCell({device}: {device: any}) {
   );
 }
 
-/** The computers enrolled with the Casdoor device agent, which an admin trusts or blocks. */
+/** The computers enrolled with the Kasdoor device agent, which an admin trusts or blocks. */
 export default function DeviceListPage() {
   const organizationName = useRequestOrganization();
 

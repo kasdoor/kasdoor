@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -340,7 +340,7 @@ func buildOpenClawRawTranscriptResource(logProvider *Provider, storageProvider *
 		CreatedTime: createdTime,
 		User:        "",
 		Provider:    storageProvider.Name,
-		Application: CasdoorApplication,
+		Application: KasdoorApplication,
 		Tag:         openClawTranscriptResourceTag,
 		Parent:      getOpenClawTranscriptResourceParent(logProvider.Owner, logProvider.Name, sessionID),
 		FileName:    filepath.Base(transcriptPath),

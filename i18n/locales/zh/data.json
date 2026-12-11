@@ -61,7 +61,7 @@
     "The subscription: %s does not exist": "订阅：%s 不存在",
     "The user: %s doesn't exist. If your account belongs to another organization, sign in on the page /login/<organization> or enter <organization>/<username> as the username": "用户：%s 不存在。如果你的账号属于其他组织，请在 /login/<组织名> 页面登录，或在用户名处输入 <组织名>/<用户名>",
     "The user: %s is not allowed to sign in to the application: %s by the permissions of the organization: %s": "用户: %s 不能登录应用: %s，被组织: %s 的权限拒绝",
-    "This application can only be signed in to from a trusted device, install the Casdoor device agent and enroll this device": "该应用只能从受信任的设备登录，请安装 Casdoor 设备代理并登记本机",
+    "This application can only be signed in to from a trusted device, install the Kasdoor device agent and enroll this device": "该应用只能从受信任的设备登录，请安装 Kasdoor 设备代理并登记本机",
     "This sign-in looks risky and has been blocked, please contact your administrator": "本次登录存在风险，已被拦截，请联系管理员",
     "This sign-in looks risky and needs multi-factor authentication, but your account has no email, phone or authenticator to verify, please contact your administrator": "本次登录存在风险，需要多因素认证，但您的账号没有可用于验证的邮箱、手机或身份验证器，请联系管理员",
     "Timeout for inactivity of %d minutes": "已空闲 %d 分钟，请重新登录",
@@ -329,7 +329,7 @@
     "The %s password obfuscator key should be %d hexadecimal characters": "%s 密码混淆的密钥应为 %d 位十六进制字符",
     "Unknown modify rule %s.": "未知的修改规则: %s",
     "Unsupported password obfuscator: %s": "不支持的密码混淆方式：%s",
-    "adding a new user to the 'built-in' organization is currently disabled. Please note: all users in the 'built-in' organization are global administrators in Casdoor. Refer to the docs: https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself. If you still wish to create a user for the 'built-in' organization, go to the organization's settings page and enable the 'Has privilege consent' option.": "目前，向'built-in'组织添加新用户的功能已禁用。请注意：'built-in'组织中的所有用户均为Casdoor的全局管理员。请参阅文档：https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself。如果您仍希望为built-in组织创建用户，请转到该组织的设置页面并启用“特权同意”选项。"
+    "adding a new user to the 'built-in' organization is currently disabled. Please note: all users in the 'built-in' organization are global administrators in Kasdoor. Refer to the docs: https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself. If you still wish to create a user for the 'built-in' organization, go to the organization's settings page and enable the 'Has privilege consent' option.": "目前，向'built-in'组织添加新用户的功能已禁用。请注意：'built-in'组织中的所有用户均为Kasdoor的全局管理员。请参阅文档：https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself。如果您仍希望为built-in组织创建用户，请转到该组织的设置页面并启用“特权同意”选项。"
   },
   "pam": {
     "%s requests access to %s": "%s 申请访问 %s",
@@ -337,7 +337,7 @@
     "Duration in minutes": "时长（分钟）",
     "Open the privileged access page": "打开特权访问页面",
     "Open the privileged access page to approve or reject it": "打开特权访问页面批准或驳回",
-    "Passwords of the type: %s cannot be rotated by Casdoor": "Casdoor 不能轮换 %s 类型的密码",
+    "Passwords of the type: %s cannot be rotated by Kasdoor": "Kasdoor 不能轮换 %s 类型的密码",
     "Please give a reason for the request": "请填写申请理由",
     "Reason": "理由",
     "Set the configuration fieldEncryptionKey before saving privileged account passwords": "保存特权账号密码前，请先设置配置项 fieldEncryptionKey",

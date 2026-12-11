@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -96,7 +96,7 @@ func ValidateKerberosToken(organization *Organization, spnegoTokenBase64 string)
 	return username, nil
 }
 
-// GetUserByKerberosName looks up a Casdoor user by their Kerberos principal name.
+// GetUserByKerberosName looks up a Kasdoor user by their Kerberos principal name.
 // It strips the realm part (e.g., "user@REALM.COM" -> "user") and searches by username.
 func GetUserByKerberosName(organizationName string, kerberosUsername string) (*User, error) {
 	username := kerberosUsername

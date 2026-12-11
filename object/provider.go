@@ -1,4 +1,4 @@
-// Copyright 2021 The Casdoor Authors. All Rights Reserved.
+// Copyright 2021 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -770,7 +770,7 @@ func FromProviderToIdpInfo(ctx *context.Context, provider *Provider) (*idp.Provi
 			providerInfo.ClientId = provider.ClientId2
 			providerInfo.ClientSecret = provider.ClientSecret2
 		}
-	} else if provider.Type == "ADFS" || provider.Type == "AzureAD" || provider.Type == "AzureADB2C" || provider.Type == "Casdoor" || provider.Type == "Okta" || provider.Type == "OIDC" {
+	} else if provider.Type == "ADFS" || provider.Type == "AzureAD" || provider.Type == "AzureADB2C" || provider.Type == "Kasdoor" || provider.Type == "Okta" || provider.Type == "OIDC" {
 		providerInfo.HostUrl = provider.Domain
 	} else if provider.Type == "Alipay" && provider.Cert != "" {
 		cert, err := GetCertEx(util.GetId(provider.Owner, provider.Cert))
@@ -809,7 +809,7 @@ func GetLogProviderFromProvider(provider *Provider) (log.LogProvider, error) {
 		return nil, fmt.Errorf("provider %s category is not Log", provider.Name)
 	}
 
-	if provider.Type == "Casdoor Permission Log" {
+	if provider.Type == "Kasdoor Permission Log" {
 		return log.NewPermissionLogProvider(provider.Name, func(owner, createdTime, providerName, message string) error {
 			name := log.GenerateEntryName()
 			entry := &Entry{
@@ -819,7 +819,7 @@ func GetLogProviderFromProvider(provider *Provider) (log.LogProvider, error) {
 				UpdatedTime: createdTime,
 				DisplayName: name,
 				Provider:    providerName,
-				Application: CasdoorApplication,
+				Application: KasdoorApplication,
 				Message:     message,
 			}
 			_, err := AddEntry(entry)
@@ -838,7 +838,7 @@ func GetLogProviderFromProvider(provider *Provider) (log.LogProvider, error) {
 			name := log.GenerateEntryName()
 			currentTime := util.GetCurrentTime()
 			entry := &Entry{
-				Owner:       CasdoorOrganization,
+				Owner:       KasdoorOrganization,
 				Name:        name,
 				CreatedTime: currentTime,
 				UpdatedTime: currentTime,

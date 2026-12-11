@@ -1,4 +1,4 @@
-// Copyright 2021 The Casdoor Authors. All Rights Reserved.
+// Copyright 2021 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -849,7 +849,7 @@ func checkDynamicClientSession(ctx *context.Context, urlPath string) bool {
 	}
 
 	// otherwise it is the browser, sending only the cookie that the token-authenticated response left behind:
-	// sign that session out and go on as anonymous, so the login page and the rest of Casdoor keep working there
+	// sign that session out and go on as anonymous, so the login page and the rest of Kasdoor keep working there
 	err = clearSessionOfToken(ctx)
 	if err != nil {
 		responseError(ctx, err.Error())

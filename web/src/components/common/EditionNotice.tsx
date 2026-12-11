@@ -99,7 +99,7 @@ export function LicenseBanner() {
   if (!info?.error && info?.upgradeOrder) {
     return (
       <div className="border-b border-primary/30 bg-primary/5 px-4 py-2 text-sm md:px-6">
-        {i18next.t("system:Casdoor support suggests upgrading to")} {info.upgradeOrder.version}
+        {i18next.t("system:Kasdoor support suggests upgrading to")} {info.upgradeOrder.version}
         {info.upgradeOrder.note ? `: ${info.upgradeOrder.note}` : ""}{" "}
         <Link to="/sysinfo" className="font-medium underline underline-offset-2">
           {i18next.t("system:Go to upgrade")}

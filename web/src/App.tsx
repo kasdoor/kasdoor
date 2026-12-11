@@ -1,4 +1,4 @@
-// Copyright 2021 The Casdoor Authors. All Rights Reserved.
+// Copyright 2021 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -179,7 +179,7 @@ Auth.initAuthWithConfig({
 
 /**
  * When the organization marks an MFA item as "Required" and the user has not set
- * it up yet, Casdoor parks them on the setup wizard right after sign-in.
+ * it up yet, Kasdoor parks them on the setup wizard right after sign-in.
  */
 function useRequiredMfaRedirect() {
   const {account} = useAccount();

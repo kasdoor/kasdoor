@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -30,7 +30,7 @@ const PendingKey = "casdoor_vault_connect";
 
 /**
  * An agent needs the user's account at another service, e.g. GitHub or Google, and sent the user here: the user
- * connects the account, and lets the agent use it. Casdoor keeps the tokens and gives them only to the agents the
+ * connects the account, and lets the agent use it. Kasdoor keeps the tokens and gives them only to the agents the
  * user allowed, through token exchange.
  */
 export default function VaultConnectPage() {
@@ -153,7 +153,7 @@ export default function VaultConnectPage() {
           ) : null}
         </dl>
         <p className="text-xs text-muted-foreground">
-          {i18next.t("agent:Casdoor keeps the tokens of your account and gives them only to the agents you allow. The agent never sees your password")}
+          {i18next.t("agent:Kasdoor keeps the tokens of your account and gives them only to the agents you allow. The agent never sees your password")}
         </p>
         <div className="flex flex-col gap-2">
           {credential ? (

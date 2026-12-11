@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -30,7 +30,7 @@ var (
 	reRootRelativeUrl = regexp.MustCompile(`\b(src|href|data-casdoor-local)="/([^/"])`)
 )
 
-// RequestPathMiddleware cleans the request path, so the filters see the same path as the router. It also lets Casdoor
+// RequestPathMiddleware cleans the request path, so the filters see the same path as the router. It also lets Kasdoor
 // run under a path like "https://example.com/casdoor": the prefix is removed before routing, so it works both when the
 // reverse proxy keeps the prefix and when it strips it
 func RequestPathMiddleware(next http.Handler) http.Handler {

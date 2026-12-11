@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -288,7 +288,7 @@ func (token *Token) IsTokenUsedUp() bool {
 	return token != nil && token.MaxUses > 0 && token.UseCount >= token.MaxUses
 }
 
-// getSubjectTokenRecord finds the token record of a Casdoor subject token
+// getSubjectTokenRecord finds the token record of a Kasdoor subject token
 func getSubjectTokenRecord(subjectToken string, subjectTokenType string) (*Token, error) {
 	if subjectTokenType == "urn:ietf:params:oauth:token-type:id_token" {
 		return GetTokenByIdToken(subjectToken)

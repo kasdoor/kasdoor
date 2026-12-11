@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -211,7 +211,7 @@ type CertLoginPolicy struct {
 	// there, the same origin's /api/login/cert when empty (a reverse proxy passing the client certificate)
 	LoginUrl string `json:"loginUrl"`
 	// optional, an action of kind "cert" installed from the Marketplace that checks the certificates instead of
-	// Casdoor, for the algorithms Casdoor doesn't verify itself
+	// Kasdoor, for the algorithms Kasdoor doesn't verify itself
 	Verifier string `json:"verifier"`
 }
 
@@ -270,7 +270,7 @@ type EnterprisePolicy struct {
 	DelegatedAdmins []*DelegatedAdmin `json:"delegatedAdmins"`
 	CertLogin       *CertLoginPolicy  `json:"certLogin"`
 
-	// which changes that agents make through Casdoor's own MCP server wait for an admin's approval: "" none,
+	// which changes that agents make through Kasdoor's own MCP server wait for an admin's approval: "" none,
 	// "Delete" the deletions, "Write" all of them
 	McpApproval string `json:"mcpApproval"`
 

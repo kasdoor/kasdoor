@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -568,11 +568,11 @@ func callFlowHttp(step *FlowStep, env *FlowEnv, result *FlowResult) (string, err
 		return "", err
 	}
 	request.Header.Set("Content-Type", "application/json")
-	request.Header.Set("User-Agent", "Casdoor-Flow")
+	request.Header.Set("User-Agent", "Kasdoor-Flow")
 	if secret := step.Params["secret"]; secret != "" {
 		mac := hmac.New(sha256.New, []byte(secret))
 		mac.Write(body)
-		request.Header.Set("X-Casdoor-Signature", "sha256="+hex.EncodeToString(mac.Sum(nil)))
+		request.Header.Set("X-Kasdoor-Signature", "sha256="+hex.EncodeToString(mac.Sum(nil)))
 	}
 	for _, line := range strings.Split(step.Params["headers"], "\n") {
 		if key, value, ok := strings.Cut(line, ":"); ok && strings.TrimSpace(key) != "" {

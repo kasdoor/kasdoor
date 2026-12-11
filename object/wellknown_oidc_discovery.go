@@ -1,4 +1,4 @@
-// Copyright 2021 The Casdoor Authors. All Rights Reserved.
+// Copyright 2021 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -371,7 +371,7 @@ func getJsonWebKeySetCerts(applicationName string) ([]*Cert, error) {
 	return certs, nil
 }
 
-// getSigningCerts leaves out the certs that can't sign the tokens of Casdoor: a certificate without its private key, and
+// getSigningCerts leaves out the certs that can't sign the tokens of Kasdoor: a certificate without its private key, and
 // the client certificate of private_key_jwt, whose key is the client's. A token signed by such a key would otherwise
 // pass a resource server that trusts the JWKS.
 func getSigningCerts(certs []*Cert) ([]*Cert, error) {

@@ -1,4 +1,4 @@
-// Copyright 2024 The Casdoor Authors. All Rights Reserved.
+// Copyright 2024 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -1089,7 +1089,7 @@ func GetTokenExchangeToken(application *Application, clientSecret string, subjec
 	return token, nil, nil
 }
 
-// getSubjectTokenUser returns the user of an active subject token issued by Casdoor to the application, and the token's
+// getSubjectTokenUser returns the user of an active subject token issued by Kasdoor to the application, and the token's
 // scope. consumeUse counts one use of a task token; a token exchange takes over its remaining uses instead.
 func getSubjectTokenUser(application *Application, subjectToken string, subjectTokenType string, consumeUse bool) (*User, string, *TokenError, error) {
 	subjectOwner, subjectName, subjectScope, tokenError, err := parseAndValidateSubjectToken(subjectToken, application.ClientId)

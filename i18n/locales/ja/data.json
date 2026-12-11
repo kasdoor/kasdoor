@@ -61,7 +61,7 @@
     "The subscription: %s does not exist": "サブスクリプション：%s は存在しません",
     "The user: %s doesn't exist. If your account belongs to another organization, sign in on the page /login/<organization> or enter <organization>/<username> as the username": "ユーザー：%s は存在しません。アカウントが別の組織に属している場合は、/login/<組織名> のページでサインインするか、ユーザー名に <組織名>/<ユーザー名> と入力してください",
     "The user: %s is not allowed to sign in to the application: %s by the permissions of the organization: %s": "ユーザー: %s はアプリケーション: %s へのサインインを組織: %s の権限で許可されていません",
-    "This application can only be signed in to from a trusted device, install the Casdoor device agent and enroll this device": "このアプリには信頼済みデバイスからのみサインインできます。Casdoor デバイスエージェントをインストールしてこのデバイスを登録してください",
+    "This application can only be signed in to from a trusted device, install the Kasdoor device agent and enroll this device": "このアプリには信頼済みデバイスからのみサインインできます。Kasdoor デバイスエージェントをインストールしてこのデバイスを登録してください",
     "This sign-in looks risky and has been blocked, please contact your administrator": "このサインインはリスクが高いためブロックされました。管理者に連絡してください",
     "This sign-in looks risky and needs multi-factor authentication, but your account has no email, phone or authenticator to verify, please contact your administrator": "このサインインはリスクが高いため多要素認証が必要ですが、アカウントに確認用のメール、電話、認証アプリがありません。管理者に連絡してください",
     "Timeout for inactivity of %d minutes": "%d 分間操作がなかったため、再度サインインしてください",
@@ -329,7 +329,7 @@
     "The %s password obfuscator key should be %d hexadecimal characters": "%s パスワード難読化のキーは %d 桁の16進数文字である必要があります",
     "Unknown modify rule %s.": "未知の変更ルール%s。",
     "Unsupported password obfuscator: %s": "サポートされていないパスワード難読化方式：%s",
-    "adding a new user to the 'built-in' organization is currently disabled. Please note: all users in the 'built-in' organization are global administrators in Casdoor. Refer to the docs: https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself. If you still wish to create a user for the 'built-in' organization, go to the organization's settings page and enable the 'Has privilege consent' option.": "「built-in」（組み込み）組織への新しいユーザーの追加は現在無効になっています。注意：「built-in」組織のすべてのユーザーは、Casdoor のグローバル管理者です。ドキュメントを参照してください：https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself。「built-in」組織のユーザーを作成したい場合は、組織の設定ページに移動し、「特権同意を持つ」オプションを有効にしてください。"
+    "adding a new user to the 'built-in' organization is currently disabled. Please note: all users in the 'built-in' organization are global administrators in Kasdoor. Refer to the docs: https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself. If you still wish to create a user for the 'built-in' organization, go to the organization's settings page and enable the 'Has privilege consent' option.": "「built-in」（組み込み）組織への新しいユーザーの追加は現在無効になっています。注意：「built-in」組織のすべてのユーザーは、Kasdoor のグローバル管理者です。ドキュメントを参照してください：https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself。「built-in」組織のユーザーを作成したい場合は、組織の設定ページに移動し、「特権同意を持つ」オプションを有効にしてください。"
   },
   "pam": {
     "%s requests access to %s": "%s が %s へのアクセスを申請しました",
@@ -337,7 +337,7 @@
     "Duration in minutes": "期間（分）",
     "Open the privileged access page": "特権アクセスのページを開く",
     "Open the privileged access page to approve or reject it": "特権アクセスのページを開いて承認または却下してください",
-    "Passwords of the type: %s cannot be rotated by Casdoor": "Casdoor は種類 %s のパスワードをローテーションできません",
+    "Passwords of the type: %s cannot be rotated by Kasdoor": "Kasdoor は種類 %s のパスワードをローテーションできません",
     "Please give a reason for the request": "申請理由を入力してください",
     "Reason": "理由",
     "Set the configuration fieldEncryptionKey before saving privileged account passwords": "特権アカウントのパスワードを保存する前に、設定 fieldEncryptionKey を設定してください",

@@ -1,4 +1,4 @@
-// Copyright 2022 The Casdoor Authors. All Rights Reserved.
+// Copyright 2022 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -97,7 +97,7 @@ func (c *ApiController) HandleSamlLogout() {
 
 	samlRequest := c.Ctx.Input.Query("SAMLRequest")
 	if samlRequest == "" {
-		// The SP answers a LogoutRequest of Casdoor
+		// The SP answers a LogoutRequest of Kasdoor
 		err = object.CheckSamlLogoutResponse(application, c.Ctx.Input.Query("SAMLResponse"))
 		if err != nil {
 			c.ResponseError(err.Error())

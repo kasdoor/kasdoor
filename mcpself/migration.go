@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -92,7 +92,7 @@ func getMigrationTools() []McpTool {
 	return []McpTool{
 		{
 			Name:        "get_migrations",
-			Description: "List the migrations of an organization and the import actions installed in it. A migration moves the users, groups, roles, applications and signing keys of another identity system, such as Auth0 or Keycloak, into a Casdoor organization through an import action from the Marketplace, keeping the user IDs, password hashes and client IDs and secrets. Use it instead of adding the objects one by one.",
+			Description: "List the migrations of an organization and the import actions installed in it. A migration moves the users, groups, roles, applications and signing keys of another identity system, such as Auth0 or Keycloak, into a Kasdoor organization through an import action from the Marketplace, keeping the user IDs, password hashes and client IDs and secrets. Use it instead of adding the objects one by one.",
 			InputSchema: map[string]interface{}{
 				"type":       "object",
 				"properties": map[string]interface{}{"organization": organization},
@@ -110,7 +110,7 @@ func getMigrationTools() []McpTool {
 		},
 		{
 			Name:        "plan_migration",
-			Description: "Create or update a migration and preview it: the import action reads the other identity system and the report tells what would be added, without changing anything. Show the report to the user before applying it. Actions that read export files, such as Keycloak Migration, need the files uploaded on the migration page of the Casdoor admin console instead.",
+			Description: "Create or update a migration and preview it: the import action reads the other identity system and the report tells what would be added, without changing anything. Show the report to the user before applying it. Actions that read export files, such as Keycloak Migration, need the files uploaded on the migration page of the Kasdoor admin console instead.",
 			InputSchema: map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
@@ -231,7 +231,7 @@ func getMigrationsText(organization string) (string, error) {
 		result.Migrations = append(result.Migrations, migrationItem{Name: m.Name, DisplayName: m.DisplayName, Action: m.Plugin, Host: m.Host, State: m.State, UpdatedTime: m.UpdatedTime})
 	}
 	if len(actions) == 0 {
-		result.Note = fmt.Sprintf("No import action is installed in the organization: %s. An admin installs one in the Casdoor admin console under Identity > Marketplace, such as Auth0 Migration (auth0-migration) or Keycloak Migration (keycloak-migration).", organization)
+		result.Note = fmt.Sprintf("No import action is installed in the organization: %s. An admin installs one in the Kasdoor admin console under Identity > Marketplace, such as Auth0 Migration (auth0-migration) or Keycloak Migration (keycloak-migration).", organization)
 	}
 	return util.StructToJsonFormatted(result), nil
 }
@@ -274,7 +274,7 @@ func getImportAction(organization string, name string) (string, error) {
 
 	switch {
 	case len(actions) == 0:
-		return "", fmt.Errorf("no import action is installed in the organization: %s, an admin installs one in the Casdoor admin console under Identity > Marketplace, such as Auth0 Migration or Keycloak Migration", organization)
+		return "", fmt.Errorf("no import action is installed in the organization: %s, an admin installs one in the Kasdoor admin console under Identity > Marketplace, such as Auth0 Migration or Keycloak Migration", organization)
 	case name != "":
 		return "", fmt.Errorf("the import action: %s is not installed in the organization: %s, the installed ones are: %s", name, organization, strings.Join(names, ", "))
 	case len(actions) > 1:

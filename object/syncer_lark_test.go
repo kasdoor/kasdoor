@@ -1,4 +1,4 @@
-// Copyright 2025 The Casdoor Authors. All Rights Reserved.
+// Copyright 2025 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -34,7 +34,7 @@ func TestLarkUserToOriginalUserDefaultEmail(t *testing.T) {
 func TestLarkUserToOriginalUserEnterpriseEmail(t *testing.T) {
 	provider := &LarkSyncerProvider{Syncer: &Syncer{
 		TableColumns: []*TableColumn{
-			{Name: "enterprise_email", CasdoorName: "Email"},
+			{Name: "enterprise_email", KasdoorName: "Email"},
 		},
 	}}
 
@@ -57,7 +57,7 @@ func TestLarkUserToOriginalUserEnterpriseEmail(t *testing.T) {
 func TestLarkUserToOriginalUserUnknownColumnIsIgnored(t *testing.T) {
 	provider := &LarkSyncerProvider{Syncer: &Syncer{
 		TableColumns: []*TableColumn{
-			{Name: "enterprise_mail", CasdoorName: "Email"}, // typo on purpose
+			{Name: "enterprise_mail", KasdoorName: "Email"}, // typo on purpose
 		},
 	}}
 

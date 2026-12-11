@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -231,7 +231,7 @@ func checkFlowActionParams(step *FlowStep) string {
 			return message
 		}
 		if isReservedClaim(step.Params["name"]) {
-			return fmt.Sprintf("the claim: %s is set by Casdoor and can't be changed", step.Params["name"])
+			return fmt.Sprintf("the claim: %s is set by Kasdoor and can't be changed", step.Params["name"])
 		}
 	case FlowActionSetUserField:
 		if message := need("field"); message != "" {

@@ -1,4 +1,4 @@
-// Copyright 2021 The Casdoor Authors. All Rights Reserved.
+// Copyright 2021 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -40,7 +40,7 @@ func setCorsHeadersWithCredentials(ctx *context.Context, origin string, allowCre
 	if origin != "" {
 		ctx.Output.Header(headerAllowOrigin, origin)
 		ctx.Output.Header(headerAllowMethods, "POST, GET, OPTIONS, DELETE")
-		ctx.Output.Header(headerAllowHeaders, "Content-Type, Authorization, X-Requested-With, X-Casdoor-Device, Mcp-Protocol-Version")
+		ctx.Output.Header(headerAllowHeaders, "Content-Type, Authorization, X-Requested-With, X-Kasdoor-Device, Mcp-Protocol-Version")
 		if allowCredentials {
 			ctx.Output.Header(headerAllowCredentials, "true")
 		}
@@ -52,7 +52,7 @@ func setCorsHeadersWithCredentials(ctx *context.Context, origin string, allowCre
 }
 
 func CorsFilter(ctx *context.Context) {
-	// The CORS headers vary by Origin, so caches in front of Casdoor must key on it.
+	// The CORS headers vary by Origin, so caches in front of Kasdoor must key on it.
 	ctx.ResponseWriter.Header().Add(headerVary, headerOrigin)
 
 	origin := ctx.Input.Header(headerOrigin)

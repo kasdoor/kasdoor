@@ -1,6 +1,6 @@
-// Copyright 2026 Casdoor Inc. All Rights Reserved.
+// Copyright 2026 Kasdoor Inc. All Rights Reserved.
 //
-// This file is part of the commercial and enterprise editions of Casdoor and is licensed under the Casdoor Enterprise
+// This file is part of the commercial and enterprise editions of Kasdoor and is licensed under the Kasdoor Enterprise
 // License, not the Apache License 2.0. You may not use this file except in compliance with that license, see
 // ee/LICENSE.
 
@@ -15,7 +15,7 @@ import (
 
 // MigratePasswordOnSignin moves the password of a user imported without one (from Authing or another system that
 // doesn't export password hashes) on the first sign-in: the organization's password migration action asks the old
-// system, and Casdoor keeps the password from then on. Users who already have a password never reach the old system.
+// system, and Kasdoor keeps the password from then on. Users who already have a password never reach the old system.
 func MigratePasswordOnSignin(organization string, username string, password string) (*object.User, error) {
 	policy := GetCachedSecurityPolicy(organization)
 	if policy == nil || policy.PasswordMigrationPlugin == "" || password == "" {

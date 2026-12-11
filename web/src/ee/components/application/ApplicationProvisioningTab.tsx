@@ -1,6 +1,6 @@
-// Copyright 2026 Casdoor Inc. All Rights Reserved.
+// Copyright 2026 Kasdoor Inc. All Rights Reserved.
 //
-// This file is part of the commercial and enterprise editions of Casdoor and is licensed under the Casdoor Enterprise
+// This file is part of the commercial and enterprise editions of Kasdoor and is licensed under the Kasdoor Enterprise
 // License, not the Apache License 2.0. You may not use this file except in compliance with that license, see
 // ee/LICENSE.
 
@@ -195,7 +195,7 @@ export function ApplicationProvisioningTab({application, updateField, mode}: {ap
       <div className="col-span-full">
         <EditionNotice edition={type === "Database" ? "Enterprise" : "Commercial"} />
         <p className="text-xs text-muted-foreground">
-          {i18next.t("application:Casdoor creates the accounts of the users in the system behind the application, updates them when the users change, and disables or deletes them when the users leave, are forbidden or are no longer in the chosen groups. Failed pushes are retried, and a full sync reconciles every account")}
+          {i18next.t("application:Kasdoor creates the accounts of the users in the system behind the application, updates them when the users change, and disables or deletes them when the users leave, are forbidden or are no longer in the chosen groups. Failed pushes are retried, and a full sync reconciles every account")}
         </p>
       </div>
       <FormRow labelKey="application:Enable provisioning">

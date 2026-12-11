@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -283,9 +283,9 @@ func syncServerTools(server *Server) error {
 		message := strings.ToLower(err.Error())
 		if strings.Contains(message, "401") || strings.Contains(message, "403") || strings.Contains(message, "unauthorized") || strings.Contains(message, "forbidden") {
 			if server.Token == "" {
-				return fmt.Errorf("the MCP server %s requires a token: %v. Fill in the token of the server, Casdoor sends it as the header \"Authorization: Bearer <token>\"", server.Url, err)
+				return fmt.Errorf("the MCP server %s requires a token: %v. Fill in the token of the server, Kasdoor sends it as the header \"Authorization: Bearer <token>\"", server.Url, err)
 			}
-			return fmt.Errorf("the MCP server %s refused the token: %v. Casdoor sends the token as the header \"Authorization: Bearer <token>\" when listing the tools, check that the token is valid for this server", server.Url, err)
+			return fmt.Errorf("the MCP server %s refused the token: %v. Kasdoor sends the token as the header \"Authorization: Bearer <token>\" when listing the tools, check that the token is valid for this server", server.Url, err)
 		}
 		return fmt.Errorf("failed to list the tools of the MCP server %s: %v", server.Url, err)
 	}

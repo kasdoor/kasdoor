@@ -1,6 +1,6 @@
-// Copyright 2026 Casdoor Inc. All Rights Reserved.
+// Copyright 2026 Kasdoor Inc. All Rights Reserved.
 //
-// This file is part of the commercial and enterprise editions of Casdoor and is licensed under the Casdoor Enterprise
+// This file is part of the commercial and enterprise editions of Kasdoor and is licensed under the Kasdoor Enterprise
 // License, not the Apache License 2.0. You may not use this file except in compliance with that license, see
 // ee/LICENSE.
 
@@ -392,7 +392,7 @@ type CertLoginInput struct {
 }
 
 // VerifyCertLogin checks a certificate sign-in against the organization's trusted CAs, the validity period, the CRL
-// and the signature of the challenge if any, by Casdoor itself or by the organization's verifier action, and returns
+// and the signature of the challenge if any, by Kasdoor itself or by the organization's verifier action, and returns
 // the user it identifies and the fingerprint of the user's certificate
 func VerifyCertLogin(organizationName string, input *CertLoginInput, lang string) (*object.User, string, error) {
 	if err := edition.Require(edition.Enterprise, edition.FeatureCertLogin); err != nil {
@@ -494,7 +494,7 @@ func verifyCert(certLogin *object.CertLoginPolicy, input *CertLoginInput, lang s
 	return fields, nil
 }
 
-// verifyCertByAction has the organization's verifier action check the sign-in, with the CRLs that Casdoor fetched
+// verifyCertByAction has the organization's verifier action check the sign-in, with the CRLs that Kasdoor fetched
 func verifyCertByAction(owner string, certLogin *object.CertLoginPolicy, input *CertLoginInput, lang string) (map[string]string, error) {
 	m, _, err := object.GetInstalledAction(owner, certLogin.Verifier, "cert")
 	if err != nil {

@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -74,7 +74,7 @@ type SsfReceiver struct {
 	LastError        string `xorm:"varchar(1000)" json:"lastError"`
 }
 
-// SsfReceivedEvent is a security event token that a receiver got, with the user it matched and what Casdoor did
+// SsfReceivedEvent is a security event token that a receiver got, with the user it matched and what Kasdoor did
 type SsfReceivedEvent struct {
 	Owner       string `xorm:"varchar(100) notnull pk" json:"owner"`
 	Name        string `xorm:"varchar(100) notnull pk" json:"name"`
@@ -273,7 +273,7 @@ func verifySsfReceivedToken(receiver *SsfReceiver, set string) (jwt.MapClaims, *
 }
 
 // getSsfSubjectUser finds the user that a subject identifier (RFC 9493) names: an email, a phone number, an account at
-// the subject provider, or a user ID of Casdoor; the older "subject_type" of Google RISC is understood too
+// the subject provider, or a user ID of Kasdoor; the older "subject_type" of Google RISC is understood too
 func getSsfSubjectUser(receiver *SsfReceiver, subject map[string]interface{}) (*User, error) {
 	if subject == nil {
 		return nil, nil

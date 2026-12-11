@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -87,7 +87,7 @@ func loadSiteIdentity(site *object.Site, accessToken string) (*siteIdentity, err
 	return identity, nil
 }
 
-// getSiteIdentity returns nil if the access token is no longer known to Casdoor.
+// getSiteIdentity returns nil if the access token is no longer known to Kasdoor.
 func getSiteIdentity(site *object.Site, accessToken string) (*siteIdentity, error) {
 	key := getSiteIdentityKey(site, accessToken)
 	now := time.Now()
@@ -125,9 +125,9 @@ const (
 
 // authenticateSiteRequest checks the access token cookie of a request to the site, msg describes a forbidden or failed result.
 func authenticateSiteRequest(site *object.Site, r *http.Request) (*siteIdentity, siteAuthResult, string) {
-	casdoorClient, err := getCasdoorClientFromSite(site)
+	casdoorClient, err := getKasdoorClientFromSite(site)
 	if err != nil {
-		return nil, siteAuthError, fmt.Sprintf("getCasdoorClientFromSite() error: %s", err.Error())
+		return nil, siteAuthError, fmt.Sprintf("getKasdoorClientFromSite() error: %s", err.Error())
 	}
 
 	cookie, err := r.Cookie("casdoor_access_token")
@@ -151,7 +151,7 @@ func authenticateSiteRequest(site *object.Site, r *http.Request) (*siteIdentity,
 		return nil, siteAuthForbidden, "the user is disabled or deleted"
 	}
 	if !identity.isAllowed {
-		return nil, siteAuthForbidden, fmt.Sprintf("the user: %s is not allowed to access the application: %s", identity.name, site.CasdoorApplication)
+		return nil, siteAuthForbidden, fmt.Sprintf("the user: %s is not allowed to access the application: %s", identity.name, site.KasdoorApplication)
 	}
 	return identity, siteAuthOk, ""
 }

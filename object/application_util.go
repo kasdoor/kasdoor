@@ -1,4 +1,4 @@
-// Copyright 2021 The Casdoor Authors. All Rights Reserved.
+// Copyright 2021 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -570,7 +570,7 @@ func CheckApplicationCustomHtml(application *Application, oldApplication *Applic
 		return fmt.Errorf("the %s of the application runs as it is because custom scripts are enabled, so only a global admin can change it", strings.Join(scriptFields, ", "))
 	}
 	if len(unsafeFields) > 0 {
-		return fmt.Errorf("the %s of the application uses HTML or loads files that this Casdoor only lets a global admin set: scripts, forms and event handlers are not allowed, other elements have to be allowed in the global settings, and images, fonts and frames must come from this Casdoor, its storage providers or a URL allowed in the global settings", strings.Join(unsafeFields, ", "))
+		return fmt.Errorf("the %s of the application uses HTML or loads files that this Kasdoor only lets a global admin set: scripts, forms and event handlers are not allowed, other elements have to be allowed in the global settings, and images, fonts and frames must come from this Kasdoor, its storage providers or a URL allowed in the global settings", strings.Join(unsafeFields, ", "))
 	}
 	return nil
 }
@@ -605,7 +605,7 @@ var (
 	reCssImport = regexp.MustCompile(`@import\s*(?:url\(\s*)?(?:"([^"]*)"|'([^']*)'|([^"'()\s;]+))`)
 )
 
-// getCssUrlPrefixes adds the operator's own places to the built-in ones: this Casdoor's origin, the
+// getCssUrlPrefixes adds the operator's own places to the built-in ones: this Kasdoor's origin, the
 // global storage providers, the allowed URLs of the global settings and formCssAllowedUrls in app.conf.
 func getCssUrlPrefixes() []string {
 	prefixes := append([]string{}, cssUrlPrefixes...)
@@ -721,7 +721,7 @@ func (application *Application) GetId() string {
 	return fmt.Sprintf("%s/%s", application.Owner, application.Name)
 }
 
-// FormFillExtensionRedirectUri is where Chrome hands the OAuth sign-in of the Casdoor browser extension from the
+// FormFillExtensionRedirectUri is where Chrome hands the OAuth sign-in of the Kasdoor browser extension from the
 // Chrome Web Store back to it. Only that extension can receive it, so the authorization code flow of every application
 // accepts it, and the users of any application can sign in to the extension without setting it up.
 const FormFillExtensionRedirectUri = "https://bnjbegmkpjbcpneclidlbloadenondlm.chromiumapp.org/"

@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -47,7 +47,7 @@ type IdJagTokenWrapper struct {
 }
 
 // GetIdJagToken exchanges an ID token of the user for an ID-JAG, which the client then redeems at the
-// authorization server of an MCP server. The MCP server is a Casdoor server (or application), and only
+// authorization server of an MCP server. The MCP server is a Kasdoor server (or application), and only
 // the users granted by an "Allow" permission on its application get one.
 func GetIdJagToken(application *Application, clientSecret string, subjectToken string, subjectTokenType string, audience string, resource string, scope string, host string) (*IdJagTokenWrapper, *TokenError, error) {
 	if !application.IsClientSecretValid(clientSecret) {

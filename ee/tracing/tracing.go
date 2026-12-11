@@ -1,10 +1,10 @@
-// Copyright 2026 Casdoor Inc. All Rights Reserved.
+// Copyright 2026 Kasdoor Inc. All Rights Reserved.
 //
-// This file is part of the commercial and enterprise editions of Casdoor and is licensed under the Casdoor Enterprise
+// This file is part of the commercial and enterprise editions of Kasdoor and is licensed under the Kasdoor Enterprise
 // License, not the Apache License 2.0. You may not use this file except in compliance with that license, see
 // ee/LICENSE.
 
-// Package tracing exports the traces of Casdoor's own requests to an OpenTelemetry collector (SkyWalking, Jaeger,
+// Package tracing exports the traces of Kasdoor's own requests to an OpenTelemetry collector (SkyWalking, Jaeger,
 // Alibaba Cloud ARMS and others take OTLP over HTTP). It needs a commercial edition license and the
 // "otelEndpoint" config item, e.g. http://localhost:4318.
 package tracing

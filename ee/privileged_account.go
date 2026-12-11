@@ -1,6 +1,6 @@
-// Copyright 2026 Casdoor Inc. All Rights Reserved.
+// Copyright 2026 Kasdoor Inc. All Rights Reserved.
 //
-// This file is part of the commercial and enterprise editions of Casdoor and is licensed under the Casdoor Enterprise
+// This file is part of the commercial and enterprise editions of Kasdoor and is licensed under the Kasdoor Enterprise
 // License, not the Apache License 2.0. You may not use this file except in compliance with that license, see
 // ee/LICENSE.
 
@@ -94,7 +94,7 @@ func (account *PrivilegedAccount) isRole() bool {
 	return account.Type == PamTypeRole
 }
 
-// canRotate tells whether Casdoor can change the account's password on the target system
+// canRotate tells whether Kasdoor can change the account's password on the target system
 func (account *PrivilegedAccount) canRotate() bool {
 	switch account.Type {
 	case PamTypeLinux, PamTypeMysql, PamTypePostgresql, PamTypeLdap, PamTypeAd:
@@ -232,7 +232,7 @@ func ValidatePrivilegedAccount(account *PrivilegedAccount, lang string) error {
 	}
 
 	if (account.RotateAfterCheckin || account.RotateIntervalDays > 0) && !account.canRotate() {
-		return fmt.Errorf(i18n.Translate(lang, "pam:Passwords of the type: %s cannot be rotated by Casdoor"), account.Type)
+		return fmt.Errorf(i18n.Translate(lang, "pam:Passwords of the type: %s cannot be rotated by Kasdoor"), account.Type)
 	}
 	if account.canRotate() && (account.RotateAfterCheckin || account.RotateIntervalDays > 0) && account.Host == "" {
 		return errors.New(i18n.Translate(lang, "pam:The host must not be empty to rotate the password"))

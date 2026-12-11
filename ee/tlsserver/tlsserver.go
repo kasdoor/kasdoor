@@ -1,10 +1,10 @@
-// Copyright 2026 Casdoor Inc. All Rights Reserved.
+// Copyright 2026 Kasdoor Inc. All Rights Reserved.
 //
-// This file is part of the commercial and enterprise editions of Casdoor and is licensed under the Casdoor Enterprise
+// This file is part of the commercial and enterprise editions of Kasdoor and is licensed under the Kasdoor Enterprise
 // License, not the Apache License 2.0. You may not use this file except in compliance with that license, see
 // ee/LICENSE.
 
-// Package tlsserver serves Casdoor on the extra port of the enterprise edition for certificate (UKey) sign-in: a TLS
+// Package tlsserver serves Kasdoor on the extra port of the enterprise edition for certificate (UKey) sign-in: a TLS
 // port asking browsers for a client certificate
 package tlsserver
 
@@ -80,7 +80,7 @@ func getPort(key string) int {
 	return int(port)
 }
 
-// readKeyPair reads the certificate and private key that a config item points to: the ID of a Casdoor cert like
+// readKeyPair reads the certificate and private key that a config item points to: the ID of a Kasdoor cert like
 // "admin/cert-login", or the path of a PEM certificate file with the key file in the config item keyKey
 func readKeyPair(certKey string, keyKey string) ([]byte, []byte, string, error) {
 	value := strings.TrimSpace(conf.GetConfigString(certKey))

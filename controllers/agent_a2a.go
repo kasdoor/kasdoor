@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -31,7 +31,7 @@ func (c *ApiController) serveRawJson(status int, value interface{}) {
 // GetAgentCard
 // @Title GetAgentCard
 // @Tag Agent API
-// @Description the A2A agent card of an agent, signed by Casdoor. Anyone can get a published card, an administrator of the organization can preview the others.
+// @Description the A2A agent card of an agent, signed by Kasdoor. Anyone can get a published card, an administrator of the organization can preview the others.
 // @Param   id     query    string  true        "The id ( owner/name ) of the agent"
 // @Success 200 {object} object.Agent The agent card
 // @router /get-agent-card [get]

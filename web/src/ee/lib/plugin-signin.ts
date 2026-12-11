@@ -1,6 +1,6 @@
-// Copyright 2026 Casdoor Inc. All Rights Reserved.
+// Copyright 2026 Kasdoor Inc. All Rights Reserved.
 //
-// This file is part of the commercial and enterprise editions of Casdoor and is licensed under the Casdoor Enterprise
+// This file is part of the commercial and enterprise editions of Kasdoor and is licensed under the Kasdoor Enterprise
 // License, not the Apache License 2.0. You may not use this file except in compliance with that license, see
 // ee/LICENSE.
 
@@ -9,7 +9,7 @@ import * as Setting from "@/lib/setting";
 
 /**
  * An identity provider plugin signs in on the sign-in page itself, such as with a crypto wallet, when it has no
- * authorization page (Auth URL) and ships a sign-in script instead. The script is downloaded from this Casdoor only
+ * authorization page (Auth URL) and ships a sign-in script instead. The script is downloaded from this Kasdoor only
  * when the user clicks the provider, so nothing of it is in the bundle.
  */
 export function hasPluginScript(provider: any) {

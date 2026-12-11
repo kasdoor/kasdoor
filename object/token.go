@@ -1,4 +1,4 @@
-// Copyright 2021 The Casdoor Authors. All Rights Reserved.
+// Copyright 2021 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -56,7 +56,7 @@ type Token struct {
 	Actor string `xorm:"varchar(1000)" json:"actor"`
 	// the RFC 9396 authorization details that the user approved, as JSON
 	AuthorizationDetails string `xorm:"mediumtext" json:"authorizationDetails"`
-	// a task token is accepted at most MaxUses times: at introspection, by Casdoor's APIs and as a subject_token, 0 for no limit
+	// a task token is accepted at most MaxUses times: at introspection, by Kasdoor's APIs and as a subject_token, 0 for no limit
 	MaxUses  int `json:"maxUses"`
 	UseCount int `json:"useCount"`
 }

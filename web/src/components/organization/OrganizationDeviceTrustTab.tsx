@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -19,7 +19,7 @@ import {SelectField} from "@/components/common/SelectField";
 import {FormRow} from "@/components/crud/FormRow";
 import {useApplicationOptions} from "@/hooks/use-options";
 
-/** How the organization trusts the computers enrolled with the Casdoor device agent. */
+/** How the organization trusts the computers enrolled with the Kasdoor device agent. */
 export function OrganizationDeviceTrustTab({owner, policy, onChange}: {owner: string; policy: any; onChange: (policy: any) => void}) {
   const value = policy ?? {};
   const set = (key: string, v: any) => onChange({...value, [key]: v});

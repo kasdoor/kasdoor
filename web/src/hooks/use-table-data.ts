@@ -1,6 +1,6 @@
 import * as React from "react";
 import * as Setting from "@/lib/setting";
-import type {CasdoorListResponse, TableQuery} from "@/components/crud/types";
+import type {KasdoorListResponse, TableQuery} from "@/components/crud/types";
 
 const defaultQuery: TableQuery = {
   page: 1,
@@ -29,11 +29,11 @@ export interface UseTableDataResult<T> {
 
 /**
  * Server-side paginated list state, mirroring the semantics of the antd
- * BaseListPage: the Casdoor list APIs take (page, pageSize, field, value,
+ * BaseListPage: the Kasdoor list APIs take (page, pageSize, field, value,
  * sortField, sortOrder) and answer with {data, data2: total}.
  */
 export function useTableData<T = any>(
-  fetcher: (query: TableQuery) => Promise<CasdoorListResponse<T>>,
+  fetcher: (query: TableQuery) => Promise<KasdoorListResponse<T>>,
   deps: React.DependencyList = [],
   initial?: Partial<TableQuery>,
 ): UseTableDataResult<T> {

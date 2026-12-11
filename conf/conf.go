@@ -1,4 +1,4 @@
-// Copyright 2021 The Casdoor Authors. All Rights Reserved.
+// Copyright 2021 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -154,7 +154,7 @@ func GetConfigBatchSize() int {
 	return res
 }
 
-// GetBasePath returns the path prefix Casdoor is served under behind a reverse proxy, like "/casdoor", or "" at the root
+// GetBasePath returns the path prefix Kasdoor is served under behind a reverse proxy, like "/casdoor", or "" at the root
 func GetBasePath() string {
 	res := strings.Trim(strings.TrimSpace(GetConfigString("basePath")), "/")
 	if res == "" {

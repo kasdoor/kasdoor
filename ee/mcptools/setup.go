@@ -1,6 +1,6 @@
-// Copyright 2026 Casdoor Inc. All Rights Reserved.
+// Copyright 2026 Kasdoor Inc. All Rights Reserved.
 //
-// This file is part of the commercial and enterprise editions of Casdoor and is licensed under the Casdoor Enterprise
+// This file is part of the commercial and enterprise editions of Kasdoor and is licensed under the Kasdoor Enterprise
 // License, not the Apache License 2.0. You may not use this file except in compliance with that license, see
 // ee/LICENSE.
 
@@ -15,13 +15,13 @@ import (
 	"github.com/kasdoor/kasdoor/util"
 )
 
-// framework is a kind of app that a developer adds Casdoor sign-in to, and how
+// framework is a kind of app that a developer adds Kasdoor sign-in to, and how
 type framework struct {
 	Name     string
 	Label    string
 	Callback string
 	Docs     string
-	// Guide returns the steps to add sign-in, given the application and where Casdoor is
+	// Guide returns the steps to add sign-in, given the application and where Kasdoor is
 	Guide func(g *guideInfo) string
 }
 
@@ -43,7 +43,7 @@ var frameworks = []*framework{
 	{Name: "go", Label: "Go backend (casdoor-go-sdk)", Callback: "/callback", Docs: "https://casdoor.ai/docs/how-to-connect/sdk", Guide: goGuide},
 	{Name: "python", Label: "Python backend, e.g. Flask (casdoor)", Callback: "/callback", Docs: "https://casdoor.ai/docs/how-to-connect/sdk", Guide: pythonGuide},
 	{Name: "spring-boot", Label: "Spring Boot (casdoor-spring-boot-starter)", Callback: "/callback", Docs: "https://casdoor.ai/docs/how-to-connect/sdk", Guide: springGuide},
-	{Name: "dotnet", Label: "ASP.NET Core (Casdoor.AspNetCore)", Callback: "/casdoor/signin-callback", Docs: "https://casdoor.ai/docs/how-to-connect/sdk", Guide: dotnetGuide},
+	{Name: "dotnet", Label: "ASP.NET Core (Kasdoor.AspNetCore)", Callback: "/casdoor/signin-callback", Docs: "https://casdoor.ai/docs/how-to-connect/sdk", Guide: dotnetGuide},
 	{Name: "oidc", Label: "Any OpenID Connect client library", Callback: "/callback", Docs: "https://casdoor.ai/docs/how-to-connect/oidc-client", Guide: oidcGuide},
 }
 
@@ -79,7 +79,7 @@ func getSetupTools() []*toolDef {
 	return []*toolDef{
 		{
 			Name: "setup_application",
-			Description: "Create an application for an app that will sign users in with Casdoor, with the defaults the console uses and the redirect URL of the app's framework, " +
+			Description: "Create an application for an app that will sign users in with Kasdoor, with the defaults the console uses and the redirect URL of the app's framework, " +
 				"and return its client ID, client secret and certificate with the install command, settings and code to add sign-in to the app. " +
 				"Use this rather than add_application when a developer wants to connect an app.",
 			Scope: "application:write",
@@ -101,7 +101,7 @@ func getSetupTools() []*toolDef {
 		},
 		{
 			Name:        "get_integration_guide",
-			Description: "Return the client ID, client secret, certificate, install command, settings and code to add Casdoor sign-in to an app with an existing application.",
+			Description: "Return the client ID, client secret, certificate, install command, settings and code to add Kasdoor sign-in to an app with an existing application.",
 			Scope:       "application:read",
 			Properties: map[string]interface{}{
 				"application": applicationIdProperty,
@@ -337,7 +337,7 @@ func (t *toolCall) getGuide(application map[string]interface{}, f *framework) st
 
 	lines := []string{
 		fmt.Sprintf("Application: admin/%s (organization %s)", g.Application, g.Organization),
-		"Casdoor: " + g.Frontend,
+		"Kasdoor: " + g.Frontend,
 		"Client ID: " + g.ClientId,
 		"Client secret: " + g.ClientSecret,
 		"Redirect URLs: " + strings.Join(redirectUris, ", "),
@@ -380,8 +380,8 @@ func goGuide(g *guideInfo) string {
 }
 
 func pythonGuide(g *guideInfo) string {
-	return fmt.Sprintf("```shell\npip install casdoor\n```\n\n```python\nimport os\nfrom casdoor import CasdoorSDK\n\n"+
-		"sdk = CasdoorSDK(\n    endpoint=%q,\n    client_id=os.environ[\"CASDOOR_CLIENT_ID\"],\n    client_secret=os.environ[\"CASDOOR_CLIENT_SECRET\"],\n    certificate=open(\"casdoor.pem\").read(),\n    org_name=%q,\n    application_name=%q,\n    front_endpoint=%q,\n)\n\n"+
+	return fmt.Sprintf("```shell\npip install casdoor\n```\n\n```python\nimport os\nfrom casdoor import KasdoorSDK\n\n"+
+		"sdk = KasdoorSDK(\n    endpoint=%q,\n    client_id=os.environ[\"CASDOOR_CLIENT_ID\"],\n    client_secret=os.environ[\"CASDOOR_CLIENT_SECRET\"],\n    certificate=open(\"casdoor.pem\").read(),\n    org_name=%q,\n    application_name=%q,\n    front_endpoint=%q,\n)\n\n"+
 		"# the sign-in link, with a random state kept in the session\nurl = sdk.get_auth_link(%q, state=state)\n\n# on the callback\ntoken = sdk.get_oauth_token(code=code)\nuser = sdk.parse_jwt_token(token[\"access_token\"])\n```\n\n"+
 		"Always pass front_endpoint, otherwise the SDK guesses the sign-in page's port.\n\n```shell\nCASDOOR_CLIENT_ID=%s\nCASDOOR_CLIENT_SECRET=%s\n```",
 		g.Backend, g.Organization, g.Application, g.Frontend, g.RedirectUri, g.ClientId, g.ClientSecret)
@@ -397,9 +397,9 @@ func springGuide(g *guideInfo) string {
 }
 
 func dotnetGuide(g *guideInfo) string {
-	return fmt.Sprintf("```shell\ndotnet add package Casdoor.AspNetCore\n```\n\n```json\n\"Casdoor\": {\n  \"Endpoint\": %q,\n  \"OrganizationName\": %q,\n  \"ApplicationName\": %q,\n  \"ApplicationType\": \"webapp\",\n  \"ClientId\": %q,\n  \"ClientSecret\": %q,\n  \"CallbackPath\": \"/casdoor/signin-callback\"\n}\n```\n\n"+
-		"```csharp\nbuilder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)\n    .AddCasdoor(builder.Configuration.GetSection(\"Casdoor\"))\n    .AddCookie(CookieAuthenticationDefaults.AuthenticationScheme);\n```\n\n"+
-		"ApplicationType must be \"webapp\". Keep the client secret in user secrets or an environment variable (Casdoor__ClientSecret) rather than appsettings.json.",
+	return fmt.Sprintf("```shell\ndotnet add package Kasdoor.AspNetCore\n```\n\n```json\n\"Kasdoor\": {\n  \"Endpoint\": %q,\n  \"OrganizationName\": %q,\n  \"ApplicationName\": %q,\n  \"ApplicationType\": \"webapp\",\n  \"ClientId\": %q,\n  \"ClientSecret\": %q,\n  \"CallbackPath\": \"/casdoor/signin-callback\"\n}\n```\n\n"+
+		"```csharp\nbuilder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)\n    .AddKasdoor(builder.Configuration.GetSection(\"Kasdoor\"))\n    .AddCookie(CookieAuthenticationDefaults.AuthenticationScheme);\n```\n\n"+
+		"ApplicationType must be \"webapp\". Keep the client secret in user secrets or an environment variable (Kasdoor__ClientSecret) rather than appsettings.json.",
 		g.Backend, g.Organization, g.Application, g.ClientId, g.ClientSecret)
 }
 
@@ -428,7 +428,7 @@ var loginProviders = map[string]string{
 	"LinkedIn": "https://www.linkedin.com/developers/apps (Auth, \"Authorized redirect URLs\")",
 	"DingTalk": "https://open-dev.dingtalk.com (应用的登录与分享，回调域名)",
 	"Lark":     "https://open.feishu.cn/app (安全设置，重定向 URL)",
-	"WeChat":   "https://open.weixin.qq.com (网站应用，授权回调域填 Casdoor 的域名)",
+	"WeChat":   "https://open.weixin.qq.com (网站应用，授权回调域填 Kasdoor 的域名)",
 	"QQ":       "https://connect.qq.com (网站应用，网站回调域)",
 	"Weibo":    "https://open.weibo.com (高级信息，授权回调页)",
 }

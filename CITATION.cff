@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "If you use Casdoor in your research, please cite the paper below."
-title: "Casdoor"
+message: "If you use Kasdoor in your research, please cite the paper below."
+title: "Kasdoor"
 type: software
 authors:
-  - name: "The Casdoor community"
+  - name: "The Kasdoor community"
 repository-code: "https://github.com/kasdoor/kasdoor"
 url: "https://casdoor.ai"
 license: Apache-2.0

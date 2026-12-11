@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -35,7 +35,7 @@ import (
 
 const defaultLicenseServer = "https://admin.casdoor.com"
 
-// Reporter gives what a licensed Casdoor tells the license server about itself
+// Reporter gives what a licensed Kasdoor tells the license server about itself
 type Reporter struct {
 	InstanceId   func() string
 	Version      func() string

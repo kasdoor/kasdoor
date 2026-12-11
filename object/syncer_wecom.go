@@ -1,4 +1,4 @@
-// Copyright 2025 The Casdoor Authors. All Rights Reserved.
+// Copyright 2025 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -525,7 +525,7 @@ func (p *WecomSyncerProvider) getWecomUsers() ([]*OriginalUser, error) {
 		userMap = fallbackUserMap
 	}
 
-	// Convert WeCom users to Casdoor OriginalUser
+	// Convert WeCom users to Kasdoor OriginalUser
 	originalUsers := []*OriginalUser{}
 	for _, wecomUser := range userMap {
 		originalUser := p.wecomUserToOriginalUser(wecomUser)
@@ -535,7 +535,7 @@ func (p *WecomSyncerProvider) getWecomUsers() ([]*OriginalUser, error) {
 	return originalUsers, nil
 }
 
-// wecomUserToOriginalUser converts WeCom user to Casdoor OriginalUser
+// wecomUserToOriginalUser converts WeCom user to Kasdoor OriginalUser
 func (p *WecomSyncerProvider) wecomUserToOriginalUser(wecomUser *WecomUser) *OriginalUser {
 	user := &OriginalUser{
 		Id:          wecomUser.UserId,
@@ -583,20 +583,20 @@ func (p *WecomSyncerProvider) wecomUserToOriginalUser(wecomUser *WecomUser) *Ori
 	return user
 }
 
-// getWecomGroupName returns the Casdoor group name of a WeCom department. The department
+// getWecomGroupName returns the Kasdoor group name of a WeCom department. The department
 // ID is used as the name because WeCom department names are not unique.
 func getWecomGroupName(deptId int) string {
 	return strconv.Itoa(deptId)
 }
 
-// getWecomGroupId returns the Casdoor group ID ("organization/name") of a WeCom department.
+// getWecomGroupId returns the Kasdoor group ID ("organization/name") of a WeCom department.
 // User.Groups holds full group IDs, so a bare department ID would not match any group and
 // the membership would be silently dropped by the group and permission APIs.
 func (p *WecomSyncerProvider) getWecomGroupId(deptId int) string {
 	return util.GetId(p.Syncer.Organization, getWecomGroupName(deptId))
 }
 
-// wecomDepartmentToOriginalGroup converts WeCom department to Casdoor OriginalGroup
+// wecomDepartmentToOriginalGroup converts WeCom department to Kasdoor OriginalGroup
 func (p *WecomSyncerProvider) wecomDepartmentToOriginalGroup(dept *WecomDepartment, hasParent bool) *OriginalGroup {
 	displayName := dept.Name
 	if displayName == "" {

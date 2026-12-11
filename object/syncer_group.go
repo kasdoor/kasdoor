@@ -1,4 +1,4 @@
-// Copyright 2025 The Casdoor Authors. All Rights Reserved.
+// Copyright 2025 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -53,7 +53,7 @@ func (syncer *Syncer) createGroupFromOriginalGroup(originalGroup *OriginalGroup)
 func (syncer *Syncer) syncGroups() error {
 	fmt.Printf("Running syncGroups()..\n")
 
-	// Get existing groups from Casdoor
+	// Get existing groups from Kasdoor
 	groups, err := GetGroups(syncer.Organization)
 	if err != nil {
 		return err
@@ -73,7 +73,7 @@ func (syncer *Syncer) syncGroups() error {
 		myGroups[group.Name] = group
 	}
 
-	// Sync groups from external system to Casdoor
+	// Sync groups from external system to Kasdoor
 	newGroups := []*Group{}
 	for _, oGroup := range oGroups {
 		if _, ok := myGroups[oGroup.Name]; !ok {

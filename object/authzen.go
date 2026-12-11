@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -25,7 +25,7 @@ import (
 )
 
 // The OpenID AuthZEN Authorization API 1.0: a policy enforcement point (an API, an MCP server, a RAG retriever) asks
-// Casdoor whether a subject may do an action on a resource, and Casdoor decides with the permissions of the
+// Kasdoor whether a subject may do an action on a resource, and Kasdoor decides with the permissions of the
 // organization of the calling application.
 
 type AuthzenEntity struct {

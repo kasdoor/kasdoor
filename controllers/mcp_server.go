@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -220,8 +220,8 @@ func (c *ApiController) ProxyServer() {
 
 		// don't forward the caller's own credentials to the upstream MCP server
 		request.Header.Del("Cookie")
-		request.Header.Del("X-Casdoor-Access-Key")
-		request.Header.Del("X-Casdoor-Access-Secret")
+		request.Header.Del("X-Kasdoor-Access-Key")
+		request.Header.Del("X-Kasdoor-Access-Secret")
 		request.Header.Del("Authorization")
 		if server.Token != "" {
 			// some platforms take the key in their own header, e.g. "X-Api-Key"
@@ -287,7 +287,7 @@ func (c *ApiController) ProxyServer() {
 	c.recordMcpToolCall(call, recorder, time.Since(startTime))
 }
 
-const mcpTraceIdHeader = "X-Casdoor-Trace-Id"
+const mcpTraceIdHeader = "X-Kasdoor-Trace-Id"
 
 // mcpCall is what the gateway knows about a request: the server, who calls and the trace, for the records
 type mcpCall struct {
@@ -303,7 +303,7 @@ type mcpCall struct {
 func (c *ApiController) getMcpCaller() (*ee.McpCaller, error) {
 	userId := c.GetSessionUsername()
 
-	accessKey := c.Ctx.Request.Header.Get("X-Casdoor-Access-Key")
+	accessKey := c.Ctx.Request.Header.Get("X-Kasdoor-Access-Key")
 	accessToken := c.Ctx.Input.Query("accessToken")
 	if accessToken == "" {
 		accessToken = c.Ctx.Input.Query("access_token")

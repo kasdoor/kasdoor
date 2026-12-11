@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -28,7 +28,7 @@ import (
 // GetMarketplaceIndex
 // @Title GetMarketplaceIndex
 // @Tag Integration API
-// @Description get the catalog of the Casdoor Marketplace
+// @Description get the catalog of the Kasdoor Marketplace
 // @Param   owner     query    string  true        "The organization of the admin"
 // @Param   refresh   query    string  false       "1 to skip the cached copy"
 // @Success 200 {object} object.MarketplaceIndex The Response object
@@ -48,7 +48,7 @@ func (c *ApiController) GetMarketplaceIndex() {
 // GetMarketplaceBundle
 // @Title GetMarketplaceBundle
 // @Tag Integration API
-// @Description get the manifest and content files of an integration in the Casdoor Marketplace
+// @Description get the manifest and content files of an integration in the Kasdoor Marketplace
 // @Param   owner     query    string  true        "The organization of the admin"
 // @Param   integrationId query string  true        "The id of the integration"
 // @Param   version   query    string  false       "The version, the latest one if empty"
@@ -180,7 +180,7 @@ func (c *ApiController) GetIntegration() {
 // InstallIntegration
 // @Title InstallIntegration
 // @Tag Integration API
-// @Description install an integration from the Casdoor Marketplace, or from its bundle.json (global admins only)
+// @Description install an integration from the Kasdoor Marketplace, or from its bundle.json (global admins only)
 // @Param   body    body   object.IntegrationInstallRequest  true        "The integration, its variables and where to install it"
 // @Success 200 {object} controllers.Response The Response object
 // @router /install-integration [post]

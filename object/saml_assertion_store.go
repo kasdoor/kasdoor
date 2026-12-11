@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -37,7 +37,7 @@ const samlAssertionRedisPrefix = "casdoor:saml_assertion:"
 var SamlAssertionStore samlAssertionStore = &memorySamlAssertionStore{expiries: map[string]time.Time{}}
 
 // InitSamlAssertionStore switches SamlAssertionStore to Redis when it is configured, so
-// that replay detection also holds across multiple Casdoor replicas.
+// that replay detection also holds across multiple Kasdoor replicas.
 func InitSamlAssertionStore() {
 	config := conf.GetRedisConfig()
 	if config == nil {

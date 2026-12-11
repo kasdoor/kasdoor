@@ -9,7 +9,7 @@ import {ColumnMenu, columnKey, useColumnVisibility} from "@/components/crud/Colu
 import {DataTable} from "@/components/crud/DataTable";
 import {PageHeader} from "@/components/crud/PageHeader";
 import {RowActions} from "@/components/crud/RowActions";
-import type {ColumnDef, CasdoorListResponse, RowAction, TableQuery} from "@/components/crud/types";
+import type {ColumnDef, KasdoorListResponse, RowAction, TableQuery} from "@/components/crud/types";
 import {useFormItems} from "@/hooks/use-form-items";
 import {useTableData} from "@/hooks/use-table-data";
 import {submitAdd, submitDelete, submitDeleteMany} from "@/lib/crud";
@@ -21,7 +21,7 @@ export interface CrudListPageProps<T extends Record<string, any>> {
   /** shown between the page header and the table, such as a summary of the rows */
   header?: React.ReactNode;
   columns: ColumnDef<T>[];
-  fetch: (query: TableQuery) => Promise<CasdoorListResponse<T>>;
+  fetch: (query: TableQuery) => Promise<KasdoorListResponse<T>>;
   /** re-fetch when any of these change */
   deps?: React.DependencyList;
   /** builds the default object for a new row; omit to hide the Add button */

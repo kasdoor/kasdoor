@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -145,12 +145,12 @@ func serveProviderHintRedirectPage(ctx *context.Context) bool {
 				window.location.replace(url.pathname + url.search + url.hash);
 			}
 
-			if (!window.CasdoorProviderHintRedirect || typeof window.CasdoorProviderHintRedirect.run !== "function") {
+			if (!window.KasdoorProviderHintRedirect || typeof window.KasdoorProviderHintRedirect.run !== "function") {
 				redirectToFallback();
 				return;
 			}
 
-			window.CasdoorProviderHintRedirect.run();
+			window.KasdoorProviderHintRedirect.run();
 		})();
 	</script>
 </body>
@@ -238,13 +238,13 @@ func serveAuthCallbackPage(ctx *context.Context) bool {
 	<script src="/AuthCallbackHandler.js"></script>
 	<script>
 		(function() {
-			if (!window.CasdoorAuthCallback || typeof window.CasdoorAuthCallback.run !== "function") {
+			if (!window.KasdoorAuthCallback || typeof window.KasdoorAuthCallback.run !== "function") {
 				document.getElementById("callback-spinner").style.display = "none";
 				document.getElementById("callback-status").textContent = "Failed to load callback handler.";
 				return;
 			}
 
-			window.CasdoorAuthCallback.run();
+			window.KasdoorAuthCallback.run();
 		})();
 	</script>
 </body>

@@ -1,4 +1,4 @@
-// Copyright 2025 The Casdoor Authors. All Rights Reserved.
+// Copyright 2025 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -299,7 +299,7 @@ func (p *ActiveDirectorySyncerProvider) getActiveDirectoryUsers() ([]*OriginalUs
 	return originalUsers, nil
 }
 
-// adEntryToOriginalUser converts an Active Directory LDAP entry to Casdoor OriginalUser
+// adEntryToOriginalUser converts an Active Directory LDAP entry to Kasdoor OriginalUser
 func (p *ActiveDirectorySyncerProvider) adEntryToOriginalUser(entry *goldap.Entry) *OriginalUser {
 	user := &OriginalUser{
 		Address:    []string{},
@@ -437,7 +437,7 @@ func (p *ActiveDirectorySyncerProvider) adEntryToOriginalUser(entry *goldap.Entr
 			if name == "" {
 				continue
 			}
-			value := getADAttributeValue(entry, name, tableColumn.CasdoorName)
+			value := getADAttributeValue(entry, name, tableColumn.KasdoorName)
 			if value != "" {
 				values = append(values, value)
 			}
@@ -445,7 +445,7 @@ func (p *ActiveDirectorySyncerProvider) adEntryToOriginalUser(entry *goldap.Entr
 		if len(values) == 0 {
 			continue
 		}
-		p.Syncer.setUserByKeyValue(user, tableColumn.CasdoorName, strings.Join(values, " "))
+		p.Syncer.setUserByKeyValue(user, tableColumn.KasdoorName, strings.Join(values, " "))
 	}
 
 	return user

@@ -61,7 +61,7 @@
     "The subscription: %s does not exist": "Abonelik: %s mevcut değil",
     "The user: %s doesn't exist. If your account belongs to another organization, sign in on the page /login/<organization> or enter <organization>/<username> as the username": "Kullanıcı: %s mevcut değil. Hesabınız başka bir kuruluşa aitse /login/<kuruluş> sayfasından giriş yapın veya kullanıcı adı olarak <kuruluş>/<kullanıcı adı> girin",
     "The user: %s is not allowed to sign in to the application: %s by the permissions of the organization: %s": "Kullanıcı: %s, uygulama: %s için oturum açamaz, kuruluş: %s izinleri buna izin vermiyor",
-    "This application can only be signed in to from a trusted device, install the Casdoor device agent and enroll this device": "Bu uygulamaya yalnızca güvenilir bir cihazdan giriş yapılabilir, Casdoor cihaz aracısını yükleyin ve bu cihazı kaydedin",
+    "This application can only be signed in to from a trusted device, install the Kasdoor device agent and enroll this device": "Bu uygulamaya yalnızca güvenilir bir cihazdan giriş yapılabilir, Kasdoor cihaz aracısını yükleyin ve bu cihazı kaydedin",
     "This sign-in looks risky and has been blocked, please contact your administrator": "Bu oturum açma riskli göründüğü için engellendi, lütfen yöneticinize başvurun",
     "This sign-in looks risky and needs multi-factor authentication, but your account has no email, phone or authenticator to verify, please contact your administrator": "Bu oturum açma riskli göründüğü için çok faktörlü kimlik doğrulama gerekiyor, ancak hesabınızda doğrulama için e-posta, telefon veya kimlik doğrulayıcı yok, lütfen yöneticinize başvurun",
     "Timeout for inactivity of %d minutes": "%d dakika hareketsizlik nedeniyle oturum kapandı, lütfen tekrar giriş yapın",
@@ -329,7 +329,7 @@
     "The %s password obfuscator key should be %d hexadecimal characters": "%s parola gizleyici anahtarı %d onaltılık karakter olmalıdır",
     "Unknown modify rule %s.": "Bilinmeyen değiştirme kuralı %s.",
     "Unsupported password obfuscator: %s": "Desteklenmeyen parola gizleyici: %s",
-    "adding a new user to the 'built-in' organization is currently disabled. Please note: all users in the 'built-in' organization are global administrators in Casdoor. Refer to the docs: https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself. If you still wish to create a user for the 'built-in' organization, go to the organization's settings page and enable the 'Has privilege consent' option.": "'built-in' (yerleşik) organizasyona yeni bir kullanıcı ekleme şu anda devre dışı bırakılmıştır. Not: 'built-in' organizasyonundaki tüm kullanıcılar Casdoor'da genel yöneticilerdir. Belgelere bakın: https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself. Hala 'built-in' organizasyonu için bir kullanıcı oluşturmak isterseniz, organizasyonun ayarları sayfasına gidin ve 'Yetki onayı var' seçeneğini etkinleştirin."
+    "adding a new user to the 'built-in' organization is currently disabled. Please note: all users in the 'built-in' organization are global administrators in Kasdoor. Refer to the docs: https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself. If you still wish to create a user for the 'built-in' organization, go to the organization's settings page and enable the 'Has privilege consent' option.": "'built-in' (yerleşik) organizasyona yeni bir kullanıcı ekleme şu anda devre dışı bırakılmıştır. Not: 'built-in' organizasyonundaki tüm kullanıcılar Kasdoor'da genel yöneticilerdir. Belgelere bakın: https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself. Hala 'built-in' organizasyonu için bir kullanıcı oluşturmak isterseniz, organizasyonun ayarları sayfasına gidin ve 'Yetki onayı var' seçeneğini etkinleştirin."
   },
   "pam": {
     "%s requests access to %s": "%s, %s için erişim talep ediyor",
@@ -337,7 +337,7 @@
     "Duration in minutes": "Dakika cinsinden süre",
     "Open the privileged access page": "Ayrıcalıklı erişim sayfasını aç",
     "Open the privileged access page to approve or reject it": "Onaylamak veya reddetmek için ayrıcalıklı erişim sayfasını açın",
-    "Passwords of the type: %s cannot be rotated by Casdoor": "Casdoor %s türündeki parolaları döndüremez",
+    "Passwords of the type: %s cannot be rotated by Kasdoor": "Kasdoor %s türündeki parolaları döndüremez",
     "Please give a reason for the request": "Lütfen talep için bir gerekçe girin",
     "Reason": "Gerekçe",
     "Set the configuration fieldEncryptionKey before saving privileged account passwords": "Ayrıcalıklı hesap parolalarını kaydetmeden önce fieldEncryptionKey yapılandırmasını ayarlayın",

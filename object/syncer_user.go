@@ -1,4 +1,4 @@
-// Copyright 2021 The Casdoor Authors. All Rights Reserved.
+// Copyright 2021 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -34,12 +34,12 @@ func (syncer *Syncer) addUser(user *OriginalUser) (bool, error) {
 	return provider.AddUser(user)
 }
 
-func (syncer *Syncer) getCasdoorColumns() []string {
+func (syncer *Syncer) getKasdoorColumns() []string {
 	res := []string{}
 	for _, tableColumn := range syncer.TableColumns {
-		if tableColumn.CasdoorName != "Id" {
-			v := util.CamelToSnakeCase(tableColumn.CasdoorName)
-			// CasdoorName is org-admin controlled and these values become column names in
+		if tableColumn.KasdoorName != "Id" {
+			v := util.CamelToSnakeCase(tableColumn.KasdoorName)
+			// KasdoorName is org-admin controlled and these values become column names in
 			// an UPDATE SET clause, so drop anything that is not a plain SQL identifier.
 			if !util.FilterSQLIdentifier(v) {
 				continue
@@ -69,9 +69,9 @@ func (syncer *Syncer) updateUserForOriginalFields(user *User, key string) (bool,
 	var err error
 	oldUser := User{}
 
-	// key is the snake_cased CasdoorName of the syncer's key column, which an org admin
+	// key is the snake_cased KasdoorName of the syncer's key column, which an org admin
 	// controls, and it is concatenated into the WHERE clause below, so reject any value
-	// that is not a plain SQL identifier to keep it from injecting SQL into Casdoor's DB.
+	// that is not a plain SQL identifier to keep it from injecting SQL into Kasdoor's DB.
 	if !util.FilterSQLIdentifier(key) {
 		return false, fmt.Errorf("object.updateUserForOriginalFields() error: invalid key field: %s", key)
 	}
@@ -91,7 +91,7 @@ func (syncer *Syncer) updateUserForOriginalFields(user *User, key string) (bool,
 		}
 	}
 
-	columns := syncer.getCasdoorColumns()
+	columns := syncer.getKasdoorColumns()
 	columns = append(columns, "affiliation", "hash", "pre_hash")
 
 	// Skip password-related columns when the incoming user has no password data.

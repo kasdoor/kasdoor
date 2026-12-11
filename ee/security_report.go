@@ -1,6 +1,6 @@
-// Copyright 2026 Casdoor Inc. All Rights Reserved.
+// Copyright 2026 Kasdoor Inc. All Rights Reserved.
 //
-// This file is part of the commercial and enterprise editions of Casdoor and is licensed under the Casdoor Enterprise
+// This file is part of the commercial and enterprise editions of Kasdoor and is licensed under the Kasdoor Enterprise
 // License, not the Apache License 2.0. You may not use this file except in compliance with that license, see
 // ee/LICENSE.
 
@@ -270,11 +270,11 @@ func GetSecurityReportDocx(owner string, from time.Time, to time.Time, isMonth b
 		{{Text: t.pick("对比周期", "Compared with"), Bold: true}, {Text: fmt.Sprintf("%s ~ %s", prevFrom.Format("2006-01-02"), prevTo.AddDate(0, 0, -1).Format("2006-01-02"))}},
 		{{Text: t.pick("生成时间", "Generated"), Bold: true}, {Text: now.Format("2006-01-02 15:04:05 (UTC-07:00)")}},
 		{{Text: t.pick("授权单位", "Licensed to"), Bold: true}, {Text: licensee}},
-		{{Text: t.pick("产品版本", "Edition"), Bold: true}, {Text: "Casdoor " + license.Edition}},
+		{{Text: t.pick("产品版本", "Edition"), Bold: true}, {Text: "Kasdoor " + license.Edition}},
 	}
 	d.Table(nil, []int{28, 72}, cover)
-	d.Note(t.pick("本报告由 Casdoor 根据该组织的审计日志、登录记录和配置自动生成，数字以生成时数据库中的记录为准。",
-		"Casdoor generated this report from the organization's audit records, sign-in traces and settings, the numbers are what the database held when it was generated."))
+	d.Note(t.pick("本报告由 Kasdoor 根据该组织的审计日志、登录记录和配置自动生成，数字以生成时数据库中的记录为准。",
+		"Kasdoor generated this report from the organization's audit records, sign-in traces and settings, the numbers are what the database held when it was generated."))
 	if isPartial {
 		d.Note(t.pick("统计周期尚未结束，只统计到生成当天，并与上一周期相同天数对比。",
 			"The period has not ended yet, it is counted up to the day of the report and compared with as many days of the previous period."))

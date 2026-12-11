@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -34,7 +34,7 @@ import (
 const altchaChallengeTtl = 10 * time.Minute
 
 // AltchaProvider verifies ALTCHA proof-of-work payloads. Without an endpoint,
-// Casdoor issues the challenges itself and the secret key is the HMAC key;
+// Kasdoor issues the challenges itself and the secret key is the HMAC key;
 // with one, the endpoint is a GateCHA-compatible server (".../api/v1") and the
 // site key is its API key.
 type AltchaProvider struct {

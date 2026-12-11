@@ -1,6 +1,6 @@
-// Copyright 2026 Casdoor Inc. All Rights Reserved.
+// Copyright 2026 Kasdoor Inc. All Rights Reserved.
 //
-// This file is part of the commercial and enterprise editions of Casdoor and is licensed under the Casdoor Enterprise
+// This file is part of the commercial and enterprise editions of Kasdoor and is licensed under the Kasdoor Enterprise
 // License, not the Apache License 2.0. You may not use this file except in compliance with that license, see
 // ee/LICENSE.
 
@@ -402,7 +402,7 @@ export default function SecurityScreenPage() {
         )}
 
         <footer className="flex h-4 shrink-0 items-center justify-between text-[11px] text-slate-500">
-          <span className="flex items-center gap-1.5"><Fingerprint className="size-3.5" />Casdoor</span>
+          <span className="flex items-center gap-1.5"><Fingerprint className="size-3.5" />Kasdoor</span>
           <span>
             {error && data ? <span className="mr-3 text-amber-300">{error}</span> : null}
             {i18next.t("enterprise:Refreshes every %s seconds").replace("%s", String(REFRESH_SECONDS))}

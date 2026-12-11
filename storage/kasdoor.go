@@ -5,7 +5,7 @@ import (
 	"github.com/casdoor/oss/casdoor"
 )
 
-func NewCasdoorStorageProvider(providerType string, clientId string, clientSecret string, region string, bucket string, endpoint string, cert string, content string) oss.StorageInterface {
+func NewKasdoorStorageProvider(providerType string, clientId string, clientSecret string, region string, bucket string, endpoint string, cert string, content string) oss.StorageInterface {
 	sp := casdoor.New(&casdoor.Config{
 		clientId,
 		clientSecret,

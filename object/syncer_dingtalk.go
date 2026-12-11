@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -396,7 +396,7 @@ func (p *DingtalkSyncerProvider) getDingtalkUsers() ([]*OriginalUser, error) {
 		}
 	}
 
-	// Convert DingTalk users to Casdoor OriginalUser
+	// Convert DingTalk users to Kasdoor OriginalUser
 	originalUsers := []*OriginalUser{}
 	for _, dingtalkUser := range userMap {
 		originalUser := p.dingtalkUserToOriginalUser(dingtalkUser)
@@ -433,7 +433,7 @@ func (p *DingtalkSyncerProvider) getDingtalkUserFieldValue(dingtalkUser *Dingtal
 	}
 }
 
-// dingtalkUserToOriginalUser converts DingTalk user to Casdoor OriginalUser
+// dingtalkUserToOriginalUser converts DingTalk user to Kasdoor OriginalUser
 func (p *DingtalkSyncerProvider) dingtalkUserToOriginalUser(dingtalkUser *DingtalkUser) *OriginalUser {
 	user := &OriginalUser{
 		Address:    []string{},
@@ -446,7 +446,7 @@ func (p *DingtalkSyncerProvider) dingtalkUserToOriginalUser(dingtalkUser *Dingta
 	if len(p.Syncer.TableColumns) > 0 {
 		for _, tableColumn := range p.Syncer.TableColumns {
 			value := p.getDingtalkUserFieldValue(dingtalkUser, tableColumn.Name)
-			p.Syncer.setUserByKeyValue(user, tableColumn.CasdoorName, value)
+			p.Syncer.setUserByKeyValue(user, tableColumn.KasdoorName, value)
 		}
 	} else {
 		// Fallback to default mapping for backward compatibility
@@ -515,20 +515,20 @@ func (p *DingtalkSyncerProvider) GetOriginalGroups() ([]*OriginalGroup, error) {
 	return originalGroups, nil
 }
 
-// getDingtalkGroupName returns the Casdoor group name of a DingTalk department. The
+// getDingtalkGroupName returns the Kasdoor group name of a DingTalk department. The
 // department ID is used as the name because DingTalk department names are not unique.
 func getDingtalkGroupName(deptId int64) string {
 	return fmt.Sprintf("%d", deptId)
 }
 
-// getDingtalkGroupId returns the Casdoor group ID ("organization/name") of a DingTalk
+// getDingtalkGroupId returns the Kasdoor group ID ("organization/name") of a DingTalk
 // department. User.Groups holds full group IDs, so a bare department ID would not match
 // any group and the membership would be silently dropped by the group and permission APIs.
 func (p *DingtalkSyncerProvider) getDingtalkGroupId(deptId int64) string {
 	return util.GetId(p.Syncer.Organization, getDingtalkGroupName(deptId))
 }
 
-// dingtalkDepartmentToOriginalGroup converts DingTalk department to Casdoor OriginalGroup
+// dingtalkDepartmentToOriginalGroup converts DingTalk department to Kasdoor OriginalGroup
 func (p *DingtalkSyncerProvider) dingtalkDepartmentToOriginalGroup(dept *DingtalkDepartment, hasParent bool) *OriginalGroup {
 	deptIdStr := getDingtalkGroupName(dept.DeptId)
 
@@ -563,7 +563,7 @@ func (p *DingtalkSyncerProvider) GetOriginalUserGroups(userId string) ([]string,
 		return nil, err
 	}
 
-	// Convert department IDs to Casdoor group IDs
+	// Convert department IDs to Kasdoor group IDs
 	groupIds := []string{}
 	for _, deptId := range user.Department {
 		groupIds = append(groupIds, p.getDingtalkGroupId(deptId))

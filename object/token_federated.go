@@ -1,4 +1,4 @@
-// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+// Copyright 2026 The Kasdoor Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -482,7 +482,7 @@ func addFederatedUser(application *Application, username string, claims jwt.MapC
 	return user, nil, nil
 }
 
-// FederatedTokenTest is what Casdoor would do with an external token, for an administrator checking the federated
+// FederatedTokenTest is what Kasdoor would do with an external token, for an administrator checking the federated
 // credentials of an application without signing anyone in
 type FederatedTokenTest struct {
 	Issuer   string                 `json:"issuer"`

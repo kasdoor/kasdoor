@@ -1,15 +1,15 @@
-Casdoor Enterprise License
+Kasdoor Enterprise License
 
-Copyright (c) 2026-present Casdoor Inc. All rights reserved.
+Copyright (c) 2026-present Kasdoor Inc. All rights reserved.
 
 1. Scope
 
-This license applies to every file in a directory named "ee" in Casdoor and in its source and binary distributions,
-such as "ee/" and "web/src/ee/", and to the parts of a Casdoor build compiled from them (the "Enterprise Code"). All
-other files of Casdoor are licensed under the Apache License 2.0, see the LICENSE file in the root directory.
+This license applies to every file in a directory named "ee" in Kasdoor and in its source and binary distributions,
+such as "ee/" and "web/src/ee/", and to the parts of a Kasdoor build compiled from them (the "Enterprise Code"). All
+other files of Kasdoor are licensed under the Apache License 2.0, see the LICENSE file in the root directory.
 
-The Enterprise Code implements the features of the commercial and enterprise editions of Casdoor. A "License Key" is
-a Casdoor license issued by Casdoor Inc. or one of its affiliates or authorized resellers, under the agreement by which
+The Enterprise Code implements the features of the commercial and enterprise editions of Kasdoor. A "License Key" is
+a Kasdoor license issued by Kasdoor Inc. or one of its affiliates or authorized resellers, under the agreement by which
 it was obtained (the "Agreement").
 
 2. Use
@@ -18,10 +18,10 @@ it was obtained (the "Agreement").
 includes it, and within the limits of that License Key and of the Agreement, such as the number of deployments,
 instances or users.
 
-(b) Casdoor builds contain the Enterprise Code. You may run them in production without a License Key, as long as you
-only use the features that Casdoor makes available without a License Key.
+(b) Kasdoor builds contain the Enterprise Code. You may run them in production without a License Key, as long as you
+only use the features that Kasdoor makes available without a License Key.
 
-(c) A License Key that has expired still covers the versions of Casdoor released before its expiry, unless the
+(c) A License Key that has expired still covers the versions of Kasdoor released before its expiry, unless the
 Agreement says otherwise.
 
 (d) Without a License Key, you may copy, modify and run the Enterprise Code for development, testing and evaluation,
@@ -32,10 +32,10 @@ but not in production.
 (a) You may modify the Enterprise Code and publish your modifications, provided that the modified Enterprise Code is
 used only as permitted by section 2.
 
-(b) You may redistribute unmodified copies of Casdoor as a whole, in source or binary form, including the Enterprise
+(b) You may redistribute unmodified copies of Kasdoor as a whole, in source or binary form, including the Enterprise
 Code, provided that this license is kept with it and applies to the recipients.
 
-(c) If you send modifications of the Enterprise Code to Casdoor Inc., you grant Casdoor Inc. a perpetual, worldwide,
+(c) If you send modifications of the Enterprise Code to Kasdoor Inc., you grant Kasdoor Inc. a perpetual, worldwide,
 royalty-free, irrevocable license to use, modify, distribute and sublicense them under any terms.
 
 4. Restrictions
@@ -47,7 +47,7 @@ Except as permitted above, you may not:
 (b) use the Enterprise Code to provide its features to third parties as a hosted, managed or embedded service, or as
 part of another product, without an Agreement that permits it;
 
-(c) remove, disable, modify or circumvent the License Key checks of Casdoor, or use the Enterprise Code without them;
+(c) remove, disable, modify or circumvent the License Key checks of Kasdoor, or use the Enterprise Code without them;
 
 (d) remove or alter this license or any copyright notice.
 
