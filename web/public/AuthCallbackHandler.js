@@ -17,7 +17,7 @@
 
   // the path Kasdoor is served under, like "/casdoor", which the server writes into the page (routers/base_path.go)
   var basePath = (function() {
-    var meta = document.querySelector("meta[name=\"casdoor-base-path\"]");
+    var meta = document.querySelector("meta[name=\"kasdoor-base-path\"]");
     var value = meta ? (meta.getAttribute("content") || "").replace(/^\/+|\/+$/g, "") : "";
     return value ? "/" + value : "";
   })();

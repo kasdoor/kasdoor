@@ -83,6 +83,6 @@ func addBasePathToHtml(content string) string {
 		i := strings.Index(s, `="/`)
 		return s[:i+2] + basePath + s[i+2:]
 	})
-	meta := fmt.Sprintf(`<meta name="casdoor-base-path" content="%s" />`, html.EscapeString(basePath))
+	meta := fmt.Sprintf(`<meta name="kasdoor-base-path" content="%s" />`, html.EscapeString(basePath))
 	return strings.Replace(content, "<head>", "<head>\n    "+meta, 1)
 }
