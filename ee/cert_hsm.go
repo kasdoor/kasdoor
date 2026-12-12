@@ -308,7 +308,7 @@ func getHsmSecret(cert *object.Cert, purpose string) (string, error) {
 
 	var secret string
 	if _, ok := signer.Public().(*rsa.PublicKey); ok {
-		digest := sha256.Sum256([]byte("casdoor-hsm-secret:" + purpose))
+		digest := sha256.Sum256([]byte("kasdoor-hsm-secret:" + purpose))
 		signature, err := signer.Sign(rand.Reader, digest[:], crypto.SHA256)
 		if err != nil {
 			return "", err

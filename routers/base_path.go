@@ -27,7 +27,7 @@ import (
 
 var (
 	basePath          = conf.GetBasePath()
-	reRootRelativeUrl = regexp.MustCompile(`\b(src|href|data-casdoor-local)="/([^/"])`)
+	reRootRelativeUrl = regexp.MustCompile(`\b(src|href|data-kasdoor-local)="/([^/"])`)
 )
 
 // RequestPathMiddleware cleans the request path, so the filters see the same path as the router. It also lets Kasdoor

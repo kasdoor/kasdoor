@@ -47,7 +47,7 @@ const frontendCdnScript = `<script>
         window.casdoorCdnFallback = function(el) {
           disableCdn();
           el.onerror = null;
-          var local = el.getAttribute("data-casdoor-local");
+          var local = el.getAttribute("data-kasdoor-local");
           if (el.tagName === "LINK") {
             el.href = local;
             return;
@@ -121,7 +121,7 @@ func useFrontendCdn(content string, htmlPath string, r *http.Request) (string, b
 		if strings.Contains(m[1], "modulepreload") {
 			return fmt.Sprintf(`%s"%s%s"`, m[1], cdn, m[2])
 		}
-		return fmt.Sprintf(`%s"%s%s" data-casdoor-local="%s" onerror="casdoorCdnFallback(this)"`, m[1], cdn, m[2], m[2])
+		return fmt.Sprintf(`%s"%s%s" data-kasdoor-local="%s" onerror="casdoorCdnFallback(this)"`, m[1], cdn, m[2], m[2])
 	})
 	return content[:first[0]] + frontendCdnScript + assets, true
 }
