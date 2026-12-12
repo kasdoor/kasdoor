@@ -291,7 +291,7 @@ export function getLogo(_themes: string[]) {
  * a dark sidebar — but it has a `_dark` twin, which `getLogo` returns.
  */
 function isDefaultKasdoorLogo(logo: string | undefined | null) {
-  return typeof logo === "string" && logo.endsWith("/img/casdoor-logo_1185x256.png");
+  return typeof logo === "string" && logo.endsWith("/images/kumo_logo_k1185x256.png");
 }
 
 /**
@@ -2274,7 +2274,7 @@ export function getUserCommonFields() {
 export function getDefaultFooterContent() {
   // the height is inline rather than an attribute: this HTML is injected into the
   // page, where Tailwind's preflight would otherwise reset it to `height: auto`
-  return `Powered by <a target="_blank" href="https://casdoor.org" rel="noreferrer"><img style="display: inline-block; height: 20px; width: auto; padding-bottom: 3px" alt="Kasdoor" src="${StaticBaseUrl}/img/casdoor-logo_1185x256.png"/></a>`;
+  return `Powered by <a target="_blank" href="https://kumose.cc" rel="noreferrer"><img style="display: inline-block; height: 20px; width: auto; padding-bottom: 3px" alt="Kasdoor" src="/images/kumo_logo_k1185x256.png"/></a>`;
 }
 
 export function getEmptyFooterContent() {
@@ -2306,7 +2306,7 @@ export function getDefaultHtmlEmailContent() {
 <div class="email-container">
   <div class="header">
         <h3>Casbin Organization</h3>
-        <img src="${StaticBaseUrl}/img/casdoor-logo_1185x256.png" alt="Kasdoor Logo" width="300">
+        <img src="/images/kumo_logo_k1185x256.png" alt="Kasdoor Logo" width="300">
     </div>
     <p><strong>%{user.friendlyName}</strong>, here is your verification code</p>
     <p>Use this code for your transaction. It's valid for 10 minutes</p>
@@ -2349,7 +2349,7 @@ export function getDefaultInvitationHtmlEmailContent() {
 <div class="email-container">
   <div class="header">
         <h3>Casbin Organization</h3>
-        <img src="${StaticBaseUrl}/img/casdoor-logo_1185x256.png" alt="Kasdoor Logo" width="300">
+        <img src="/images/kumo_logo_k1185x256.png" alt="Kasdoor Logo" width="300">
     </div>
     <p>You have been invited into Kasdoor</p>
     <div class="code">

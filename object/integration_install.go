@@ -673,7 +673,7 @@ func installAppIntegration(integration *Integration, bundle *IntegrationBundle, 
 	}
 	logo := integration.Logo
 	if logo == "" {
-		logo = fmt.Sprintf("%s/img/casdoor-logo_1185x256.png", conf.GetConfigString("staticBaseUrl"))
+		logo = "/images/kumo_logo_k1185x256.png"
 	}
 
 	application := &Application{

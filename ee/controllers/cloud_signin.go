@@ -72,14 +72,14 @@ func (c *ApiController) writeCloudSigninPage(status int, msg string) {
 	if organization, err := object.GetOrganization("admin/built-in"); err == nil && organization != nil {
 		// Keep custom organization branding, but replace the legacy Kasdoor defaults.
 		if organization.Logo != "" &&
-			!strings.HasSuffix(organization.Logo, "/img/casdoor-logo_1185x256.png") &&
-			!strings.HasSuffix(organization.Logo, "/img/casdoor-logo_1185x256_dark.png") {
+			!strings.HasSuffix(organization.Logo, "/images/kumo_logo_k1185x256.png") &&
+			!strings.HasSuffix(organization.Logo, "/images/kumo_logo_d1185x256.png") {
 			logo = organization.Logo
 		}
 
 		if organization.LogoDark != "" &&
-			!strings.HasSuffix(organization.LogoDark, "/img/casdoor-logo_1185x256.png") &&
-			!strings.HasSuffix(organization.LogoDark, "/img/casdoor-logo_1185x256_dark.png") {
+			!strings.HasSuffix(organization.LogoDark, "/images/kumo_logo_k1185x256.png") &&
+			!strings.HasSuffix(organization.LogoDark, "/images/kumo_logo_d1185x256.png") {
 			logoDark = organization.LogoDark
 		} else {
 			logoDark = logo

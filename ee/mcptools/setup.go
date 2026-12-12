@@ -10,7 +10,6 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/kasdoor/kasdoor/conf"
 	"github.com/kasdoor/kasdoor/object"
 	"github.com/kasdoor/kasdoor/util"
 )
@@ -274,7 +273,7 @@ func newApplication(organization string, name string, displayName string, homepa
 		"displayName":    displayName,
 		"category":       "Default",
 		"type":           "All",
-		"logo":           fmt.Sprintf("%s/img/casdoor-logo_1185x256.png", conf.GetConfigString("staticBaseUrl")),
+		"logo":           "/images/kumo_logo_k1185x256.png",
 		"homepageUrl":    homepageUrl,
 		"enablePassword": true,
 		"enableSignUp":   enableSignUp,

@@ -207,7 +207,7 @@ user's organization, brands the sidebar with that organization's logo (its
 console and the sign-in pages close with the Kasdoor wordmark rather than the
 word — the same footer image the antd frontend renders, and the one
 `Setting.getDefaultFooterContent()` writes into an application's `footerHtml`.
-`index.html` ships the `/images/favicon.png` literal that
+`index.html` ships the `"/brand/favicon.png"` literal that
 `routers/static_filter.go` rewrites, so the first paint is branded too.
 
 **Organization branding** — the sign-in pages apply the organization/application

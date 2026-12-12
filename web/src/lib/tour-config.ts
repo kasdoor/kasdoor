@@ -17,9 +17,9 @@ export interface TourStep {
 export const TourObj: Record<string, TourStep[]> = {
   home: [
     {
-      title: "Welcome to casdoor",
+      title: "Welcome to kasdoor",
       description: "You can learn more about the use of CasDoor at https://casdoor.org/.",
-      coverUrl: `${Setting.StaticBaseUrl}/img/casdoor-logo_1185x256.png`,
+      coverUrl: "/images/kumo_logo_k1185x256.png",
     },
     {
       title: "Statistic cards",
