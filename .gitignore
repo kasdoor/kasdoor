@@ -44,4 +44,5 @@ web/cypress/screenshots/
 web-old/cypress/videos/
 web-old/cypress/screenshots/
 ex.sh
+fx.py
 
