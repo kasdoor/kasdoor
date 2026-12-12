@@ -157,7 +157,7 @@ func handleRequest(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
-		if strings.HasSuffix(r.Host, ".casdoor.com") && r.RequestURI == "/health-ping" {
+		if strings.HasSuffix(r.Host, ".kumose.cc") && r.RequestURI == "/health-ping" {
 			w.WriteHeader(http.StatusOK)
 			_, err := fmt.Fprintf(w, "OK")
 			if err != nil {

@@ -213,7 +213,7 @@ func metaPath(bundlePath string) string {
 
 // The paid integrations aren't on the CDN: the Marketplace server lists them in paid-index.json and gives their
 // files only to a Kasdoor that sends a commercial or enterprise license, written into the files it gives.
-var defaultMarketplaceServerUrls = []string{"https://marketplace.casdoor.com/data", "https://marketplace.casdoor.cn/data"}
+var defaultMarketplaceServerUrls = []string{"https://marketplace.kumose.cc/data", "https://marketplace.kumose.com/data"}
 
 const licenseHeader = "X-Kasdoor-License"
 

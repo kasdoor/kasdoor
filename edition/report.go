@@ -33,7 +33,7 @@ import (
 	"github.com/kasdoor/kasdoor/conf"
 )
 
-const defaultLicenseServer = "https://admin.casdoor.com"
+const defaultLicenseServer = "https://door.kumose.cc"
 
 // Reporter gives what a licensed Kasdoor tells the license server about itself
 type Reporter struct {

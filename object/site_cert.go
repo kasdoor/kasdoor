@@ -184,7 +184,7 @@ func (site *Site) checkCerts() error {
 	}
 
 	for _, domain := range domains {
-		if site.Owner == "admin" || strings.HasSuffix(domain, ".casdoor.com") {
+		if site.Owner == "admin" || strings.HasSuffix(domain, ".kumose.cc") {
 			continue
 		}
 

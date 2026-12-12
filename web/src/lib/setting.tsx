@@ -49,7 +49,7 @@ export const StaticBaseUrl = Conf.StaticBaseUrl;
 export const MAX_PAGE_SIZE = 25;
 export const SEARCH_DEBOUNCE_MS = 300;
 
-export const PricingUrl = "https://door.kumose.cc//pricing/self-hosted";
+export const PricingUrl = "https://door.kumose.cc/pricing/self-hosted";
 
 // The pricing page tagged with the place the link sits in, for the analytics of door.kumose.cc/. It carries only
 // that place and the edition, never this deployment's address. A hosted instance goes to the change of its plan instead.

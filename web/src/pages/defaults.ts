@@ -517,7 +517,7 @@ export function newSite(account: Account) {
     name: `site_${randomName}`,
     createdTime: now(),
     displayName: `New Site - ${randomName}`,
-    domain: "door.casdoor.com",
+    domain: "door.kumose.cc",
     otherDomains: [],
     needRedirect: false,
     disableVerbose: false,

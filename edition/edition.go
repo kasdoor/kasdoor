@@ -35,7 +35,7 @@ const (
 	Enterprise = "Enterprise"
 )
 
-const PricingUrl = "https://door.kumose.cc//pricing/self-hosted"
+const PricingUrl = "https://door.kumose.cc/pricing/self-hosted"
 
 // The features that need a license, as passed to Require. The API translates them by these names
 const (
@@ -88,7 +88,7 @@ const (
 )
 
 // the console of Kasdoor Cloud, which runs the hosted instances
-const cloudConsoleUrl = "https://admin.casdoor.com"
+const cloudConsoleUrl = "https://door.kumose.cc"
 
 func getKind() string {
 	license, _, _ := getState()

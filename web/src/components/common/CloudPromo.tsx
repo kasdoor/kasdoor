@@ -26,7 +26,7 @@ export function showCloudPromo(account: any): boolean {
 
 /**
  * The sign-in page belongs to the deployment's own users rather than its admins,
- * so only the demo deployment (door and demo.casdoor.com) advertises there.
+ * so only the demo deployment (door and demo.kumose.cc) advertises there.
  */
 export function showCloudLoginLink(): boolean {
   return cloudPromotionOn() && Conf.ShowGithubCorner;

@@ -587,7 +587,6 @@ var cssUrlPrefixes = []string{
 	"https://cdn.jsdelivr.net/npm/@fontsource/",
 	"https://cdn.jsdelivr.net/npm/@fontsource-variable/",
 	"https://cdn.casbin.org/",
-	"https://cdn.casdoor.com/",
 	"https://cdn.casvisor.com/",
 }
 
