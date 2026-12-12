@@ -696,7 +696,7 @@ export function newUser(account: Account, organization: Record<string, any>, org
     password: "123",
     passwordSalt: "",
     displayName: `New User - ${randomName}`,
-    avatar: organization?.defaultAvatar ?? `${Setting.StaticBaseUrl}/img/casbin.svg`,
+    avatar: organization?.defaultAvatar ?? "/img/avatar.png",
     email: `${randomName}@example.com`,
     phone: "",
     countryCode: organization?.countryCodes?.length > 0 ? organization.countryCodes[0] : "",

@@ -99,20 +99,6 @@ func (idp *KasdoorIdProvider) GetToken(code string) (*oauth2.Token, error) {
 	return token, nil
 }
 
-/*
-{
-    "sub": "2f80c349-4beb-407f-b1f0-528aac0f1acd",
-    "iss": "https://door.casbin.com",
-    "aud": "7a11****0fa2172",
-    "name": "admin",
-    "preferred_username": "Admin",
-    "email": "admin@example.com",
-    "picture": "/images/casbin.svg",
-    "address": "Guangdong",
-    "phone": "12345678910"
-}
-*/
-
 type KasdoorUserInfo struct {
 	Id            string `json:"sub"`
 	Name          string `json:"preferred_username,omitempty"`

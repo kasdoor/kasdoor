@@ -22,7 +22,7 @@ export function newOrganization(createdTime: string) {
     passwordExpireDays: 0,
     passwordHistoryCount: 0,
     countryCodes: ["US"],
-    defaultAvatar: `${Setting.StaticBaseUrl}/img/casbin.svg`,
+    defaultAvatar: "/img/avatar.png",
     defaultApplication: "",
     defaultTokenFormat: "JWT",
     defaultTokenFields: [],

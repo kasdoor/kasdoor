@@ -233,7 +233,7 @@ func UpdateScimUserByPatchOperation(req *http.Request, id string, ops []scim.Pat
 			}
 		case "photos":
 			defaultV := AnyArray{AnyMap{"value": ""}}
-			vs := ToAnyArray(value, defaultV) // e.g. [{"value": "/images/casbin.svg"}]
+			vs := ToAnyArray(value, defaultV) // e.g. [{"value": "/img/avatar.png",}]
 			if len(vs) > 0 {
 				v := ToAnyMap(vs[0])
 				user.Avatar = ToString(v["value"], user.Avatar)

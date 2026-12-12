@@ -20,49 +20,6 @@ import (
 	"github.com/elimity-com/scim/schema"
 )
 
-/*
-Example JSON user resource
-{
-    "schemas": [
-        "urn:ietf:params:scim:schemas:core:2.0:User",
-        "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User"
-    ],
-    "addresses": [
-        {
-            "country": "US",
-            "locality": "San Fransisco",
-            "region": "US West"
-        }
-    ],
-    "displayName": "Hello, Scim",
-    "name": {
-        "familyName": "Bob",
-        "givenName": "Alice"
-    },
-    "phoneNumbers": [
-        {
-            "value": "46407568879"
-        }
-    ],
-    "photos": [
-        {
-            "value": "/images/casbin.svg"
-        }
-    ],
-    "emails": [
-        {
-            "value": "cbvdho@example.com"
-        }
-    ],
-    "profileUrl": "https://door.casdoor.com/users/build-in/scim_test_user2",
-    "userName": "scim_test_user2",
-    "userType": "normal-user",
-    "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
-        "organization": "built-in"
-    }
-}
-*/
-
 const (
 	UserExtensionKey = "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User"
 )
