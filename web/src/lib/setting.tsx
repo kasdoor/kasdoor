@@ -279,12 +279,10 @@ export function getAlgorithmNames(themeData) {
   return algorithms;
 }
 
-export function getLogo(themes) {
-  if (themes.includes("dark")) {
-    return `${StaticBaseUrl}/img/casdoor-logo_1185x256_dark.png`;
-  } else {
-    return `${StaticBaseUrl}/img/casdoor-logo_1185x256.png`;
-  }
+const DEFAULT_LOGO = "/brand/kumo_logo.svg";
+
+export function getLogo(_themes: string[]) {
+  return DEFAULT_LOGO;
 }
 
 /**

@@ -10,8 +10,8 @@ import (
 	"fmt"
 	"html"
 	"net/http"
+	"strings"
 
-	"github.com/kasdoor/kasdoor/conf"
 	"github.com/kasdoor/kasdoor/controllers"
 	"github.com/kasdoor/kasdoor/edition"
 	"github.com/kasdoor/kasdoor/ee"
@@ -66,17 +66,38 @@ func (c *ApiController) CloudSignin() {
 // writeCloudSigninPage answers the form post with a page: on success it goes on to the console from this site, so
 // the new session cookie is sent with it
 func (c *ApiController) writeCloudSigninPage(status int, msg string) {
-	logo := fmt.Sprintf("%s/img/casdoor-logo_1185x256.png", conf.GetConfigString("staticBaseUrl"))
-	logoDark := fmt.Sprintf("%s/img/casdoor-logo_1185x256_dark.png", conf.GetConfigString("staticBaseUrl"))
-	if organization, err := object.GetOrganization("admin/built-in"); err == nil && organization != nil && organization.Logo != "" {
-		logo = organization.Logo
-		logoDark = organization.LogoDark
-	}
-	logoHtml := fmt.Sprintf(`<img class="logo" src="%s" alt="Kasdoor">`, html.EscapeString(logo))
-	if logoDark != "" {
-		logoHtml = fmt.Sprintf(`<picture><source srcset="%s" media="(prefers-color-scheme: dark)">%s</picture>`, html.EscapeString(logoDark), logoHtml)
+	logo := "/brand/kumo_logo.svg"
+	logoDark := logo
+
+	if organization, err := object.GetOrganization("admin/built-in"); err == nil && organization != nil {
+		// Keep custom organization branding, but replace the legacy Kasdoor defaults.
+		if organization.Logo != "" &&
+			!strings.HasSuffix(organization.Logo, "/img/casdoor-logo_1185x256.png") &&
+			!strings.HasSuffix(organization.Logo, "/img/casdoor-logo_1185x256_dark.png") {
+			logo = organization.Logo
+		}
+
+		if organization.LogoDark != "" &&
+			!strings.HasSuffix(organization.LogoDark, "/img/casdoor-logo_1185x256.png") &&
+			!strings.HasSuffix(organization.LogoDark, "/img/casdoor-logo_1185x256_dark.png") {
+			logoDark = organization.LogoDark
+		} else {
+			logoDark = logo
+		}
 	}
 
+	logoHtml := fmt.Sprintf(
+		`<img class="logo" src="%s" alt="Kumo">`,
+		html.EscapeString(logo),
+	)
+
+	if logoDark != "" && logoDark != logo {
+		logoHtml = fmt.Sprintf(
+			`<picture><source srcset="%s" media="(prefers-color-scheme: dark)">%s</picture>`,
+			html.EscapeString(logoDark),
+			logoHtml,
+		)
+	}
 	var title, content string
 	if msg == "" {
 		c.Data["json"] = &controllers.Response{Status: "ok"}
