@@ -18,7 +18,7 @@ export const TourObj: Record<string, TourStep[]> = {
   home: [
     {
       title: "Welcome to kasdoor",
-      description: "You can learn more about the use of CasDoor at https://casdoor.org/.",
+      description: "You can learn more about the use of CasDoor at https://door.kumose.cc/.",
       coverUrl: "/images/kumo_logo_k1185x256.png",
     },
     {
@@ -156,7 +156,7 @@ export const TourObj: Record<string, TourStep[]> = {
   resources: [
     {
       title: "Resource List",
-      description: "You can upload resources in casdoor. Before upload resources, you need to configure a storage provider. Please see Storage Provider.",
+      description: "You can upload resources in kasdoor. Before upload resources, you need to configure a storage provider. Please see Storage Provider.",
     },
     {
       title: "Upload Resource",

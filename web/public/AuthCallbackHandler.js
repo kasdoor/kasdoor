@@ -15,14 +15,14 @@
 (function() {
   "use strict";
 
-  // the path Kasdoor is served under, like "/casdoor", which the server writes into the page (routers/base_path.go)
+  // the path Kasdoor is served under, like "/kasdoor", which the server writes into the page (routers/base_path.go)
   var basePath = (function() {
     var meta = document.querySelector("meta[name=\"kasdoor-base-path\"]");
     var value = meta ? (meta.getAttribute("content") || "").replace(/^\/+|\/+$/g, "") : "";
     return value ? "/" + value : "";
   })();
 
-  var reactFallbackKey = "__casdoor_callback_react";
+  var reactFallbackKey = "__kasdoor_callback_react";
   var reactFallbackPayloadKey = "casdoor_callback_react_fallback";
 
   function getIssuer() {

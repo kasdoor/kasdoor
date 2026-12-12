@@ -28,7 +28,7 @@ import (
 	"github.com/kasdoor/kasdoor/util"
 )
 
-const dataSourceUrl = "https://casdoor.ai/casdoor-data/data.json"
+const dataSourceUrl = "https://door.kumose.cc/casdoor-data/data.json"
 
 type CVE struct {
 	Name        string   `json:"name"`

@@ -5,15 +5,15 @@
 export interface SyncerTableColumn {
   name: string;
   type: string;
-  casdoorName: string;
+  kasdoorName: string;
   isHashed: boolean;
   values: string[];
 }
 
-const column = (name: string, casdoorName: string, type = "string"): SyncerTableColumn => ({
+const column = (name: string, kasdoorName: string, type = "string"): SyncerTableColumn => ({
   name,
   type,
-  casdoorName,
+  kasdoorName,
   isHashed: true,
   values: [],
 });

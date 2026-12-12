@@ -65,7 +65,7 @@ var (
 
 	TotalThroughput = promauto.NewGauge(prometheus.GaugeOpts{
 		Name: "casdoor_total_throughput",
-		Help: "The total throughput of casdoor",
+		Help: "The total throughput of kasdoor",
 	})
 
 	LoginCounter = promauto.NewCounterVec(prometheus.CounterOpts{

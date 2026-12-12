@@ -6186,7 +6186,7 @@ definitions:
     title: TableColumn
     type: object
     properties:
-      casdoorName:
+      kasdoorName:
         type: string
       isHashed:
         type: boolean

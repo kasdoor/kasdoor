@@ -91,7 +91,7 @@ func isADAccountDisabled(userAccountControl string) bool {
 }
 
 // getADAttributeValue gets an attribute value for a table column, converting the AD-specific formats
-func getADAttributeValue(entry *goldap.Entry, attributeName string, casdoorName string) string {
+func getADAttributeValue(entry *goldap.Entry, attributeName string, kasdoorName string) string {
 	switch strings.ToLower(attributeName) {
 	case "objectguid":
 		return convertGUIDToString(entry.GetEqualFoldRawAttributeValue(attributeName))
@@ -103,7 +103,7 @@ func getADAttributeValue(entry *goldap.Entry, attributeName string, casdoorName 
 		return convertADTime(value)
 	case "useraccountcontrol":
 		value := getAttributeValueSafe(entry, attributeName)
-		if value != "" && casdoorName == "IsForbidden" {
+		if value != "" && kasdoorName == "IsForbidden" {
 			return strconv.FormatBool(isADAccountDisabled(value))
 		}
 		return value

@@ -49,9 +49,9 @@ export const StaticBaseUrl = Conf.StaticBaseUrl;
 export const MAX_PAGE_SIZE = 25;
 export const SEARCH_DEBOUNCE_MS = 300;
 
-export const PricingUrl = "https://www.casdoor.com/pricing/self-hosted";
+export const PricingUrl = "https://door.kumose.cc//pricing/self-hosted";
 
-// The pricing page tagged with the place the link sits in, for the analytics of www.casdoor.com. It carries only
+// The pricing page tagged with the place the link sits in, for the analytics of door.kumose.cc/. It carries only
 // that place and the edition, never this deployment's address. A hosted instance goes to the change of its plan instead.
 export function getPricingUrl(placement: string, edition?: string): string {
   if (Conf.UpgradeUrl) {
@@ -398,7 +398,7 @@ export const OtherProviderInfo = {
     },
     "Custom HTTP SMS": {
       logo: `${StaticBaseUrl}/img/social_default.png`,
-      url: "https://casdoor.ai/docs/provider/sms/overview",
+      url: "https://door.kumose.cc/docs/provider/sms/overview",
     },
     "Mock SMS": {
       logo: `${StaticBaseUrl}/img/social_default.png`,
@@ -428,7 +428,7 @@ export const OtherProviderInfo = {
     },
     "Custom HTTP Email": {
       logo: `${StaticBaseUrl}/img/social_default.png`,
-      url: "https://casdoor.ai/docs/provider/email/overview",
+      url: "https://door.kumose.cc/docs/provider/email/overview",
     },
     "Resend": {
       logo: `${StaticBaseUrl}/img/email_resend.png`,
@@ -485,8 +485,8 @@ export const OtherProviderInfo = {
       url: "https://www.synology.com/en-global/dsm/feature/file_sharing",
     },
     "Kasdoor": {
-      logo: `${StaticBaseUrl}/img/casdoor.png`,
-      url: "https://casdoor.ai/docs/provider/storage/overview",
+      logo: "/brand/favicon.png",
+      url: "https://door.kumose.cc/docs/provider/storage/overview",
     },
     "CUCloud OSS": {
       logo: `${StaticBaseUrl}/img/social_cucloud.png`,
@@ -504,11 +504,11 @@ export const OtherProviderInfo = {
     },
     "Custom": {
       logo: `${StaticBaseUrl}/img/social_custom.png`,
-      url: "https://door.casdoor.com/",
+      url: "https://door.kumose.cc/",
     },
     "Custom Flexible": {
       logo: `${StaticBaseUrl}/img/social_custom.png`,
-      url: "https://door.casdoor.com/",
+      url: "https://door.kumose.cc/",
     },
   },
   Payment: {
@@ -624,7 +624,7 @@ export const OtherProviderInfo = {
     },
     "Custom HTTP": {
       logo: `${StaticBaseUrl}/img/email_default.png`,
-      url: "https://casdoor.ai/docs/provider/notification/overview",
+      url: "https://door.kumose.cc/docs/provider/notification/overview",
     },
     "DingTalk": {
       logo: `${StaticBaseUrl}/img/social_dingtalk.png`,
@@ -738,7 +738,7 @@ export const OtherProviderInfo = {
   Log: {
     "Kasdoor Permission Log": {
       logo: `${StaticBaseUrl}/img/social_default.png`,
-      url: "https://casdoor.org",
+      url: "https://door.kumose.cc",
     },
     "System Log": {
       logo: `${StaticBaseUrl}/img/social_default.png`,
@@ -2322,7 +2322,7 @@ export function getDefaultHtmlEmailContent() {
     <p>Casbin Team</p>
     <hr>
     <div class="footer">
-        <p>Kasdoor is a brand operated by Casbin organization. For more info please refer to <a href="https://casdoor.org">https://casdoor.org</a></p>
+        <p>Kasdoor is a brand operated by Casbin organization. For more info please refer to <a href="https://door.kumose.cc">https://door.kumose.cc</a></p>
     </div>
 </div>
 </body>
@@ -2364,7 +2364,7 @@ export function getDefaultInvitationHtmlEmailContent() {
     <p>Casbin Team</p>
     <hr>
     <div class="footer">
-        <p>Kasdoor is a brand operated by Casbin organization. For more info please refer to <a href="https://casdoor.org">https://casdoor.org</a></p>
+        <p>Kasdoor is a brand operated by Casbin organization. For more info please refer to <a href="https://door.kumose.cc">https://door.kumose.cc</a></p>
     </div>
 </div>
 </body>

@@ -36,14 +36,14 @@ type guideInfo struct {
 }
 
 var frameworks = []*framework{
-	{Name: "react", Label: "React, Vue, Angular or another single-page app (casdoor-js-sdk, PKCE)", Callback: "/callback", Docs: "https://casdoor.ai/docs/how-to-connect/sdk", Guide: spaGuide},
-	{Name: "nextjs", Label: "Next.js (casdoor-js-sdk)", Callback: "/callback", Docs: "https://casdoor.ai/docs/how-to-connect/nextjs", Guide: spaGuide},
-	{Name: "nodejs", Label: "Node.js backend, e.g. Express (casdoor-nodejs-sdk)", Callback: "/callback", Docs: "https://casdoor.ai/docs/how-to-connect/sdk", Guide: nodeGuide},
-	{Name: "go", Label: "Go backend (casdoor-go-sdk)", Callback: "/callback", Docs: "https://casdoor.ai/docs/how-to-connect/sdk", Guide: goGuide},
-	{Name: "python", Label: "Python backend, e.g. Flask (casdoor)", Callback: "/callback", Docs: "https://casdoor.ai/docs/how-to-connect/sdk", Guide: pythonGuide},
-	{Name: "spring-boot", Label: "Spring Boot (casdoor-spring-boot-starter)", Callback: "/callback", Docs: "https://casdoor.ai/docs/how-to-connect/sdk", Guide: springGuide},
-	{Name: "dotnet", Label: "ASP.NET Core (Kasdoor.AspNetCore)", Callback: "/casdoor/signin-callback", Docs: "https://casdoor.ai/docs/how-to-connect/sdk", Guide: dotnetGuide},
-	{Name: "oidc", Label: "Any OpenID Connect client library", Callback: "/callback", Docs: "https://casdoor.ai/docs/how-to-connect/oidc-client", Guide: oidcGuide},
+	{Name: "react", Label: "React, Vue, Angular or another single-page app (casdoor-js-sdk, PKCE)", Callback: "/callback", Docs: "https://door.kumose.cc/docs/how-to-connect/sdk", Guide: spaGuide},
+	{Name: "nextjs", Label: "Next.js (casdoor-js-sdk)", Callback: "/callback", Docs: "https://door.kumose.cc/docs/how-to-connect/nextjs", Guide: spaGuide},
+	{Name: "nodejs", Label: "Node.js backend, e.g. Express (casdoor-nodejs-sdk)", Callback: "/callback", Docs: "https://door.kumose.cc/docs/how-to-connect/sdk", Guide: nodeGuide},
+	{Name: "go", Label: "Go backend (casdoor-go-sdk)", Callback: "/callback", Docs: "https://door.kumose.cc/docs/how-to-connect/sdk", Guide: goGuide},
+	{Name: "python", Label: "Python backend, e.g. Flask (kasdoor)", Callback: "/callback", Docs: "https://door.kumose.cc/docs/how-to-connect/sdk", Guide: pythonGuide},
+	{Name: "spring-boot", Label: "Spring Boot (casdoor-spring-boot-starter)", Callback: "/callback", Docs: "https://door.kumose.cc/docs/how-to-connect/sdk", Guide: springGuide},
+	{Name: "dotnet", Label: "ASP.NET Core (Kasdoor.AspNetCore)", Callback: "/casdoor/signin-callback", Docs: "https://door.kumose.cc/docs/how-to-connect/sdk", Guide: dotnetGuide},
+	{Name: "oidc", Label: "Any OpenID Connect client library", Callback: "/callback", Docs: "https://door.kumose.cc/docs/how-to-connect/oidc-client", Guide: oidcGuide},
 }
 
 func findFramework(name string) *framework {

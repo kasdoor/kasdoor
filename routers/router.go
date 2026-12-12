@@ -20,7 +20,7 @@
 // @SecurityDefinition AccessToken apiKey Authorization header
 // @Schemes https,http
 // @ExternalDocs Find out more about Kasdoor
-// @ExternalDocsUrl https://casdoor.org/
+// @ExternalDocsUrl https://door.kumose.cc/
 package routers
 
 import (

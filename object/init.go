@@ -327,7 +327,7 @@ func initBuiltInApplication() {
 		Type:           "All",
 		Scopes:         []*ScopeItem{},
 		Logo:           "/images/kumo_logo_k1185x256.png",
-		HomepageUrl:    "https://casdoor.org",
+		HomepageUrl:    "https://door.kumose.cc",
 		Organization:   "built-in",
 		Cert:           "cert-built-in",
 		EnablePassword: true,

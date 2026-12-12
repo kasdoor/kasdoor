@@ -801,14 +801,14 @@ export default function SystemInfoPage() {
           </div>
           <div>
             {i18next.t("system:Official website")}:{" "}
-            <a href="https://casdoor.org" target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
-              https://casdoor.org
+            <a href="https://door.kumose.cc" target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
+              https://door.kumose.cc
             </a>
           </div>
           <div>
             {i18next.t("system:Community")}:{" "}
             <a
-              href="https://casdoor.org/#:~:text=Kasdoor%20API-,Community,-GitHub"
+              href="https://door.kumose.cc/#:~:text=Kasdoor%20API-,Community,-GitHub"
               target="_blank"
               rel="noreferrer"
               className="underline-offset-4 hover:underline"

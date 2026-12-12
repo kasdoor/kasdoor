@@ -28,7 +28,7 @@ import (
 type TableColumn struct {
 	Name        string   `json:"name"`
 	Type        string   `json:"type"`
-	KasdoorName string   `json:"casdoorName"`
+	KasdoorName string   `json:"kasdoorName"`
 	IsKey       bool     `json:"isKey"`
 	IsHashed    bool     `json:"isHashed"`
 	Values      []string `json:"values"`

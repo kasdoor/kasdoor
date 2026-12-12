@@ -323,13 +323,13 @@ export default function SyncerEditPage() {
               ),
             },
             {
-              key: "casdoorName",
+              key: "kasdoorName",
               title: i18next.t("syncer:Kasdoor column"),
               width: 200,
               render: (row: any, _i, patch) => (
                 <SelectField
-                  value={row.casdoorName}
-                  onChange={(v) => patch({casdoorName: v})}
+                  value={row.kasdoorName}
+                  onChange={(v) => patch({kasdoorName: v})}
                   options={Setting.getUserCommonFields().map((item: string) => ({id: item, name: item}))}
                 />
               ),

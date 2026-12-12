@@ -19,7 +19,7 @@ export function PoweredBy({dark = false}: {dark?: boolean}) {
   return (
     <span className="inline-flex items-center gap-1">
       Powered by
-      <a href="https://casdoor.org" target="_blank" rel="noreferrer">
+      <a href="https://door.kumose.cc" target="_blank" rel="noreferrer">
         <img
           src={Setting.getLogo([isDark ? "dark" : "light"])}
           alt="Kasdoor"

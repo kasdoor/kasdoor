@@ -140,7 +140,7 @@ func GetOidcIssuer(host string) string {
 	return originBackend
 }
 
-// GetOrganizationIssuer returns the issuer of an organization that works as its own tenant, e.g. "https://door.casdoor.com/orgs/casbin"
+// GetOrganizationIssuer returns the issuer of an organization that works as its own tenant, e.g. "https://door.kumose.cc/orgs/casbin"
 func GetOrganizationIssuer(host string, organizationName string) string {
 	return fmt.Sprintf("%s/orgs/%s", GetOidcIssuer(host), url.PathEscape(organizationName))
 }
