@@ -112,7 +112,7 @@ func (idp *GitlabIdProvider) GetToken(code string) (*oauth2.Token, error) {
    "name":"shiluo",
    "username":"shiluo",
    "state":"active",
-   "avatar_url":"https://gitlab.com/uploads/-/system/user/avatar/5162115/avatar.png",
+   "avatar_url":"/images/avatar.png",
    "web_url":"https://gitlab.com/shiluo",
    "created_at":"2019-12-23T02:50:10.348Z",
    "bio":"",

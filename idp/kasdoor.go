@@ -107,7 +107,7 @@ func (idp *KasdoorIdProvider) GetToken(code string) (*oauth2.Token, error) {
     "name": "admin",
     "preferred_username": "Admin",
     "email": "admin@example.com",
-    "picture": "https://casbin.org/img/casbin.svg",
+    "picture": "/images/casbin.svg",
     "address": "Guangdong",
     "phone": "12345678910"
 }

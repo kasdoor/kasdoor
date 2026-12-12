@@ -36,13 +36,13 @@ func updateUserColumn(column string, user *User) bool {
 
 func TestFaceIdUsesLowerCamelImageUrlJsonField(t *testing.T) {
 	var faceId FaceId
-	err := json.Unmarshal([]byte(`{"name":"face","imageUrl":"http://example.com/face.jpg","faceIdData":[]}`), &faceId)
+	err := json.Unmarshal([]byte(`{"name":"face","imageUrl":"/images/face.jpg","faceIdData":[]}`), &faceId)
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	if faceId.ImageUrl != "http://example.com/face.jpg" {
-		t.Fatalf("ImageUrl = %q, want %q", faceId.ImageUrl, "http://example.com/face.jpg")
+	if faceId.ImageUrl != "/images/face.jpg" {
+		t.Fatalf("ImageUrl = %q, want %q", faceId.ImageUrl, "/images/face.jpg")
 	}
 
 	data, err := json.Marshal(faceId)

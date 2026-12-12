@@ -134,7 +134,7 @@ func (idp *BilibiliIdProvider) GetToken(code string) (*oauth2.Token, error) {
     "ttl": 1,
     "data": {
         "name":"bilibili",
-        "face":"http://i0.hdslb.com/bfs/face/e1c99895a9f9df4f260a70dc7e227bcb46cf319c.jpg",
+        "face":"/images/e1c99895a9f9df4f260a70dc7e227bcb46cf319c.jpg",
         "openid":"9205eeaa1879skxys969ed47874f225c3"
     }
 }

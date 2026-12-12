@@ -38,7 +38,7 @@ func GetWebAuthnObject(host string) (*webauthn.WebAuthn, error) {
 		RPDisplayName: conf.GetConfigString("appname"), // Display Name for your site
 		RPID:          rpId,                            // Generally the domain name for your site
 		RPOrigins:     rpOrigins,                       // The origin URLs for WebAuthn requests, without the base path
-		// RPIcon:     "https://duo.com/logo.png",           // Optional icon URL for your site
+		// RPIcon:     "/images/logo.png",           // Optional icon URL for your site
 	})
 	if err != nil {
 		return nil, err

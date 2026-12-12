@@ -173,7 +173,7 @@ func (idp *GoogleIdProvider) validateOneTapResponse(response string) (*GoogleIdT
 //	"name": "Jim Green",
 //	"given_name": "Jim",
 //	"family_name": "Green",
-//	"picture": "https://lh3.googleusercontent.com/-XdUIqdMkCWA/AAAAAAAAAAI/AAAAAAAAAAA/4252rscbv5M/photo.jpg",
+//	"picture": "/images/photo.jpg",
 //	"locale": "en"
 //}
 

@@ -13,7 +13,7 @@ export default function ShortcutsPage() {
       name: i18next.t("general:Applications"),
       description: i18next.t("general:Applications that require authentication"),
     },
-  ].map((item) => ({...item, logo: `${Setting.StaticBaseUrl}/img${item.link}.png`}));
+  ].map((item) => ({...item, logo: `/images/${item.link}.png`}));
 
   return (
     <div className="space-y-4">

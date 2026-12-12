@@ -34,7 +34,7 @@ func TestGoogleWorkspaceUserToOriginalUser(t *testing.T) {
 			GivenName:  "John",
 			FamilyName: "Doe",
 		},
-		ThumbnailPhotoUrl: "https://example.com/avatar.jpg",
+		ThumbnailPhotoUrl: "/images/avatar.jpg",
 		Suspended:         false,
 		IsAdmin:           true,
 		CreationTime:      "2024-01-01T00:00:00Z",
@@ -61,8 +61,8 @@ func TestGoogleWorkspaceUserToOriginalUser(t *testing.T) {
 	if originalUser.LastName != "Doe" {
 		t.Errorf("Expected LastName to be 'Doe', got '%s'", originalUser.LastName)
 	}
-	if originalUser.Avatar != "https://example.com/avatar.jpg" {
-		t.Errorf("Expected Avatar to be 'https://example.com/avatar.jpg', got '%s'", originalUser.Avatar)
+	if originalUser.Avatar != "/images/avatar.jpg" {
+		t.Errorf("Expected Avatar to be '/images/avatar.jpg', got '%s'", originalUser.Avatar)
 	}
 	if originalUser.IsForbidden != false {
 		t.Errorf("Expected IsForbidden to be false for non-suspended user, got %v", originalUser.IsForbidden)

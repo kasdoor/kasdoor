@@ -125,7 +125,7 @@ func (idp *DouyinIdProvider) GetToken(code string) (*oauth2.Token, error) {
 /*
 {
   "data": {
-    "avatar": "https://example.com/x.jpeg",
+    "avatar": "/images/x.jpeg",
     "city": "上海",
     "country": "中国",
     "description": "",
